@@ -1,0 +1,1174 @@
+{
+  "bench_only": true,
+  "camera_tested": false,
+  "color": {
+    "Green": {
+      "curves": [
+        {
+          "CT": 1,
+          "sha256": "2eeafaa08dacfdf777dbf80e9835de159ecbbbb50a0a014c55ff399b116663c1",
+          "steps": 4660
+        },
+        {
+          "CT": 2,
+          "sha256": "733003e90d541826e51811b6f5cbebc2841cdb305983e344903a7e9a24cf4d77",
+          "steps": 4660
+        },
+        {
+          "CT": 3,
+          "sha256": "d77b7531b91ae420a88ca8eddd5950238a6f104033c088095ed611c1c8710bf5",
+          "steps": 4660
+        }
+      ],
+      "ma_sha256": "6add460af717cc99893cfd936d14d238f04c8c4a982d7f3900fed77c16175fb0",
+      "matrix_q13": [
+        5082,
+        3008,
+        102,
+        15,
+        6761,
+        1416,
+        -152,
+        2255,
+        6089
+      ]
+    },
+    "Yellow": {
+      "curves": [
+        {
+          "CT": 1,
+          "sha256": "c7e21adf4bcdc9c325f4b7b6c4c515a7c4e39a09fe87ac7d132b8b3645a1bdc5",
+          "steps": 4660
+        },
+        {
+          "CT": 2,
+          "sha256": "b8c3b4f6e200bf4985cc6579c3a711bec714f0bf0a3acef5c1749b6a85da7e30",
+          "steps": 4660
+        },
+        {
+          "CT": 3,
+          "sha256": "acab65addff3023c252815806ecbf562de8f61aa31c18fec37b7bf384fbabf78",
+          "steps": 4660
+        }
+      ],
+      "ma_sha256": "0b16c2daa5ea0d100140e92d7d00f39b7b7725de99011f61c1d8e67094dbbb0c",
+      "matrix_q13": [
+        5781,
+        2437,
+        -26,
+        -120,
+        7702,
+        610,
+        -91,
+        2194,
+        6089
+      ]
+    },
+    "regions": 38,
+    "repurposed_curve_bytes": 4608,
+    "spare_bytes": 36,
+    "unique_curves": 15,
+    "workspace_bytes": 8028
+  },
+  "inputs": [
+    {
+      "binary_bytes": 30476980,
+      "binary_sha256": "7d7e9d8173bcc8bcc8bab1df185ae66671ff2a33c870067a6f4c029c628bedc9",
+      "built": "2026/09/29 16:06:06 JST",
+      "container_sum": 0,
+      "frames": {
+        "compressed": 1705,
+        "literal": 730
+      },
+      "image_bytes": 59836420,
+      "image_sha256": "3d91125318fb3c1dd19012292dd99b5053139302b05f1d9d1bfe22d620e046ac",
+      "image_sum": 0,
+      "model": "GR IIIx",
+      "version": "1.71"
+    },
+    {
+      "binary_bytes": 38917288,
+      "binary_sha256": "bf4d6c35f6da1c16ed5f2943af570eab8fef326f7501a2b3ce5413fa55ec5c99",
+      "built": "2026/09/09 11:32:01 JST",
+      "container_sum": 0,
+      "frames": {
+        "compressed": 2519,
+        "literal": 315
+      },
+      "image_bytes": 69638884,
+      "image_sha256": "38352e38a626e14f599cb3df740b115b515a05a3c6bf45de55fb70b06bdd0bdf",
+      "image_sum": 0,
+      "model": "GR IV",
+      "version": "1.21"
+    }
+  ],
+  "liveview": {
+    "IV_comparison": {
+      "Kb588": {
+        "fields": {
+          "18": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "19": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "2": [
+            2048,
+            1334,
+            2000,
+            1334,
+            2000,
+            1334,
+            1,
+            1
+          ],
+          "3": [
+            2048,
+            1126,
+            2000,
+            1126,
+            2000,
+            1126,
+            1,
+            1
+          ]
+        },
+        "steps": 1401
+      },
+      "Kb636": {
+        "fields": {
+          "18": [
+            4736,
+            2584,
+            4592,
+            2584,
+            4592,
+            2584,
+            1,
+            1
+          ],
+          "19": [
+            2112,
+            318,
+            1280,
+            318,
+            2064,
+            318,
+            13,
+            3
+          ],
+          "2": [
+            2112,
+            1376,
+            2064,
+            1376,
+            2064,
+            1376,
+            1,
+            1
+          ],
+          "3": [
+            2112,
+            1160,
+            2064,
+            1160,
+            2064,
+            1160,
+            1,
+            1
+          ]
+        },
+        "steps": 863
+      }
+    },
+    "actual_cadence_unknown": true,
+    "descriptor_steps": 11180,
+    "diagnostic_gate": {
+      "input_events": 24,
+      "request_count": 1,
+      "scheduled_at": [
+        0
+      ],
+      "write_called": false
+    },
+    "dispatch": {
+      "0": [
+        9,
+        14
+      ],
+      "1": [
+        10
+      ],
+      "10": [
+        29
+      ],
+      "11": [
+        30
+      ],
+      "12": [
+        31
+      ],
+      "13": [
+        28,
+        46
+      ],
+      "14": [
+        7,
+        12,
+        16,
+        26,
+        32
+      ],
+      "15": [
+        8,
+        33
+      ],
+      "16": [
+        17,
+        27,
+        36
+      ],
+      "17": [
+        37
+      ],
+      "2": [
+        11,
+        21,
+        34
+      ],
+      "3": [
+        1,
+        2,
+        4,
+        35
+      ],
+      "4": [
+        6,
+        22,
+        38
+      ],
+      "5": [
+        3,
+        5,
+        39
+      ],
+      "6": [
+        18,
+        40
+      ],
+      "7": [
+        42
+      ],
+      "8": [
+        20,
+        44
+      ],
+      "9": [
+        45
+      ],
+      "error": [
+        13,
+        15,
+        19,
+        23,
+        24,
+        25,
+        41,
+        43
+      ]
+    },
+    "initializer_steps": 1435,
+    "pitch_check": {
+      "IIIx_index_18": "out of table, error path",
+      "IV_Kb636": {
+        "18": [
+          1,
+          1
+        ],
+        "3": [
+          3,
+          3
+        ]
+      }
+    },
+    "ring_scan": {
+      "exhausted": 4,
+      "hit": 60
+    },
+    "rows": [
+      {
+        "active_fields": [
+          2360,
+          800
+        ],
+        "bayer_fields": [
+          2400,
+          832
+        ],
+        "copy_MBps_at_24": 71.8848,
+        "diagnostic_request_bytes": 2995200,
+        "format_id": 5,
+        "index": 0,
+        "nominal_span": [
+          2360,
+          800
+        ],
+        "origin_fields": [
+          68,
+          28
+        ],
+        "pair": [
+          1,
+          1
+        ],
+        "pitch": 3600,
+        "pitch_multipliers": [
+          1,
+          1
+        ],
+        "window_fields": [
+          6080,
+          4000
+        ]
+      },
+      {
+        "active_fields": [
+          2360,
+          800
+        ],
+        "bayer_fields": [
+          2400,
+          832
+        ],
+        "copy_MBps_at_24": 71.8848,
+        "diagnostic_request_bytes": 2995200,
+        "format_id": 5,
+        "index": 1,
+        "nominal_span": [
+          2360,
+          800
+        ],
+        "origin_fields": [
+          68,
+          28
+        ],
+        "pair": [
+          1,
+          1
+        ],
+        "pitch": 3600,
+        "pitch_multipliers": [
+          1,
+          1
+        ],
+        "window_fields": [
+          6080,
+          3376
+        ]
+      },
+      {
+        "active_fields": [
+          2000,
+          1334
+        ],
+        "bayer_fields": [
+          2048,
+          1347
+        ],
+        "copy_MBps_at_24": 99.311616,
+        "diagnostic_request_bytes": 4147200,
+        "format_id": 5,
+        "index": 2,
+        "nominal_span": [
+          6000,
+          4002
+        ],
+        "origin_fields": [
+          22,
+          12
+        ],
+        "pair": [
+          1,
+          1
+        ],
+        "pitch": 3072,
+        "pitch_multipliers": [
+          3,
+          3
+        ],
+        "window_fields": [
+          2048,
+          1334
+        ]
+      },
+      {
+        "active_fields": [
+          2000,
+          1126
+        ],
+        "bayer_fields": [
+          2048,
+          1139
+        ],
+        "copy_MBps_at_24": 83.976192,
+        "diagnostic_request_bytes": 3502080,
+        "format_id": 5,
+        "index": 3,
+        "nominal_span": [
+          6000,
+          3378
+        ],
+        "origin_fields": [
+          22,
+          10
+        ],
+        "pair": [
+          1,
+          1
+        ],
+        "pitch": 3072,
+        "pitch_multipliers": [
+          3,
+          3
+        ],
+        "window_fields": [
+          2048,
+          1126
+        ]
+      },
+      {
+        "active_fields": [
+          2000,
+          800
+        ],
+        "bayer_fields": [
+          2048,
+          809
+        ],
+        "copy_MBps_at_24": 59.645952,
+        "diagnostic_request_bytes": 2494464,
+        "format_id": 5,
+        "index": 4,
+        "nominal_span": [
+          6000,
+          4000
+        ],
+        "origin_fields": [
+          22,
+          8
+        ],
+        "pair": [
+          5,
+          3
+        ],
+        "pitch": 3072,
+        "pitch_multipliers": [
+          3,
+          5
+        ],
+        "window_fields": [
+          2048,
+          800
+        ]
+      },
+      {
+        "active_fields": [
+          2000,
+          676
+        ],
+        "bayer_fields": [
+          2048,
+          685
+        ],
+        "copy_MBps_at_24": 50.50368,
+        "diagnostic_request_bytes": 2119680,
+        "format_id": 5,
+        "index": 5,
+        "nominal_span": [
+          6000,
+          3380
+        ],
+        "origin_fields": [
+          22,
+          10
+        ],
+        "pair": [
+          5,
+          3
+        ],
+        "pitch": 3072,
+        "pitch_multipliers": [
+          3,
+          5
+        ],
+        "window_fields": [
+          2048,
+          676
+        ]
+      },
+      {
+        "active_fields": [
+          2000,
+          572
+        ],
+        "bayer_fields": [
+          2048,
+          579
+        ],
+        "copy_MBps_at_24": 42.688512,
+        "diagnostic_request_bytes": 1787904,
+        "format_id": 5,
+        "index": 6,
+        "nominal_span": [
+          6000,
+          4004
+        ],
+        "origin_fields": [
+          22,
+          6
+        ],
+        "pair": [
+          7,
+          3
+        ],
+        "pitch": 3072,
+        "pitch_multipliers": [
+          3,
+          7
+        ],
+        "window_fields": [
+          2048,
+          572
+        ]
+      },
+      {
+        "active_fields": [
+          2000,
+          444
+        ],
+        "bayer_fields": [
+          2048,
+          450
+        ],
+        "copy_MBps_at_24": 33.1776,
+        "diagnostic_request_bytes": 1388544,
+        "format_id": 5,
+        "index": 7,
+        "nominal_span": [
+          6000,
+          3996
+        ],
+        "origin_fields": [
+          22,
+          4
+        ],
+        "pair": [
+          3,
+          1
+        ],
+        "pitch": 3072,
+        "pitch_multipliers": [
+          3,
+          9
+        ],
+        "window_fields": [
+          2048,
+          444
+        ]
+      },
+      {
+        "active_fields": [
+          2000,
+          266
+        ],
+        "bayer_fields": [
+          2048,
+          270
+        ],
+        "copy_MBps_at_24": 19.90656,
+        "diagnostic_request_bytes": 838656,
+        "format_id": 5,
+        "index": 8,
+        "nominal_span": [
+          6000,
+          3990
+        ],
+        "origin_fields": [
+          22,
+          3
+        ],
+        "pair": [
+          5,
+          3
+        ],
+        "pitch": 3072,
+        "pitch_multipliers": [
+          3,
+          15
+        ],
+        "window_fields": [
+          2048,
+          266
+        ]
+      },
+      {
+        "active_fields": [
+          2000,
+          232
+        ],
+        "bayer_fields": [
+          2048,
+          238
+        ],
+        "copy_MBps_at_24": 17.547264,
+        "diagnostic_request_bytes": 737280,
+        "format_id": 5,
+        "index": 9,
+        "nominal_span": [
+          6000,
+          3944
+        ],
+        "origin_fields": [
+          22,
+          4
+        ],
+        "pair": [
+          17,
+          3
+        ],
+        "pitch": 3072,
+        "pitch_multipliers": [
+          3,
+          17
+        ],
+        "window_fields": [
+          2048,
+          232
+        ]
+      },
+      {
+        "active_fields": [
+          6000,
+          4000
+        ],
+        "bayer_fields": [
+          6080,
+          4052
+        ],
+        "copy_MBps_at_24": 886.90176,
+        "diagnostic_request_bytes": 36881280,
+        "format_id": 5,
+        "index": 10,
+        "nominal_span": [
+          6000,
+          4000
+        ],
+        "origin_fields": [
+          68,
+          40
+        ],
+        "pair": [
+          1,
+          1
+        ],
+        "pitch": 9120,
+        "pitch_multipliers": [
+          1,
+          1
+        ],
+        "window_fields": [
+          6080,
+          4000
+        ]
+      },
+      {
+        "active_fields": [
+          6000,
+          4000
+        ],
+        "bayer_fields": [
+          6080,
+          4052
+        ],
+        "copy_MBps_at_24": 886.90176,
+        "diagnostic_request_bytes": 36771840,
+        "format_id": 5,
+        "index": 11,
+        "nominal_span": [
+          6000,
+          4000
+        ],
+        "origin_fields": [
+          68,
+          28
+        ],
+        "pair": [
+          1,
+          1
+        ],
+        "pitch": 9120,
+        "pitch_multipliers": [
+          1,
+          1
+        ],
+        "window_fields": [
+          6080,
+          4000
+        ]
+      },
+      {
+        "active_fields": [
+          6000,
+          2000
+        ],
+        "bayer_fields": [
+          6080,
+          2026
+        ],
+        "copy_MBps_at_24": 443.45088,
+        "diagnostic_request_bytes": 18458880,
+        "format_id": 5,
+        "index": 12,
+        "nominal_span": [
+          6000,
+          4000
+        ],
+        "origin_fields": [
+          68,
+          20
+        ],
+        "pair": [
+          2,
+          1
+        ],
+        "pitch": 9120,
+        "pitch_multipliers": [
+          1,
+          2
+        ],
+        "window_fields": [
+          6080,
+          2000
+        ]
+      },
+      {
+        "active_fields": [
+          2000,
+          62
+        ],
+        "bayer_fields": [
+          2048,
+          62
+        ],
+        "copy_MBps_at_24": 4.571136,
+        "diagnostic_request_bytes": 202752,
+        "format_id": 5,
+        "index": 13,
+        "nominal_span": [
+          6000,
+          3968
+        ],
+        "origin_fields": [
+          22,
+          0
+        ],
+        "pair": [
+          128,
+          3
+        ],
+        "pitch": 3072,
+        "pitch_multipliers": [
+          3,
+          64
+        ],
+        "window_fields": [
+          2048,
+          62
+        ]
+      },
+      {
+        "active_fields": [
+          2000,
+          1334
+        ],
+        "bayer_fields": [
+          2048,
+          1348
+        ],
+        "copy_MBps_at_24": 99.385344,
+        "diagnostic_request_bytes": 4147200,
+        "format_id": 5,
+        "index": 14,
+        "nominal_span": [
+          6000,
+          4002
+        ],
+        "origin_fields": [
+          22,
+          12
+        ],
+        "pair": [
+          1,
+          1
+        ],
+        "pitch": 3072,
+        "pitch_multipliers": [
+          3,
+          3
+        ],
+        "window_fields": [
+          2048,
+          1334
+        ]
+      },
+      {
+        "active_fields": [
+          2000,
+          1126
+        ],
+        "bayer_fields": [
+          2048,
+          1348
+        ],
+        "copy_MBps_at_24": 99.385344,
+        "diagnostic_request_bytes": 3514368,
+        "format_id": 5,
+        "index": 15,
+        "nominal_span": [
+          6000,
+          3378
+        ],
+        "origin_fields": [
+          22,
+          14
+        ],
+        "pair": [
+          1,
+          1
+        ],
+        "pitch": 3072,
+        "pitch_multipliers": [
+          3,
+          3
+        ],
+        "window_fields": [
+          2048,
+          1126
+        ]
+      },
+      {
+        "active_fields": [
+          2000,
+          800
+        ],
+        "bayer_fields": [
+          2048,
+          809
+        ],
+        "copy_MBps_at_24": 59.645952,
+        "diagnostic_request_bytes": 2494464,
+        "format_id": 5,
+        "index": 16,
+        "nominal_span": [
+          6000,
+          4000
+        ],
+        "origin_fields": [
+          22,
+          8
+        ],
+        "pair": [
+          5,
+          3
+        ],
+        "pitch": 3072,
+        "pitch_multipliers": [
+          3,
+          5
+        ],
+        "window_fields": [
+          2048,
+          800
+        ]
+      },
+      {
+        "active_fields": [
+          2000,
+          676
+        ],
+        "bayer_fields": [
+          2048,
+          809
+        ],
+        "copy_MBps_at_24": 59.645952,
+        "diagnostic_request_bytes": 2131968,
+        "format_id": 5,
+        "index": 17,
+        "nominal_span": [
+          6000,
+          3380
+        ],
+        "origin_fields": [
+          22,
+          14
+        ],
+        "pair": [
+          5,
+          3
+        ],
+        "pitch": 3072,
+        "pitch_multipliers": [
+          3,
+          5
+        ],
+        "window_fields": [
+          2048,
+          676
+        ]
+      }
+    ],
+    "shared_block": {
+      "UHD_entries_fps": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        30,
+        30,
+        30,
+        30
+      ],
+      "both_models_identical": true,
+      "bytes": 15212,
+      "sha256": "7150614ec21bee80fb634a210a660fa7f2e7fa004603a663a2cd14553dea21ac"
+    },
+    "synthetic_subobjects": true,
+    "width_trials": {
+      "1080": {
+        "4": null,
+        "5": 1620,
+        "6": 2160,
+        "8": 2160
+      },
+      "1200": {
+        "4": null,
+        "5": 1800,
+        "6": 2400,
+        "8": 2400
+      },
+      "1500": {
+        "4": null,
+        "5": 2250,
+        "6": 3000,
+        "8": 3000
+      },
+      "1920": {
+        "4": null,
+        "5": 2880,
+        "6": 3840,
+        "8": 3840
+      },
+      "2000": {
+        "4": null,
+        "5": 3000,
+        "6": 4000,
+        "8": 4000
+      },
+      "2048": {
+        "4": null,
+        "5": 3072,
+        "6": 4096,
+        "8": 4096
+      },
+      "3840": {
+        "4": null,
+        "5": 5760,
+        "6": 7680,
+        "8": 7680
+      }
+    }
+  },
+  "log": {
+    "curve_sha256": "5a668c309d3da064c67826cf41c0d3f8fca2f44664788726cd5dad50f775d281",
+    "design_ev": [
+      -5.5,
+      3.4604401217742145
+    ],
+    "effective_output_codes": 237,
+    "instructions": 22204,
+    "linear_scale": 2066.7365792759056,
+    "mid_gray": 0.6137138726738062,
+    "mid_index": 23.250786516853935,
+    "neutral_gain": 6144,
+    "stored_peak": 16167
+  },
+  "model": "GR IIIx with physical ND",
+  "packed_update": false,
+  "raw_recorder": false,
+  "simulated_image_sha256": "db343fa8eae345059e1dc3def23415e3864f98c10559db4f54149cc5aa528b89",
+  "simulated_only": true,
+  "tests": {
+    "MA": {
+      "18": {
+        "coefficients": 540,
+        "instructions": 5092
+      },
+      "19": {
+        "coefficients": 540,
+        "instructions": 5092
+      },
+      "22": {
+        "coefficients": 540,
+        "instructions": 5092
+      },
+      "23": {
+        "coefficients": 540,
+        "instructions": 5092
+      }
+    },
+    "benchmark_direct_nd_count": 1296,
+    "branch_targets": 11,
+    "look_nd_combinations": 56,
+    "nd_guard": {
+      "still_example": {
+        "direct": [
+          1,
+          1
+        ],
+        "movie_only": [
+          0,
+          0
+        ],
+        "stock": [
+          0,
+          0
+        ],
+        "video_only": [
+          0,
+          0
+        ]
+      },
+      "test_cases": 4624,
+      "tests": {
+        "all_byte_values": 2048,
+        "fallback": 1920,
+        "missing_settings": 16,
+        "valid_movie": 640
+      }
+    },
+    "orders_identical": true,
+    "selector": {
+      "active": 518,
+      "full_scheduler": false,
+      "instructions": 59158,
+      "neutral": 255,
+      "selections": 773,
+      "tested_refresh_path": true
+    }
+  },
+  "uhd_recording": false,
+  "video": {
+    "display_candidates_IIIx": [
+      [
+        736,
+        480,
+        720,
+        480
+      ],
+      [
+        928,
+        600,
+        900,
+        600
+      ],
+      [
+        640,
+        360,
+        640,
+        360
+      ],
+      [
+        1280,
+        720,
+        1280,
+        720
+      ],
+      [
+        1920,
+        1080,
+        1920,
+        1080
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "display_candidates_IV": [
+      [
+        736,
+        480,
+        720,
+        480
+      ],
+      [
+        928,
+        600,
+        900,
+        600
+      ],
+      [
+        640,
+        360,
+        640,
+        360
+      ],
+      [
+        1280,
+        720,
+        1280,
+        720
+      ],
+      [
+        1920,
+        1080,
+        1920,
+        1080
+      ],
+      [
+        3840,
+        2160,
+        3840,
+        2160
+      ]
+    ],
+    "encoder_capability_proven": false,
+    "stock_kbps": {
+      "24": 16800,
+      "30": 21000,
+      "60": 42000
+    },
+    "trial_kbps": {
+      "24": 33600,
+      "30": 42000,
+      "60": 42000
+    }
+  }
+}

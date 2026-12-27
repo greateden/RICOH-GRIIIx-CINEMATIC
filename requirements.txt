@@ -1,0 +1,2 @@
+# Optional: only needed for synthetic Bayer, codecs and optical comparisons.
+numpy>=1.23,<3

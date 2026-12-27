@@ -1,0 +1,140 @@
+{
+  "sensor": "synthetic",
+  "firmware_code": "map initialization, pitch, slot selection",
+  "host_code": "buffer fabrication, TIFF 12-bit packing, crop, DNG sequence",
+  "real_time": false,
+  "tests": [
+    {
+      "map": 4,
+      "source_fields": [
+        2048,
+        809
+      ],
+      "synthetic_origin": [
+        22,
+        8
+      ],
+      "destination": [
+        1200,
+        800
+      ],
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "frames": 24,
+      "reference_match": true,
+      "sha256": "e46e379c11f8a3489ad3251ec255ed1e5298645cc4511e75d1cf16367b8ebcdc"
+    },
+    {
+      "map": 3,
+      "source_fields": [
+        2048,
+        1139
+      ],
+      "synthetic_origin": [
+        22,
+        10
+      ],
+      "destination": [
+        1080,
+        1080
+      ],
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "frames": 24,
+      "reference_match": true,
+      "sha256": "e914704d0edd3738edb0f4424d4cd73fe881a6c8f8eda489e91e2f2278fa2591"
+    },
+    {
+      "map": 3,
+      "source_fields": [
+        2048,
+        1139
+      ],
+      "synthetic_origin": [
+        22,
+        10
+      ],
+      "destination": [
+        1920,
+        1080
+      ],
+      "slots": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ],
+      "frames": 24,
+      "reference_match": true,
+      "sha256": "34c4a5d4c68a0998a3b13263764baf69e1a8b8e9cb49bcbc3ef7df4a86c67cd9"
+    }
+  ]
+}

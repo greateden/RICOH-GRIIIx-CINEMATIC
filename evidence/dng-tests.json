@@ -1,0 +1,257 @@
+{
+  "synthetic_only": true,
+  "reader": "0.21.4-Release",
+  "roundtrips": [
+    {
+      "size": [
+        1200,
+        800
+      ],
+      "bits": 10,
+      "frame_bytes": 1200642,
+      "payload_bytes": 1200000,
+      "MBps_24": 28.815408,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        1200,
+        800
+      ],
+      "bits": 12,
+      "frame_bytes": 1440642,
+      "payload_bytes": 1440000,
+      "MBps_24": 34.575408,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        1200,
+        800
+      ],
+      "bits": 14,
+      "frame_bytes": 1680642,
+      "payload_bytes": 1680000,
+      "MBps_24": 40.335408,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        1200,
+        800
+      ],
+      "bits": 16,
+      "frame_bytes": 1920642,
+      "payload_bytes": 1920000,
+      "MBps_24": 46.095408,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "bits": 10,
+      "frame_bytes": 1458642,
+      "payload_bytes": 1458000,
+      "MBps_24": 35.007408,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "bits": 12,
+      "frame_bytes": 1750242,
+      "payload_bytes": 1749600,
+      "MBps_24": 42.005808,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "bits": 14,
+      "frame_bytes": 2041842,
+      "payload_bytes": 2041200,
+      "MBps_24": 49.004208,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "bits": 16,
+      "frame_bytes": 2333442,
+      "payload_bytes": 2332800,
+      "MBps_24": 56.002608,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        1500,
+        1500
+      ],
+      "bits": 10,
+      "frame_bytes": 2813142,
+      "payload_bytes": 2812500,
+      "MBps_24": 67.515408,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        1500,
+        1500
+      ],
+      "bits": 12,
+      "frame_bytes": 3375642,
+      "payload_bytes": 3375000,
+      "MBps_24": 81.015408,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        1500,
+        1500
+      ],
+      "bits": 14,
+      "frame_bytes": 3938142,
+      "payload_bytes": 3937500,
+      "MBps_24": 94.515408,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        1500,
+        1500
+      ],
+      "bits": 16,
+      "frame_bytes": 4500642,
+      "payload_bytes": 4500000,
+      "MBps_24": 108.015408,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        2000,
+        2000
+      ],
+      "bits": 10,
+      "frame_bytes": 5000642,
+      "payload_bytes": 5000000,
+      "MBps_24": 120.015408,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        2000,
+        2000
+      ],
+      "bits": 12,
+      "frame_bytes": 6000642,
+      "payload_bytes": 6000000,
+      "MBps_24": 144.015408,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        2000,
+        2000
+      ],
+      "bits": 14,
+      "frame_bytes": 7000642,
+      "payload_bytes": 7000000,
+      "MBps_24": 168.015408,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        2000,
+        2000
+      ],
+      "bits": 16,
+      "frame_bytes": 8000642,
+      "payload_bytes": 8000000,
+      "MBps_24": 192.015408,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "bits": 10,
+      "frame_bytes": 2592642,
+      "payload_bytes": 2592000,
+      "MBps_24": 62.223408,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "bits": 12,
+      "frame_bytes": 3111042,
+      "payload_bytes": 3110400,
+      "MBps_24": 74.665008,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "bits": 14,
+      "frame_bytes": 3629442,
+      "payload_bytes": 3628800,
+      "MBps_24": 87.106608,
+      "exact_round_trip": true
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "bits": 16,
+      "frame_bytes": 4147842,
+      "payload_bytes": 4147200,
+      "MBps_24": 99.548208,
+      "exact_round_trip": true
+    }
+  ],
+  "clips": [
+    {
+      "size": [
+        1200,
+        800
+      ],
+      "frames": 24,
+      "sha256": "e46e379c11f8a3489ad3251ec255ed1e5298645cc4511e75d1cf16367b8ebcdc",
+      "bytes": 34575408
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "frames": 24,
+      "sha256": "e914704d0edd3738edb0f4424d4cd73fe881a6c8f8eda489e91e2f2278fa2591",
+      "bytes": 42005808
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 24,
+      "sha256": "34c4a5d4c68a0998a3b13263764baf69e1a8b8e9cb49bcbc3ef7df4a86c67cd9",
+      "bytes": 74665008
+    }
+  ],
+  "cfa_bad_positions_naive": 320000,
+  "cfa_bad_positions_tested": 0
+}

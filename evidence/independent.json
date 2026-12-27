@@ -1,0 +1,32 @@
+[
+  {
+    "width": 1200,
+    "height": 800,
+    "pix_fmt": "bayer_rggb16le",
+    "r_frame_rate": "24/1",
+    "nb_read_frames": "24",
+    "ffmpeg_first_frame_shift4_max_abs_code_difference": 1,
+    "libtiff_samples_checked": 23040000,
+    "libtiff_mismatches": 0
+  },
+  {
+    "width": 1080,
+    "height": 1080,
+    "pix_fmt": "bayer_rggb16le",
+    "r_frame_rate": "24/1",
+    "nb_read_frames": "24",
+    "ffmpeg_first_frame_shift4_max_abs_code_difference": 1,
+    "libtiff_samples_checked": 27993600,
+    "libtiff_mismatches": 0
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "pix_fmt": "bayer_rggb16le",
+    "r_frame_rate": "24/1",
+    "nb_read_frames": "24",
+    "ffmpeg_first_frame_shift4_max_abs_code_difference": 1,
+    "libtiff_samples_checked": 49766400,
+    "libtiff_mismatches": 0
+  }
+]

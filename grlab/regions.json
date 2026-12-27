@@ -1,0 +1,100 @@
+{
+  "manual": [
+    "0x532712ac",
+    "0x53273a34",
+    4,
+    "33017e7dd2accf330910a7e89561766ed7f3e915db91f253c26d68f0c61df77c",
+    "33017e7dd2accf330910a7e89561766ed7f3e915db91f253c26d68f0c61df77c"
+  ],
+  "bitrate": [
+    "0x5366a3e8",
+    "0x5366d9c0",
+    4,
+    "72a97c6dc3ae7d60a1fc571bbef2aac6b65b6918ba09b87a4feb7ed1f57a6fdd",
+    "72a97c6dc3ae7d60a1fc571bbef2aac6b65b6918ba09b87a4feb7ed1f57a6fdd"
+  ],
+  "dial1": [
+    "0x532952cc",
+    "0x53297a70",
+    4,
+    "282c6fd726149f2745527b9f49c452329da9f6bac04e338c1aafde36130c8181",
+    "282c6fd726149f2745527b9f49c452329da9f6bac04e338c1aafde36130c8181"
+  ],
+  "dial2": [
+    "0x532958b4",
+    "0x53298058",
+    4,
+    "0ca0e890ad3057fe83e1b9c220f1add14ebc2f4154bee3a763fd62fbeb02bf40",
+    "0ca0e890ad3057fe83e1b9c220f1add14ebc2f4154bee3a763fd62fbeb02bf40"
+  ],
+  "dial3": [
+    "0x53295e84",
+    "0x53298628",
+    4,
+    "47f1f0f74d6f6a70b1f355faa7add0e1567e612963b178f0bf51a5306958739e",
+    "47f1f0f74d6f6a70b1f355faa7add0e1567e612963b178f0bf51a5306958739e"
+  ],
+  "osd": [
+    "0x5301a760",
+    "0x5301a760",
+    44,
+    "d4921e6b58e8191c7019c301fad9506ee8886518cb6f7b5e6c767598881fb16f",
+    "d4921e6b58e8191c7019c301fad9506ee8886518cb6f7b5e6c767598881fb16f"
+  ],
+  "osd_tv": [
+    "0x5317bba8",
+    "0x5317cd1c",
+    4,
+    "934dd5d82020a48a03dcd2941a76e14a52445ae95cc2d303f3a88e73cd16dff8",
+    "934dd5d82020a48a03dcd2941a76e14a52445ae95cc2d303f3a88e73cd16dff8"
+  ],
+  "osd_av": [
+    "0x5317bcc4",
+    "0x5317ce38",
+    4,
+    "1d0c0efbdc448db849871f3444a4f80ceaeaef97605434cf37f3839b8fa7dff1",
+    "1d0c0efbdc448db849871f3444a4f80ceaeaef97605434cf37f3839b8fa7dff1"
+  ],
+  "mlive7": [
+    "0x5301a730",
+    "0x5301a730",
+    36,
+    "674105d34ca8a9333aaabc4a46a996d796540ab11038415d0933f777d1062a92",
+    "b69128fd0811f92909d223db5d7d29159cffab8c08e7c61e5db92927033bafd8"
+  ],
+  "ae_call": [
+    "0x5346c84c",
+    "0x5346f28c",
+    4,
+    "cc7e2b88f89db60bc905a90babbbee6073129a9c41e16de664b010b01f850945",
+    "cc7e2b88f89db60bc905a90babbbee6073129a9c41e16de664b010b01f850945"
+  ],
+  "nd_fixed": [
+    "0x5301a78c",
+    "0x5301a78c",
+    140,
+    "aee7378f5a1ecaece397687cdb9cc79b1c2b26e5b0f5d7a9f4a57f300168cd4f",
+    "8ab6fffb82ef8accde2c2597ed81d411789ee72ede3f27a72e7410185ec59dac"
+  ],
+  "nd_fixed_site": [
+    "0x5345431c",
+    "0x53456d5c",
+    4,
+    "e0860c43fb773014b5501763bd3c24a4d21e229e6ad7e8b90676d72472a6ff77",
+    "e0860c43fb773014b5501763bd3c24a4d21e229e6ad7e8b90676d72472a6ff77"
+  ],
+  "nd_get": [
+    "0x5301a818",
+    "0x5301a818",
+    64,
+    "bc4b11eeca46b368c2b74fbcdec4c07a62647d1683ec5e44b5d2423b21cc0aef",
+    "0581f4df3950520895f674b372ab88fe834a46c497706930da62472eb592f189"
+  ],
+  "nd_get_site": [
+    "0x534543d0",
+    "0x53456e10",
+    4,
+    "aa75c8366495d63931d2c6d0b065de36943ac5c583db1a9eb948e6e0f053cd48",
+    "10cf73553b881899ed05de73b68edad09826e92021f4c2785189d38a1fdeee88"
+  ]
+}

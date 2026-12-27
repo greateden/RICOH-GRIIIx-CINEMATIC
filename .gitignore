@@ -1,0 +1,24 @@
+# Private originals, samples, generated outputs and local notes
+/local/
+*.bin
+*.img
+*.zip
+*.dng
+*.DNG
+*.mov
+*.MOV
+*.cube
+*.raw
+*.RAW
+*.mkv
+*.mp4
+
+# Local environment
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

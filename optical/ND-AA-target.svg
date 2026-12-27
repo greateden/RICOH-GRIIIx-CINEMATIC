@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="276mm" height="155.25mm" viewBox="0 0 1920 1080">
+<title>GR IIIx | Neutral density and moiré reference</title>
+<desc>Print on matte white paper with no sharpening. Frame the outer rectangle. Center gray is a relative exposure reference. The four panels contain progressively finer line pairs.</desc>
+<defs>
+<g id="sweep" fill="#101010">
+<rect x="0.000" width="6.500" height="342"/>
+<rect x="13.000" width="6.201" height="342"/>
+<rect x="25.402" width="5.928" height="342"/>
+<rect x="37.258" width="5.679" height="342"/>
+<rect x="48.616" width="5.450" height="342"/>
+<rect x="59.515" width="5.239" height="342"/>
+<rect x="69.992" width="5.043" height="342"/>
+<rect x="80.079" width="4.862" height="342"/>
+<rect x="89.804" width="4.694" height="342"/>
+<rect x="99.192" width="4.537" height="342"/>
+<rect x="108.265" width="4.390" height="342"/>
+<rect x="117.045" width="4.253" height="342"/>
+<rect x="125.550" width="4.123" height="342"/>
+<rect x="133.797" width="4.002" height="342"/>
+<rect x="141.801" width="3.888" height="342"/>
+<rect x="149.576" width="3.779" height="342"/>
+<rect x="157.135" width="3.677" height="342"/>
+<rect x="164.490" width="3.581" height="342"/>
+<rect x="171.651" width="3.489" height="342"/>
+<rect x="178.629" width="3.402" height="342"/>
+<rect x="185.432" width="3.319" height="342"/>
+<rect x="192.070" width="3.240" height="342"/>
+<rect x="198.550" width="3.165" height="342"/>
+<rect x="204.879" width="3.093" height="342"/>
+<rect x="211.065" width="3.024" height="342"/>
+<rect x="217.114" width="2.959" height="342"/>
+<rect x="223.031" width="2.896" height="342"/>
+<rect x="228.823" width="2.836" height="342"/>
+<rect x="234.495" width="2.778" height="342"/>
+<rect x="240.051" width="2.723" height="342"/>
+<rect x="245.496" width="2.669" height="342"/>
+<rect x="250.835" width="2.618" height="342"/>
+<rect x="256.072" width="2.569" height="342"/>
+<rect x="261.210" width="2.522" height="342"/>
+<rect x="266.253" width="2.476" height="342"/>
+<rect x="271.205" width="2.432" height="342"/>
+<rect x="276.069" width="2.389" height="342"/>
+<rect x="280.848" width="2.348" height="342"/>
+<rect x="285.544" width="2.309" height="342"/>
+<rect x="290.162" width="2.270" height="342"/>
+<rect x="294.703" width="2.233" height="342"/>
+<rect x="299.170" width="2.197" height="342"/>
+<rect x="303.564" width="2.163" height="342"/>
+<rect x="307.890" width="2.129" height="342"/>
+<rect x="312.148" width="2.096" height="342"/>
+<rect x="316.341" width="2.065" height="342"/>
+<rect x="320.471" width="2.034" height="342"/>
+<rect x="324.539" width="2.004" height="342"/>
+<rect x="328.548" width="1.975" height="342"/>
+<rect x="332.499" width="1.947" height="342"/>
+<rect x="336.394" width="1.920" height="342"/>
+<rect x="340.234" width="1.894" height="342"/>
+<rect x="344.021" width="1.868" height="342"/>
+<rect x="347.757" width="1.843" height="342"/>
+<rect x="351.442" width="1.818" height="342"/>
+<rect x="355.078" width="1.794" height="342"/>
+<rect x="358.667" width="1.771" height="342"/>
+<rect x="362.209" width="1.749" height="342"/>
+<rect x="365.706" width="1.727" height="342"/>
+<rect x="369.159" width="1.705" height="342"/>
+<rect x="372.569" width="1.684" height="342"/>
+<rect x="375.938" width="1.664" height="342"/>
+<rect x="379.265" width="1.644" height="342"/>
+<rect x="382.553" width="1.624" height="342"/>
+<rect x="385.801" width="1.605" height="342"/>
+<rect x="389.011" width="1.587" height="342"/>
+<rect x="392.185" width="1.569" height="342"/>
+<rect x="395.322" width="1.551" height="342"/>
+<rect x="398.423" width="1.533" height="342"/>
+<rect x="401.490" width="1.516" height="342"/>
+<rect x="404.523" width="1.500" height="342"/>
+<rect x="407.523" width="1.484" height="342"/>
+<rect x="410.491" width="1.468" height="342"/>
+<rect x="413.426" width="1.452" height="342"/>
+<rect x="416.331" width="1.437" height="342"/>
+<rect x="419.205" width="1.422" height="342"/>
+<rect x="422.049" width="1.408" height="342"/>
+<rect x="424.864" width="1.393" height="342"/>
+<rect x="427.651" width="1.379" height="342"/>
+<rect x="430.409" width="1.366" height="342"/>
+<rect x="433.141" width="1.352" height="342"/>
+<rect x="435.845" width="1.339" height="342"/>
+<rect x="438.523" width="1.326" height="342"/>
+<rect x="441.175" width="1.313" height="342"/>
+<rect x="443.801" width="1.301" height="342"/>
+<rect x="446.403" width="1.289" height="342"/>
+<rect x="448.980" width="1.277" height="342"/>
+<rect x="451.534" width="1.265" height="342"/>
+<rect x="454.063" width="1.253" height="342"/>
+<rect x="456.570" width="1.242" height="342"/>
+<rect x="459.054" width="1.231" height="342"/>
+<rect x="461.516" width="1.220" height="342"/>
+<rect x="463.956" width="1.209" height="342"/>
+<rect x="466.374" width="1.199" height="342"/>
+<rect x="468.771" width="1.188" height="342"/>
+<rect x="471.148" width="1.178" height="342"/>
+<rect x="473.504" width="1.168" height="342"/>
+<rect x="475.840" width="1.158" height="342"/>
+<rect x="478.157" width="1.149" height="342"/>
+<rect x="480.454" width="1.139" height="342"/>
+<rect x="482.732" width="1.130" height="342"/>
+<rect x="484.991" width="1.120" height="342"/>
+<rect x="487.232" width="1.111" height="342"/>
+<rect x="489.455" width="1.102" height="342"/>
+<rect x="491.660" width="1.094" height="342"/>
+<rect x="493.847" width="1.085" height="342"/>
+<rect x="496.017" width="1.077" height="342"/>
+<rect x="498.170" width="1.068" height="342"/>
+<rect x="500.306" width="1.060" height="342"/>
+<rect x="502.426" width="1.052" height="342"/>
+<rect x="504.530" width="1.044" height="342"/>
+<rect x="506.617" width="1.036" height="342"/>
+<rect x="508.689" width="1.028" height="342"/>
+<rect x="510.746" width="1.021" height="342"/>
+<rect x="512.787" width="1.013" height="342"/>
+<rect x="514.813" width="1.006" height="342"/>
+<rect x="516.824" width="0.998" height="342"/>
+<rect x="518.821" width="0.991" height="342"/>
+<rect x="520.803" width="0.984" height="342"/>
+<rect x="522.771" width="0.977" height="342"/>
+<rect x="524.725" width="0.970" height="342"/>
+<rect x="526.665" width="0.963" height="342"/>
+<rect x="528.592" width="0.957" height="342"/>
+<rect x="530.505" width="0.950" height="342"/>
+<rect x="532.405" width="0.943" height="342"/>
+<rect x="534.292" width="0.937" height="342"/>
+<rect x="536.166" width="0.931" height="342"/>
+<rect x="538.028" width="0.924" height="342"/>
+<rect x="539.877" width="0.918" height="342"/>
+<rect x="541.713" width="0.912" height="342"/>
+<rect x="543.538" width="0.906" height="342"/>
+<rect x="545.350" width="0.900" height="342"/>
+<rect x="547.151" width="0.894" height="342"/>
+<rect x="548.939" width="0.889" height="342"/>
+<rect x="550.716" width="0.883" height="342"/>
+<rect x="552.482" width="0.877" height="342"/>
+<rect x="554.237" width="0.872" height="342"/>
+<rect x="555.980" width="0.866" height="342"/>
+<rect x="557.713" width="0.861" height="342"/>
+<rect x="559.434" width="0.855" height="342"/>
+<rect x="561.145" width="0.850" height="342"/>
+<rect x="562.845" width="0.845" height="342"/>
+<rect x="564.535" width="0.840" height="342"/>
+<rect x="566.215" width="0.835" height="342"/>
+<rect x="567.884" width="0.830" height="342"/>
+<rect x="569.543" width="0.825" height="342"/>
+<rect x="571.193" width="0.820" height="342"/>
+<rect x="572.832" width="0.815" height="342"/>
+<rect x="574.462" width="0.810" height="342"/>
+<rect x="576.082" width="0.805" height="342"/>
+<rect x="577.693" width="0.801" height="342"/>
+<rect x="579.294" width="0.796" height="342"/>
+<rect x="580.886" width="0.791" height="342"/>
+<rect x="582.469" width="0.787" height="342"/>
+<rect x="584.043" width="0.782" height="342"/>
+<rect x="585.608" width="0.778" height="342"/>
+<rect x="587.164" width="0.774" height="342"/>
+<rect x="588.711" width="0.769" height="342"/>
+<rect x="590.249" width="0.765" height="342"/>
+<rect x="591.779" width="0.761" height="342"/>
+<rect x="593.301" width="0.757" height="342"/>
+<rect x="594.814" width="0.752" height="342"/>
+<rect x="596.319" width="0.748" height="342"/>
+<rect x="597.816" width="0.744" height="342"/>
+<rect x="599.305" width="0.740" height="342"/>
+<rect x="600.785" width="0.736" height="342"/>
+<rect x="602.258" width="0.732" height="342"/>
+<rect x="603.723" width="0.729" height="342"/>
+<rect x="605.180" width="0.725" height="342"/>
+<rect x="606.629" width="0.721" height="342"/>
+<rect x="608.071" width="0.717" height="342"/>
+<rect x="609.505" width="0.713" height="342"/>
+<rect x="610.932" width="0.710" height="342"/>
+<rect x="612.352" width="0.706" height="342"/>
+<rect x="613.764" width="0.703" height="342"/>
+<rect x="615.169" width="0.699" height="342"/>
+<rect x="616.567" width="0.695" height="342"/>
+<rect x="617.958" width="0.692" height="342"/>
+<rect x="619.342" width="0.688" height="342"/>
+<rect x="620.719" width="0.685" height="342"/>
+<rect x="622.089" width="0.682" height="342"/>
+<rect x="623.452" width="0.678" height="342"/>
+<rect x="624.808" width="0.675" height="342"/>
+<rect x="626.158" width="0.672" height="342"/>
+<rect x="627.502" width="0.668" height="342"/>
+<rect x="628.838" width="0.665" height="342"/>
+<rect x="630.169" width="0.662" height="342"/>
+<rect x="631.493" width="0.659" height="342"/>
+<rect x="632.810" width="0.656" height="342"/>
+<rect x="634.121" width="0.653" height="342"/>
+<rect x="635.427" width="0.649" height="342"/>
+<rect x="636.725" width="0.646" height="342"/>
+<rect x="638.018" width="0.643" height="342"/>
+<rect x="639.305" width="0.640" height="342"/>
+</g>
+<g id="corner" fill="none" stroke="#101010" stroke-width="9"><path d="M26 83V26H83"/></g>
+<clipPath id="panel"><rect width="640" height="342"/></clipPath></defs>
+<rect width="1920" height="1080" fill="white"/>
+<rect x="4" y="4" width="1912" height="1072" fill="none" stroke="#101010" stroke-width="4"/>
+<use xlink:href="#corner"/><use xlink:href="#corner" transform="translate(1920 0) scale(-1 1)"/>
+<use xlink:href="#corner" transform="translate(0 1080) scale(1 -1)"/>
+<use xlink:href="#corner" transform="translate(1920 1080) scale(-1 -1)"/>
+<g fill="#101010" font-family="DejaVu Sans, sans-serif" text-anchor="middle">
+<text x="960" y="76" font-size="30" font-weight="bold" letter-spacing="5">GR IIIx  /  24p</text>
+<text x="960" y="1020" font-size="20" letter-spacing="4">ND    +    AA     /     FRAME TO OUTER BORDER</text>
+<text x="960" y="218" font-size="22" letter-spacing="3">VERTICAL</text>
+<text x="960" y="840" font-size="22" letter-spacing="3">DIAGONAL</text>
+<text x="960" y="940" font-size="15" letter-spacing="2">01  /  PRINT</text>
+</g>
+<use xlink:href="#sweep" transform="translate(82 125)"/>
+<use xlink:href="#sweep" transform="translate(1838 125) scale(-1 1)"/>
+<g transform="translate(82 613)" clip-path="url(#panel)"><use xlink:href="#sweep" transform="matrix(1 0 0.15 1 -25 0)"/></g>
+<g transform="translate(1198 613)" clip-path="url(#panel)"><use xlink:href="#sweep" transform="matrix(-1 0 -0.15 1 665 0)"/></g>
+<rect x="778" y="352" width="364" height="376" fill="#808080"/>
+<path d="M782 285h356M782 774h356M82 540h640M1198 540h640" fill="none" stroke="#101010" stroke-width="2"/>
+<rect x="100" y="498" width="77" height="84" fill="rgb(16,16,16)"/>
+<rect x="188" y="498" width="77" height="84" fill="rgb(51,51,51)"/>
+<rect x="276" y="498" width="77" height="84" fill="rgb(91,91,91)"/>
+<rect x="364" y="498" width="77" height="84" fill="rgb(128,128,128)"/>
+<rect x="452" y="498" width="77" height="84" fill="rgb(164,164,164)"/>
+<rect x="540" y="498" width="77" height="84" fill="rgb(204,204,204)"/>
+<rect x="628" y="498" width="77" height="84" fill="rgb(240,240,240)"/>
+<rect x="1216" y="498" width="77" height="84" fill="rgb(16,16,16)"/>
+<rect x="1304" y="498" width="77" height="84" fill="rgb(51,51,51)"/>
+<rect x="1392" y="498" width="77" height="84" fill="rgb(91,91,91)"/>
+<rect x="1480" y="498" width="77" height="84" fill="rgb(128,128,128)"/>
+<rect x="1568" y="498" width="77" height="84" fill="rgb(164,164,164)"/>
+<rect x="1656" y="498" width="77" height="84" fill="rgb(204,204,204)"/>
+<rect x="1744" y="498" width="77" height="84" fill="rgb(240,240,240)"/>
+</svg>

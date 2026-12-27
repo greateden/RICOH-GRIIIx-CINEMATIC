@@ -1,0 +1,34 @@
+The video and ND experiments adapt judgem00/gr3-look-editor (core/src/video.rs).
+The frame reader follows that project's documented update container format.
+https://github.com/judgem00/gr3-look-editor/blob/master/LICENSE
+
+MIT License
+
+Copyright (c) 2026 judgem00
+Copyright (c) 2026 GRIIIx-cinema-recipe-log contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The comparison uses the stage sequence and input digests published by
+fufuNsoup/GRIIIx-cinema-recipe-log. The Git history contains no Ricoh firmware.
+The original ZIP files supplied by the owner are in local/inputs in this
+private handoff only. They are outside Git and the license above. Do not
+publish the private folder. No modified firmware image is included.
+
+Color math and recipe references: fufuNsoup/GRIIIx-cinema-recipe-log (tools/extract_gr4.py, make_stage9.py, make_stage11.py) and judgem00/gr3-look-editor (core/src/grlog.rs, multiaxial.rs). The scalar interpreter, experimental memory layout and synthetic RAW tests were written for this lab.
