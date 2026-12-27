@@ -1,0 +1,10 @@
+output,maps,operation,fps,packed_bits,frame_bytes,MBps,budget_MBps,margin_MBps,peak_MB_100ms_stalls,pending_MB_after_60s,sensor_precision,camera_capture
+1200x800,4/16,CFA select 3/5 of columns,24,10,1200000,28.8,45.6,16.8,3.6,0.0,unknown,untested
+1200x800,4/16,CFA select 3/5 of columns,24,12,1440000,34.56,45.6,11.04,4.335,0.0,unknown,untested
+1200x800,4/16,CFA select 3/5 of columns,24,14,1680000,40.32,45.6,5.28,5.295,0.0,unknown,untested
+1080x1080,3/15,even-origin square crop,24,10,1458000,34.992,45.6,10.608,4.407,0.0,unknown,untested
+1080x1080,3/15,even-origin square crop,24,12,1749600,41.9904,45.6,3.6096,5.5734,0.0,unknown,untested
+1080x1080,3/15,even-origin square crop,24,14,2041200,48.9888,45.6,-3.3888,6.7398,0.0,unknown,untested
+1920x1080,3/15,even-origin wide crop,24,10,2592000,62.208,45.6,-16.608,485.855,483.48,unknown,untested
+1920x1080,3/15,even-origin wide crop,24,12,3110400,74.6496,45.6,-29.0496,1232.351,1229.976,unknown,untested
+1920x1080,3/15,even-origin wide crop,24,14,3628800,87.0912,45.6,-41.4912,1978.847,1976.472,unknown,untested
