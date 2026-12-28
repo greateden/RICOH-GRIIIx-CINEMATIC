@@ -1,0 +1,107 @@
+{
+  "camera_tested": false,
+  "watts": null,
+  "thermal_stop_seconds": null,
+  "simulations": [
+    {
+      "map": 4,
+      "size": [
+        1200,
+        800
+      ],
+      "idle_events": 1440,
+      "idle_submissions": 0,
+      "verified": 2880,
+      "peak": 7,
+      "pending_at_stop": 1,
+      "pending_after_drain": 0,
+      "idle_output_bytes": 0,
+      "always_on_extra_bytes": 2076180480,
+      "output_pool_bytes": 11534336
+    },
+    {
+      "map": 16,
+      "size": [
+        1200,
+        800
+      ],
+      "idle_events": 1440,
+      "idle_submissions": 0,
+      "verified": 2880,
+      "peak": 7,
+      "pending_at_stop": 1,
+      "pending_after_drain": 0,
+      "idle_output_bytes": 0,
+      "always_on_extra_bytes": 2076180480,
+      "output_pool_bytes": 11534336
+    },
+    {
+      "map": 3,
+      "size": [
+        1080,
+        1080
+      ],
+      "idle_events": 1440,
+      "idle_submissions": 0,
+      "verified": 2880,
+      "peak": 8,
+      "pending_at_stop": 2,
+      "pending_after_drain": 0,
+      "idle_output_bytes": 0,
+      "always_on_extra_bytes": 2524446720,
+      "output_pool_bytes": 14024704
+    }
+  ],
+  "benchmark": {
+    "machine": "arm64",
+    "python": "3.12.4",
+    "numpy": "2.2.6",
+    "warmup": 24,
+    "samples": 400,
+    "seed": 171,
+    "rows": [
+      {
+        "map": 4,
+        "identical": 424,
+        "previous": {
+          "cpu_median_us": 1000.0,
+          "wall_median_us": 1000.25,
+          "wall_p99_us": 1162.23
+        },
+        "current": {
+          "cpu_median_us": 438.0,
+          "wall_median_us": 437.73,
+          "wall_p99_us": 497.13
+        }
+      },
+      {
+        "map": 16,
+        "identical": 424,
+        "previous": {
+          "cpu_median_us": 995.0,
+          "wall_median_us": 994.54,
+          "wall_p99_us": 1073.1
+        },
+        "current": {
+          "cpu_median_us": 439.0,
+          "wall_median_us": 439.27,
+          "wall_p99_us": 484.26
+        }
+      },
+      {
+        "map": 3,
+        "identical": 424,
+        "previous": {
+          "cpu_median_us": 85.0,
+          "wall_median_us": 84.42,
+          "wall_p99_us": 117.84
+        },
+        "current": {
+          "cpu_median_us": 85.0,
+          "wall_median_us": 84.35,
+          "wall_p99_us": 117.6
+        }
+      }
+    ]
+  }
+}

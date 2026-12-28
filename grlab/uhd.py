@@ -89,7 +89,7 @@ def window(t, config, sizes):
                 forced_padded_active_offset=hwords(t, service+424, 6))
 
 
-def driver(t, index, clock_code):
+def driver(t, index, clock_code, *, grid=None):
     """Use the 24p movie settings with explicit size and timing codes.
 
     All putative output addresses are backed by private, zeroed test buffers.
@@ -112,8 +112,14 @@ def driver(t, index, clock_code):
     # Omit the peripheral setup call. Read rate and mode before byte swapping.
     t.run(t.r[14], (0x530e5f04,))
     clocks = [t.read(t.r[11]-offset, 4) for offset in (20, 24)]
-    require(hwords(t, fields+104, 4) == [0, clocks[0], 0, clocks[1]], 'Timing pair')
+    halves = [part for value in clocks for part in (value >> 16, value & 0xffff)]
+    require(hwords(t, fields+104, 4) == halves, 'Timing pair')
     mode = t.read(fields+904, 2)
+    if grid is not None:
+        # Counterfactual only. Leave the independent block-count selector intact.
+        require(index == 37 and hwords(t, fields+920, 2) == [192, 108], 'Grid control')
+        for i, value in enumerate(grid):
+            t.write(fields+920+2*i, 2, value)
     t.run(0x530e5f04, (0x53766750,))
     require(t.r[:2] == [fields, 1152], 'Unexpected driver block')
     # Separate buffer-size consumer of the previously stored index.

@@ -1,5 +1,6 @@
 """Audit supplied 24 Hz trace measurements against a fixed-view 3:2 DNG."""
 import argparse
+from bisect import bisect_left, bisect_right
 import csv
 import json
 from pathlib import Path
@@ -13,6 +14,41 @@ MINUTE = FPS * 60
 CLOCK_US = 2000
 TARGET_US = 20000
 DISPATCH = Path(__file__).resolve().parents[1]/'evidence/baseline.json'
+
+
+def exposure_windows(stamps, finishes=None):
+    """Count consecutive exposures in [start, start + 60 s) within observed time.
+
+    Callers check the counters. Between consecutive exposures the count can
+    only rise as the right edge advances. Include both the start at a given
+    exposure and the right-hand limit just after it, accounting for ties.
+    """
+    require(stamps and all(a < b for a, b in zip(stamps, stamps[1:])), 'Exposure order')
+    if finishes is not None:
+        require(len(finishes) == len(stamps) and all(a <= b for a, b in zip(stamps, finishes))
+                and all(a <= b for a, b in zip(finishes, finishes[1:])), 'Write order')
+    duration = 60_000_000
+    last = stamps[-1]-duration
+    counts, after, pending = [], [], []
+    for i, start in enumerate(stamps):
+        if start > last:
+            break
+        end = start+duration
+        stop = bisect_left(stamps, end)
+        counts.append(stop-i)
+        if start < last:
+            after.append(bisect_right(stamps, end)-i-1)
+        if finishes is not None:
+            pending.append(stop-bisect_right(finishes, end, i, stop))
+    if not counts:
+        return dict(exposure_starts=0, exact_1440=None)
+    final = len(stamps)-1-bisect_left(stamps, last)
+    low, high = min([*counts, *after]), max(max(counts), final)
+    result = dict(exposure_starts=len(counts), at_exposure=[min(counts), max(counts)],
+                  all_starts=[low, high], exact_1440=low == high == MINUTE)
+    if pending:
+        result.update(starts_with_pending=sum(n > 0 for n in pending), max_pending=max(pending))
+    return result
 
 
 def dng_size(data):
@@ -71,7 +107,7 @@ def projected_edges(reference, marks, size, observed):
     return result
 
 
-def audit(rows, reference, marks):
+def audit(rows, reference, marks, *, strict_24=False):
     """Check complete consecutive movie events. Reject missing or contradictory rows."""
     require(rows and rows[0]['phase'] == 'live', 'Include the last Live View event')
     live, *movie = rows
@@ -90,6 +126,8 @@ def audit(rows, reference, marks):
     jitter = source_error = optical = release_lag = 0
     min_slack = None
     finishes, gaps = [], []
+    peak = max_copy = max_finish = 0
+    min_margin = None
     for i, row in enumerate(movie):
         def value(name):
             return int(row[name])
@@ -104,12 +142,16 @@ def audit(rows, reference, marks):
             require(all(a > b for a, b in zip((capture, stamp, target, source), previous)),
                     f'Repeated or reversed exposure at {i}')
             gaps.append(stamp-previous[1])
+            if strict_24:
+                require(source == previous[3]+1, f'Missing source exposure at {i}')
         previous = capture, stamp, target, source
         jitter = max(jitter, abs((capture-start)*FPS-i*1_000_000))
         source_error = max(source_error, abs((stamp-initial_stamp)*FPS-i*1_000_000))
         delta = (target-initial_target)*1000 - (stamp-initial_stamp)
         optical = max(optical, abs(delta))
         require(jitter <= CLOCK_US*FPS and optical <= TARGET_US, f'Clock drift at {i}')
+        if strict_24:
+            require(source >= 0 and source_error <= CLOCK_US*FPS, f'Source off 24 Hz grid at {i}')
         acquire, copy = value('acquire_us'), value('copy_done_us')
         release, finish = value('release_us'), value('finish_us')
         require(slot in range(4) and acquire <= capture <= copy <= release,
@@ -121,6 +163,13 @@ def audit(rows, reference, marks):
             require(slack >= 0, f'Slot reused before release at {i}')
             min_slack = slack if min_slack is None else min(slack, min_slack)
         released[slot] = release
+        if strict_24:
+            # Reserve at capture. Count the record being written and free
+            # completed records before a coincident arrival.
+            peak = max(peak, i+1-bisect_right(finishes, capture))
+            max_copy = max(max_copy, copy-capture)
+            max_finish = max(max_finish, finish-capture)
+            min_margin = release-copy if min_margin is None else min(min_margin, release-copy)
         finishes.append(finish)
         release_lag = max(release_lag, release-capture)
         edges.append(projected_edges(reference, marks, size, [float(row[k]) for k in EDGES]))
@@ -130,12 +179,16 @@ def audit(rows, reference, marks):
     # For a FIFO the last write in each rolling window is the latest to finish.
     late = sum(f > int(movie[i]['capture_us'])+60_000_000
                for i, f in enumerate(finishes[MINUTE-1:]))
+    extra = dict(strict_24=True, peak_output_records=peak, max_copy_us=max_copy,
+                 max_finish_lag_us=max_finish, min_copy_to_release_us=min_margin,
+                 source_minutes=exposure_windows([int(r['source_us']) for r in movie], finishes),
+                 max_source_error_us=round(source_error/FPS, 3)) if strict_24 else {}
     return dict(live=original, movie=applied, same_map=original[1] == applied[1], size=size,
                 distinct_events=len(movie), windows=len(movie)-MINUTE+1, windows_with_pending=late,
                 source_gap_us=[min(gaps), max(gaps)], source_on_24_grid=source_error <= CLOCK_US*FPS,
                 max_clock_error_us=round(jitter/FPS, 3), max_target_error_us=optical,
                 max_release_lag_us=release_lag, min_slot_slack_us=min_slack,
-                projected_edges=bounds, edges_within_one_percent=matches)
+                projected_edges=bounds, edges_within_one_percent=matches, **extra)
 
 
 def main():
@@ -143,13 +196,15 @@ def main():
     parser.add_argument('reference', type=Path)
     parser.add_argument('trace', type=Path)
     parser.add_argument('--marks', nargs=4, type=float, required=True, metavar=EDGES)
+    parser.add_argument('--strict-24', action='store_true',
+                        help='require consecutive exposure counters and a 24 Hz source clock')
     args = parser.parse_args()
     try:
         data = args.reference.read_bytes()
         size = dng_size(data)
         with args.trace.open(newline='', encoding='utf-8-sig') as f:
             rows = list(csv.DictReader(f))
-        result = audit(rows, size, args.marks)
+        result = audit(rows, size, args.marks, strict_24=args.strict_24)
         print(json.dumps(dict(evidence='supplied measurements', reference_sha256=sha(data),
                               reference_size=size, **result), indent=2))
     except (OSError, StructError, csv.Error, ValueError, KeyError, TypeError) as exc:

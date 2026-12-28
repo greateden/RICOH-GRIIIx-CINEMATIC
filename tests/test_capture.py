@@ -63,6 +63,33 @@ class CaptureTests(unittest.TestCase):
         result = audit(rows, SIZE, MARKS)
         self.assertFalse(result['source_on_24_grid'])
         self.assertEqual(result['source_gap_us'], [40000, 80000])
+        with self.assertRaisesRegex(ValueError, 'Source off'):
+            audit(rows, SIZE, MARKS, strict_24=True)
+
+    def test_strict_square_queue_and_skipped_exposure(self):
+        from grlab.continuity import Trial, schedule
+        rows = trace()[:2]
+        template = rows.pop()
+        stats, events = schedule(Trial())
+        for i, (stamp, finish) in enumerate(events):
+            now = stamp+100000
+            rows.append(dict(template, sequence=i, selector=1, map=3, width=1080, height=1080,
+                             left=240, right=840, top=274, bottom=807, capture_us=now,
+                             source=i+10, source_us=now, target_ms=now//1000, slot=i%4,
+                             acquire_us=now, copy_done_us=now+8000, release_us=now+10000,
+                             finish_us=finish+100000))
+        result = audit(rows, SIZE, MARKS, strict_24=True)
+        self.assertEqual(result['windows'], 1441)
+        self.assertEqual(result['source_minutes']['at_exposure'], [1440, 1441])
+        self.assertFalse(result['source_minutes']['exact_1440'])
+        self.assertEqual(result['windows_with_pending'], stats['windows_with_pending'])
+        self.assertEqual(stats['windows_with_pending'], 1441)
+        self.assertEqual(result['peak_output_records'], stats['peak'])
+        self.assertEqual(result['max_copy_us'], 8000)
+        self.assertEqual(result['min_copy_to_release_us'], 2000)
+        rows[-1]['source'] += 1
+        with self.assertRaisesRegex(ValueError, 'Missing source'):
+            audit(rows, SIZE, MARKS, strict_24=True)
 
     @unittest.skipUnless(importlib.util.find_spec('numpy'), 'NumPy required')
     def test_dng_and_csv_cli(self):
@@ -79,7 +106,10 @@ class CaptureTests(unittest.TestCase):
                 writer.writeheader()
                 writer.writerows(rows)
             report = json.loads(subprocess.check_output(
-                [sys.executable, '-m', 'grlab.capture', raw, events, '--marks', *map(str, MARKS)]))
+                [sys.executable, '-m', 'grlab.capture', raw, events, '--strict-24',
+                 '--marks', *map(str, MARKS)]))
+            self.assertTrue(report['strict_24'])
+            self.assertIsNone(report['source_minutes']['exact_1440'])
             self.assertEqual(report['distinct_events'], 1440)
             self.assertTrue(report['source_on_24_grid'])
             self.assertEqual(report['reference_size'], list(SIZE))

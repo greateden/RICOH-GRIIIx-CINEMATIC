@@ -1,0 +1,543 @@
+{
+  "camera_tested": false,
+  "measured_adc_bits": null,
+  "completed_exposures": null,
+  "injected_messages": [
+    "0x65c40809",
+    "0x65c4080a"
+  ],
+  "gate_for_arguments_0_to_6": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0
+  ],
+  "flag_2411_2412_after_8a54_after_8e28": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0
+    ]
+  ],
+  "gate_on": [
+    {
+      "choice": 5,
+      "map": 4,
+      "format": 8,
+      "pitch": 4096,
+      "flag83": 1,
+      "field2": 1,
+      "cis": 0,
+      "drives": [
+        1,
+        12
+      ],
+      "lookup": null,
+      "selector": 38,
+      "vertical": {
+        "record": 38,
+        "phase": 0,
+        "raw": [
+          899,
+          1469
+        ]
+      },
+      "wait_argument": 1000
+    },
+    {
+      "choice": 4,
+      "map": 16,
+      "format": 8,
+      "pitch": 4096,
+      "flag83": 1,
+      "field2": 1,
+      "cis": 0,
+      "drives": [
+        1,
+        10
+      ],
+      "lookup": null,
+      "selector": 36,
+      "vertical": {
+        "record": 38,
+        "phase": 0,
+        "raw": [
+          899,
+          1469
+        ]
+      },
+      "wait_argument": 1000
+    },
+    {
+      "choice": 1,
+      "map": 12,
+      "format": 8,
+      "pitch": 12160,
+      "flag83": 1,
+      "field2": 1,
+      "cis": 0,
+      "drives": [
+        1,
+        4
+      ],
+      "lookup": null,
+      "selector": 31,
+      "vertical": {
+        "record": 23,
+        "phase": 0,
+        "raw": [
+          2039,
+          2041
+        ]
+      },
+      "wait_argument": 1000
+    },
+    {
+      "choice": 2,
+      "map": 14,
+      "format": 8,
+      "pitch": 4096,
+      "flag83": 1,
+      "field2": 1,
+      "cis": 0,
+      "drives": [
+        1,
+        6
+      ],
+      "lookup": null,
+      "selector": 32,
+      "vertical": {
+        "record": 38,
+        "phase": 0,
+        "raw": [
+          899,
+          1469
+        ]
+      },
+      "wait_argument": 1000
+    },
+    {
+      "choice": 3,
+      "map": 2,
+      "format": 8,
+      "pitch": 4096,
+      "flag83": 1,
+      "field2": 1,
+      "cis": 0,
+      "drives": [
+        1,
+        8
+      ],
+      "lookup": null,
+      "selector": 34,
+      "vertical": {
+        "record": 38,
+        "phase": 0,
+        "raw": [
+          899,
+          1469
+        ]
+      },
+      "wait_argument": 1000
+    },
+    {
+      "choice": 6,
+      "map": 6,
+      "format": 8,
+      "pitch": 4096,
+      "flag83": 1,
+      "field2": 1,
+      "cis": 0,
+      "drives": [
+        1,
+        14
+      ],
+      "lookup": null,
+      "selector": 40,
+      "vertical": {
+        "record": 38,
+        "phase": 0,
+        "raw": [
+          899,
+          1469
+        ]
+      },
+      "wait_argument": 1000
+    },
+    {
+      "choice": 7,
+      "map": 7,
+      "format": 8,
+      "pitch": 4096,
+      "flag83": 1,
+      "field2": 1,
+      "cis": 0,
+      "drives": [
+        1,
+        16
+      ],
+      "lookup": null,
+      "selector": 42,
+      "vertical": {
+        "record": 38,
+        "phase": 0,
+        "raw": [
+          899,
+          1469
+        ]
+      },
+      "wait_argument": 1000
+    },
+    {
+      "choice": 8,
+      "map": 8,
+      "format": 8,
+      "pitch": 4096,
+      "flag83": 1,
+      "field2": 1,
+      "cis": 0,
+      "drives": [
+        1,
+        17
+      ],
+      "lookup": null,
+      "selector": 44,
+      "vertical": {
+        "record": 38,
+        "phase": 0,
+        "raw": [
+          899,
+          1469
+        ]
+      },
+      "wait_argument": 1000
+    },
+    {
+      "choice": 9,
+      "map": 9,
+      "format": 8,
+      "pitch": 4096,
+      "flag83": 1,
+      "field2": 1,
+      "cis": 0,
+      "drives": [
+        1,
+        18
+      ],
+      "lookup": null,
+      "selector": 45,
+      "vertical": {
+        "record": 38,
+        "phase": 0,
+        "raw": [
+          899,
+          1469
+        ]
+      },
+      "wait_argument": 1000
+    },
+    {
+      "choice": 10,
+      "map": 13,
+      "format": 8,
+      "pitch": 4096,
+      "flag83": 1,
+      "field2": 1,
+      "cis": 0,
+      "drives": [
+        1,
+        15
+      ],
+      "lookup": null,
+      "selector": 46,
+      "vertical": {
+        "record": 38,
+        "phase": 0,
+        "raw": [
+          899,
+          1469
+        ]
+      },
+      "wait_argument": 1000
+    }
+  ],
+  "gate_off": [
+    {
+      "choice": 5,
+      "map": 4,
+      "format": 8,
+      "pitch": 4096,
+      "flag83": 0,
+      "field2": 0,
+      "cis": 0,
+      "drives": [
+        1
+      ],
+      "lookup": null,
+      "vertical": {
+        "record": 1,
+        "phase": 1,
+        "raw": [
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "choice": 4,
+      "map": 16,
+      "format": 8,
+      "pitch": 4096,
+      "flag83": 0,
+      "field2": 0,
+      "cis": 0,
+      "drives": [
+        1
+      ],
+      "lookup": null,
+      "vertical": {
+        "record": 1,
+        "phase": 1,
+        "raw": [
+          2,
+          0
+        ]
+      }
+    }
+  ],
+  "option17": [
+    {
+      "choice": 5,
+      "map": 4,
+      "format": 8,
+      "pitch": 4096,
+      "flag83": 0,
+      "field2": 1,
+      "cis": 0,
+      "drives": [
+        1
+      ],
+      "lookup": {
+        "record": 20,
+        "field10": 1165
+      },
+      "vertical": {
+        "record": 1,
+        "phase": 1,
+        "raw": [
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "choice": 4,
+      "map": 16,
+      "format": 8,
+      "pitch": 4096,
+      "flag83": 0,
+      "field2": 1,
+      "cis": 0,
+      "drives": [
+        1
+      ],
+      "lookup": {
+        "record": 20,
+        "field10": 1165
+      },
+      "vertical": {
+        "record": 1,
+        "phase": 1,
+        "raw": [
+          2,
+          0
+        ]
+      }
+    }
+  ],
+  "controls": {
+    "cis_injected": [
+      {
+        "choice": 5,
+        "map": 4,
+        "format": 8,
+        "pitch": 4096,
+        "flag83": 0,
+        "field2": 1,
+        "cis": 1,
+        "drives": [
+          2
+        ],
+        "lookup": {
+          "record": 21,
+          "field10": 874
+        },
+        "vertical": {
+          "record": 2,
+          "phase": 1,
+          "raw": [
+            2,
+            0
+          ]
+        }
+      },
+      {
+        "choice": 5,
+        "map": 4,
+        "format": 8,
+        "pitch": 4096,
+        "flag83": 0,
+        "field2": 1,
+        "cis": 2,
+        "drives": [
+          3
+        ],
+        "lookup": {
+          "record": 22,
+          "field10": 692
+        },
+        "vertical": {
+          "record": 3,
+          "phase": 1,
+          "raw": [
+            2,
+            0
+          ]
+        }
+      },
+      {
+        "choice": 5,
+        "map": 4,
+        "format": 8,
+        "pitch": 4096,
+        "flag83": 1,
+        "field2": 1,
+        "cis": 1,
+        "drives": [
+          2,
+          12
+        ],
+        "lookup": null,
+        "selector": 38,
+        "vertical": {
+          "record": 38,
+          "phase": 0,
+          "raw": [
+            899,
+            1469
+          ]
+        },
+        "wait_argument": 1000
+      },
+      {
+        "choice": 5,
+        "map": 4,
+        "format": 8,
+        "pitch": 4096,
+        "flag83": 1,
+        "field2": 1,
+        "cis": 2,
+        "drives": [
+          3,
+          12
+        ],
+        "lookup": null,
+        "selector": 38,
+        "vertical": {
+          "record": 38,
+          "phase": 0,
+          "raw": [
+            899,
+            1469
+          ]
+        },
+        "wait_argument": 1000
+      }
+    ],
+    "seed78_100": {
+      "choice": 5,
+      "map": 4,
+      "format": 8,
+      "pitch": 4096,
+      "flag83": 0,
+      "field2": 1,
+      "cis": 0,
+      "drives": [
+        1
+      ],
+      "lookup": {
+        "record": 20,
+        "field10": 1165
+      },
+      "vertical": {
+        "record": 1,
+        "phase": 1,
+        "raw": [
+          202,
+          0
+        ]
+      }
+    },
+    "flag2411_view": {
+      "choice": 5,
+      "map": 4,
+      "format": 8,
+      "pitch": 4096,
+      "flag83": 1,
+      "field2": 1,
+      "cis": 0,
+      "drives": [
+        12
+      ],
+      "lookup": null,
+      "selector": 38,
+      "vertical": {
+        "record": 38,
+        "phase": 0,
+        "raw": [
+          899,
+          1469
+        ]
+      },
+      "wait_argument": 1000
+    },
+    "flag2411_option17": {
+      "choice": 5,
+      "map": 4,
+      "format": 8,
+      "pitch": 4096,
+      "flag83": 0,
+      "field2": 1,
+      "cis": 0,
+      "drives": [],
+      "lookup": {
+        "record": 20,
+        "field10": 1165
+      },
+      "vertical": null,
+      "stopped_at": "0x536518c8"
+    }
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "camera_tested": false,
+  "measured_adc_bits": null,
+  "halfwords_tested": 65536,
+  "still_code_drive_sync": {
+    "12": [
+      2,
+      3,
+      22
+    ],
+    "13": [
+      1,
+      2,
+      21
+    ],
+    "14": [
+      0,
+      1,
+      20
+    ]
+  },
+  "injected_codes": [
+    0,
+    1,
+    2
+  ],
+  "view_on_still": [
+    {
+      "choice": 5,
+      "map": 4,
+      "selector": 38,
+      "drive": 12,
+      "sync": 38,
+      "live": {
+        "width": 2048,
+        "format": 5,
+        "pitch": 3072
+      },
+      "copied": {
+        "width": 2048,
+        "format": 8,
+        "pitch": 4096
+      },
+      "transfer_control": [
+        3,
+        4096,
+        4096
+      ]
+    },
+    {
+      "choice": 4,
+      "map": 16,
+      "selector": 36,
+      "drive": 10,
+      "sync": 38,
+      "live": {
+        "width": 2048,
+        "format": 5,
+        "pitch": 3072
+      },
+      "copied": {
+        "width": 2048,
+        "format": 8,
+        "pitch": 4096
+      },
+      "transfer_control": [
+        3,
+        4096,
+        4096
+      ]
+    },
+    {
+      "choice": 1,
+      "map": 12,
+      "selector": 31,
+      "drive": 4,
+      "sync": 23,
+      "live": {
+        "width": 6080,
+        "format": 5,
+        "pitch": 9120
+      },
+      "copied": {
+        "width": 6080,
+        "format": 8,
+        "pitch": 12160
+      },
+      "transfer_control": [
+        3,
+        12160,
+        12160
+      ]
+    },
+    {
+      "choice": 2,
+      "map": 14,
+      "selector": 32,
+      "drive": 6,
+      "sync": 38,
+      "live": {
+        "width": 2048,
+        "format": 5,
+        "pitch": 3072
+      },
+      "copied": {
+        "width": 2048,
+        "format": 8,
+        "pitch": 4096
+      },
+      "transfer_control": [
+        3,
+        4096,
+        4096
+      ]
+    },
+    {
+      "choice": 3,
+      "map": 2,
+      "selector": 34,
+      "drive": 8,
+      "sync": 38,
+      "live": {
+        "width": 2048,
+        "format": 5,
+        "pitch": 3072
+      },
+      "copied": {
+        "width": 2048,
+        "format": 8,
+        "pitch": 4096
+      },
+      "transfer_control": [
+        3,
+        4096,
+        4096
+      ]
+    },
+    {
+      "choice": 6,
+      "map": 6,
+      "selector": 40,
+      "drive": 14,
+      "sync": 38,
+      "live": {
+        "width": 2048,
+        "format": 5,
+        "pitch": 3072
+      },
+      "copied": {
+        "width": 2048,
+        "format": 8,
+        "pitch": 4096
+      },
+      "transfer_control": [
+        3,
+        4096,
+        4096
+      ]
+    },
+    {
+      "choice": 7,
+      "map": 7,
+      "selector": 42,
+      "drive": 16,
+      "sync": 38,
+      "live": {
+        "width": 2048,
+        "format": 5,
+        "pitch": 3072
+      },
+      "copied": {
+        "width": 2048,
+        "format": 8,
+        "pitch": 4096
+      },
+      "transfer_control": [
+        3,
+        4096,
+        4096
+      ]
+    },
+    {
+      "choice": 8,
+      "map": 8,
+      "selector": 44,
+      "drive": 17,
+      "sync": 38,
+      "live": {
+        "width": 2048,
+        "format": 5,
+        "pitch": 3072
+      },
+      "copied": {
+        "width": 2048,
+        "format": 8,
+        "pitch": 4096
+      },
+      "transfer_control": [
+        3,
+        4096,
+        4096
+      ]
+    },
+    {
+      "choice": 9,
+      "map": 9,
+      "selector": 45,
+      "drive": 18,
+      "sync": 38,
+      "live": {
+        "width": 2048,
+        "format": 5,
+        "pitch": 3072
+      },
+      "copied": {
+        "width": 2048,
+        "format": 8,
+        "pitch": 4096
+      },
+      "transfer_control": [
+        3,
+        4096,
+        4096
+      ]
+    },
+    {
+      "choice": 10,
+      "map": 13,
+      "selector": 46,
+      "drive": 15,
+      "sync": 38,
+      "live": {
+        "width": 2048,
+        "format": 5,
+        "pitch": 3072
+      },
+      "copied": {
+        "width": 2048,
+        "format": 8,
+        "pitch": 4096
+      },
+      "transfer_control": [
+        3,
+        4096,
+        4096
+      ]
+    }
+  ],
+  "in_place_matches": true,
+  "external_gate_to_view_flag": [
+    0,
+    1
+  ],
+  "separate_still_controls": [
+    [
+      0,
+      1,
+      20
+    ],
+    [
+      1,
+      2,
+      21
+    ],
+    [
+      2,
+      3,
+      22
+    ]
+  ],
+  "option_off": "inactive",
+  "alternate_gate_matches": true,
+  "other_choices": {
+    "0": "inactive",
+    "11": "same still object",
+    "12": "assertion",
+    "13": "same still object",
+    "255": "same still object"
+  }
+}

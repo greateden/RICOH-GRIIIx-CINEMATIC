@@ -1,0 +1,166 @@
+{
+  "camera_tested": false,
+  "synthetic": true,
+  "ffmpeg": "9.0.2",
+  "encoder": "libx264",
+  "preset": "ultrafast",
+  "crf": 10,
+  "trials": [
+    {
+      "display": [
+        1920,
+        1080
+      ],
+      "input_height": 1080,
+      "scan": "p",
+      "field_order": "progressive",
+      "pictures_per_second": 24,
+      "verified_pts": 24,
+      "distinct_positions": 24,
+      "differing_row_pairs": 0
+    },
+    {
+      "display": [
+        2464,
+        1386
+      ],
+      "input_height": 1386,
+      "scan": "p",
+      "field_order": "progressive",
+      "pictures_per_second": 24,
+      "verified_pts": 24,
+      "distinct_positions": 24,
+      "differing_row_pairs": 0
+    },
+    {
+      "display": [
+        2560,
+        1440
+      ],
+      "input_height": 1440,
+      "scan": "p",
+      "field_order": "progressive",
+      "pictures_per_second": 24,
+      "verified_pts": 1440,
+      "distinct_positions": 1440,
+      "differing_row_pairs": 0
+    },
+    {
+      "display": [
+        2560,
+        1440
+      ],
+      "input_height": 1600,
+      "scan": "p",
+      "field_order": "progressive",
+      "pictures_per_second": 24,
+      "verified_pts": 24,
+      "distinct_positions": 24,
+      "differing_row_pairs": 0
+    },
+    {
+      "display": [
+        2624,
+        1476
+      ],
+      "input_height": 1476,
+      "scan": "p",
+      "field_order": "progressive",
+      "pictures_per_second": 24,
+      "verified_pts": 24,
+      "distinct_positions": 24,
+      "differing_row_pairs": 0
+    },
+    {
+      "display": [
+        3072,
+        1728
+      ],
+      "input_height": 1728,
+      "scan": "p",
+      "field_order": "progressive",
+      "pictures_per_second": 24,
+      "verified_pts": 1440,
+      "distinct_positions": 1440,
+      "differing_row_pairs": 0
+    },
+    {
+      "display": [
+        3840,
+        2160
+      ],
+      "input_height": 2160,
+      "scan": "p",
+      "field_order": "progressive",
+      "pictures_per_second": 24,
+      "verified_pts": 1440,
+      "distinct_positions": 1440,
+      "differing_row_pairs": 0
+    },
+    {
+      "display": [
+        3840,
+        2160
+      ],
+      "input_height": 2160,
+      "scan": "i",
+      "field_order": "tt",
+      "pictures_per_second": 24,
+      "verified_pts": 24,
+      "distinct_positions": 48,
+      "differing_row_pairs": 24
+    },
+    {
+      "display": [
+        3840,
+        2160
+      ],
+      "input_height": 2160,
+      "scan": "i",
+      "field_order": "tt",
+      "pictures_per_second": 25,
+      "verified_pts": 25,
+      "distinct_positions": 50,
+      "differing_row_pairs": 25
+    },
+    {
+      "display": [
+        3840,
+        2160
+      ],
+      "input_height": 2160,
+      "scan": "p",
+      "field_order": "progressive",
+      "pictures_per_second": 50,
+      "verified_pts": 50,
+      "distinct_positions": 50,
+      "differing_row_pairs": 0
+    },
+    {
+      "display": [
+        2496,
+        1404
+      ],
+      "input_height": 1404,
+      "scan": "i",
+      "field_order": "tt",
+      "pictures_per_second": 25,
+      "verified_pts": 25,
+      "distinct_positions": 50,
+      "differing_row_pairs": 25
+    },
+    {
+      "display": [
+        3840,
+        2160
+      ],
+      "input_height": 2160,
+      "scan": "PsF",
+      "field_order": "tt",
+      "pictures_per_second": 24,
+      "verified_pts": 24,
+      "distinct_positions": 24,
+      "differing_row_pairs": 0
+    }
+  ]
+}

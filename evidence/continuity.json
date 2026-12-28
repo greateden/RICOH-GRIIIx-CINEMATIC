@@ -1,0 +1,372 @@
+{
+  "method": "synthetic, 24 Hz exposure events, 120 s",
+  "lease_us": 10000,
+  "alternating_jitter_us": 1500,
+  "pause_offset_us": 8000,
+  "rolling_minutes": 1441,
+  "polling_repeats_first_minute": 720,
+  "schedules": [
+    {
+      "size": [
+        1200,
+        800
+      ],
+      "banks": 8,
+      "MBps": 45.6,
+      "copy_us": 8000,
+      "pause_us": 250000,
+      "cycle_us": 5000000,
+      "service_us": 31619,
+      "sufficient_banks": 8,
+      "inputs": 2880,
+      "distinct_after_drain": 2880,
+      "peak": 7,
+      "losses_10_60_120": [
+        0,
+        0,
+        0
+      ],
+      "worst_rolling_minute": 0,
+      "pending_at_60_120": [
+        0,
+        0
+      ],
+      "windows_with_pending": 876,
+      "drain_us": 0
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "banks": 4,
+      "MBps": 45.6,
+      "copy_us": 8000,
+      "pause_us": 100000,
+      "cycle_us": 2000000,
+      "service_us": 38445,
+      "sufficient_banks": 4,
+      "inputs": 2880,
+      "distinct_after_drain": 2880,
+      "peak": 4,
+      "losses_10_60_120": [
+        0,
+        0,
+        0
+      ],
+      "worst_rolling_minute": 0,
+      "pending_at_60_120": [
+        1,
+        1
+      ],
+      "windows_with_pending": 1441,
+      "drain_us": 6278
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "banks": 4,
+      "MBps": 45.6,
+      "copy_us": 8000,
+      "pause_us": 250000,
+      "cycle_us": 5000000,
+      "service_us": 38445,
+      "sufficient_banks": 8,
+      "inputs": 2880,
+      "distinct_after_drain": 2784,
+      "peak": 4,
+      "losses_10_60_120": [
+        8,
+        48,
+        96
+      ],
+      "worst_rolling_minute": 48,
+      "pending_at_60_120": [
+        1,
+        1
+      ],
+      "windows_with_pending": null,
+      "drain_us": 6278
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "banks": 7,
+      "MBps": 45.6,
+      "copy_us": 8000,
+      "pause_us": 250000,
+      "cycle_us": 5000000,
+      "service_us": 38445,
+      "sufficient_banks": 8,
+      "inputs": 2880,
+      "distinct_after_drain": 2856,
+      "peak": 7,
+      "losses_10_60_120": [
+        2,
+        12,
+        24
+      ],
+      "worst_rolling_minute": 12,
+      "pending_at_60_120": [
+        1,
+        1
+      ],
+      "windows_with_pending": null,
+      "drain_us": 6278
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "banks": 8,
+      "MBps": 45.6,
+      "copy_us": 8000,
+      "pause_us": 250000,
+      "cycle_us": 5000000,
+      "service_us": 38445,
+      "sufficient_banks": 8,
+      "inputs": 2880,
+      "distinct_after_drain": 2880,
+      "peak": 8,
+      "losses_10_60_120": [
+        0,
+        0,
+        0
+      ],
+      "worst_rolling_minute": 0,
+      "pending_at_60_120": [
+        1,
+        1
+      ],
+      "windows_with_pending": 1441,
+      "drain_us": 6278
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "banks": 8,
+      "MBps": 45.6,
+      "copy_us": 1500,
+      "pause_us": 250000,
+      "cycle_us": 5000000,
+      "service_us": 38445,
+      "sufficient_banks": 8,
+      "inputs": 2880,
+      "distinct_after_drain": 2880,
+      "peak": 7,
+      "losses_10_60_120": [
+        0,
+        0,
+        0
+      ],
+      "worst_rolling_minute": 0,
+      "pending_at_60_120": [
+        0,
+        0
+      ],
+      "windows_with_pending": 1188,
+      "drain_us": 0
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "banks": 8,
+      "MBps": 45.6,
+      "copy_us": 8000,
+      "pause_us": 250000,
+      "cycle_us": 2000000,
+      "service_us": 38445,
+      "sufficient_banks": null,
+      "inputs": 2880,
+      "distinct_after_drain": 2734,
+      "peak": 8,
+      "losses_10_60_120": [
+        10,
+        72,
+        146
+      ],
+      "worst_rolling_minute": 75,
+      "pending_at_60_120": [
+        3,
+        4
+      ],
+      "windows_with_pending": null,
+      "drain_us": 366630
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "banks": 8,
+      "MBps": 57,
+      "copy_us": 8000,
+      "pause_us": 250000,
+      "cycle_us": 2000000,
+      "service_us": 30756,
+      "sufficient_banks": 8,
+      "inputs": 2880,
+      "distinct_after_drain": 2880,
+      "peak": 7,
+      "losses_10_60_120": [
+        0,
+        0,
+        0
+      ],
+      "worst_rolling_minute": 0,
+      "pending_at_60_120": [
+        0,
+        0
+      ],
+      "windows_with_pending": 1080,
+      "drain_us": 0
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "banks": 8,
+      "MBps": 45.6,
+      "copy_us": 8000,
+      "pause_us": 500000,
+      "cycle_us": 10000000,
+      "service_us": 38445,
+      "sufficient_banks": 14,
+      "inputs": 2880,
+      "distinct_after_drain": 2808,
+      "peak": 8,
+      "losses_10_60_120": [
+        6,
+        36,
+        72
+      ],
+      "worst_rolling_minute": 36,
+      "pending_at_60_120": [
+        1,
+        1
+      ],
+      "windows_with_pending": null,
+      "drain_us": 6278
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "banks": 8,
+      "MBps": 57,
+      "copy_us": 8000,
+      "pause_us": 250000,
+      "cycle_us": 5000000,
+      "service_us": 54614,
+      "sufficient_banks": null,
+      "inputs": 2880,
+      "distinct_after_drain": 2094,
+      "peak": 8,
+      "losses_10_60_120": [
+        59,
+        390,
+        786
+      ],
+      "worst_rolling_minute": 397,
+      "pending_at_60_120": [
+        7,
+        7
+      ],
+      "windows_with_pending": null,
+      "drain_us": 619716
+    }
+  ],
+  "wide_limits": [
+    {
+      "size": [
+        1440,
+        810
+      ],
+      "banks": 8,
+      "MBps": 45.6,
+      "copy_us": 8000,
+      "pause_us": 250000,
+      "cycle_us": 5000000,
+      "service_us": 38445,
+      "sufficient_banks": 8,
+      "inputs": 2880,
+      "distinct_after_drain": 2880,
+      "peak": 8,
+      "losses_10_60_120": [
+        0,
+        0,
+        0
+      ],
+      "worst_rolling_minute": 0,
+      "pending_at_60_120": [
+        1,
+        1
+      ],
+      "windows_with_pending": 1441,
+      "drain_us": 6278
+    },
+    {
+      "size": [
+        1632,
+        918
+      ],
+      "banks": 8,
+      "MBps": 57,
+      "copy_us": 8000,
+      "pause_us": 250000,
+      "cycle_us": 5000000,
+      "service_us": 39451,
+      "sufficient_banks": 8,
+      "inputs": 2880,
+      "distinct_after_drain": 2880,
+      "peak": 8,
+      "losses_10_60_120": [
+        0,
+        0,
+        0
+      ],
+      "worst_rolling_minute": 0,
+      "pending_at_60_120": [
+        1,
+        1
+      ],
+      "windows_with_pending": 1441,
+      "drain_us": 7284
+    }
+  ],
+  "pixels": [
+    {
+      "map": 4,
+      "size": [
+        1200,
+        800
+      ],
+      "verified": 2880,
+      "peak": 7,
+      "record_bytes": 1441792,
+      "reserved_bytes": 11534336
+    },
+    {
+      "map": 3,
+      "size": [
+        1080,
+        1080
+      ],
+      "verified": 2880,
+      "peak": 8,
+      "record_bytes": 1753088,
+      "reserved_bytes": 14024704
+    }
+  ]
+}

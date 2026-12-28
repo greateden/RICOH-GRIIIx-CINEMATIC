@@ -1,0 +1,645 @@
+{
+  "camera_tested": false,
+  "completed_exposures": null,
+  "measured_adc_bits": null,
+  "maps": [
+    {
+      "choice": 5,
+      "map": 4,
+      "format": 8,
+      "pitch": 4096,
+      "flag83": 0,
+      "field2": 1,
+      "cis": 0,
+      "drives": [
+        1
+      ],
+      "lookup": {
+        "record": 20,
+        "field10": 1165
+      },
+      "vertical": {
+        "record": 1,
+        "phase": 1,
+        "raw": [
+          2,
+          0
+        ]
+      },
+      "later": {
+        "setup": {
+          "mask": 67,
+          "source_area": [
+            21,
+            5,
+            2003,
+            804
+          ],
+          "calls": [
+            {
+              "target": "0x5379d3b8",
+              "area": [
+                0,
+                0,
+                2024,
+                405
+              ],
+              "relative": 0,
+              "stride": 4096,
+              "format_code": 3
+            },
+            {
+              "target": "0x5379d464",
+              "area": [
+                0,
+                0,
+                2024,
+                404
+              ],
+              "relative": 1658880,
+              "stride": 4096,
+              "format_code": 3
+            }
+          ],
+          "format": 8
+        },
+        "controls": [
+          {
+            "mask": 35,
+            "source_area": [
+              21,
+              5,
+              2003,
+              804
+            ],
+            "calls": [
+              {
+                "target": "0x5379d3b8",
+                "area": [
+                  0,
+                  4,
+                  2024,
+                  405
+                ],
+                "relative": 0,
+                "stride": 4096,
+                "format_code": 3
+              },
+              {
+                "target": "0x5379d464",
+                "area": [
+                  0,
+                  4,
+                  2024,
+                  404
+                ],
+                "relative": 1658880,
+                "stride": 4096,
+                "format_code": 3
+              }
+            ],
+            "format": 8
+          },
+          {
+            "mask": 3,
+            "source_area": [
+              21,
+              5,
+              2003,
+              804
+            ],
+            "calls": [
+              {
+                "target": "0x5379d3b8",
+                "area": [
+                  22,
+                  4,
+                  2010,
+                  400
+                ],
+                "relative": 0,
+                "stride": 8192,
+                "format_code": 3
+              },
+              {
+                "target": "0x5379d464",
+                "area": [
+                  22,
+                  4,
+                  2010,
+                  400
+                ],
+                "relative": 4096,
+                "stride": 8192,
+                "format_code": 3
+              }
+            ],
+            "format": 8
+          },
+          {
+            "mask": 1,
+            "source_area": [
+              21,
+              5,
+              2003,
+              804
+            ],
+            "calls": []
+          },
+          {
+            "mask": 2,
+            "source_area": [
+              21,
+              5,
+              2003,
+              804
+            ],
+            "calls": []
+          }
+        ],
+        "action3": {
+          "record": 4,
+          "phase": 0,
+          "raw": [
+            3,
+            8153
+          ]
+        },
+        "injected_events": [
+          {
+            "elapsed": 201,
+            "waits": [
+              [
+                68,
+                1,
+                32000
+              ],
+              [
+                68,
+                1,
+                32000
+              ],
+              [
+                176,
+                256,
+                10000
+              ],
+              [
+                176,
+                32,
+                2000
+              ]
+            ],
+            "supplied": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "flag87": 0,
+            "returned": 1,
+            "metadata_bytes": 32,
+            "drive": 1
+          },
+          {
+            "elapsed": 200,
+            "waits": [
+              [
+                68,
+                1,
+                32000
+              ],
+              [
+                176,
+                256,
+                10000
+              ],
+              [
+                176,
+                32,
+                2000
+              ]
+            ],
+            "supplied": [
+              0,
+              0,
+              1
+            ],
+            "flag87": 1,
+            "returned": 1,
+            "metadata_bytes": 32,
+            "drive": 1
+          },
+          {
+            "elapsed": 200,
+            "waits": [
+              [
+                68,
+                1,
+                32000
+              ],
+              [
+                176,
+                256,
+                10000
+              ],
+              [
+                176,
+                32,
+                2000
+              ]
+            ],
+            "supplied": [
+              1,
+              1,
+              0
+            ],
+            "flag87": 0,
+            "returned": 0,
+            "metadata_bytes": 32,
+            "drive": 1
+          }
+        ],
+        "same_input_twice": [
+          {
+            "elapsed": 200,
+            "waits": [
+              [
+                68,
+                1,
+                32000
+              ],
+              [
+                176,
+                256,
+                10000
+              ],
+              [
+                176,
+                32,
+                2000
+              ]
+            ],
+            "supplied": [
+              1,
+              1,
+              1
+            ],
+            "flag87": 0,
+            "returned": 1,
+            "metadata_bytes": 32,
+            "drive": 1
+          },
+          {
+            "elapsed": 200,
+            "waits": [
+              [
+                68,
+                1,
+                32000
+              ],
+              [
+                176,
+                256,
+                10000
+              ],
+              [
+                176,
+                32,
+                2000
+              ]
+            ],
+            "supplied": [
+              1,
+              1,
+              1
+            ],
+            "flag87": 0,
+            "returned": 1,
+            "metadata_bytes": 32,
+            "drive": 1
+          }
+        ]
+      }
+    },
+    {
+      "choice": 4,
+      "map": 16,
+      "format": 8,
+      "pitch": 4096,
+      "flag83": 0,
+      "field2": 1,
+      "cis": 0,
+      "drives": [
+        1
+      ],
+      "lookup": {
+        "record": 20,
+        "field10": 1165
+      },
+      "vertical": {
+        "record": 1,
+        "phase": 1,
+        "raw": [
+          2,
+          0
+        ]
+      },
+      "later": {
+        "setup": {
+          "mask": 67,
+          "source_area": [
+            21,
+            6,
+            2003,
+            803
+          ],
+          "calls": [
+            {
+              "target": "0x5379d3b8",
+              "area": [
+                0,
+                0,
+                2024,
+                405
+              ],
+              "relative": 0,
+              "stride": 4096,
+              "format_code": 3
+            },
+            {
+              "target": "0x5379d464",
+              "area": [
+                0,
+                0,
+                2024,
+                404
+              ],
+              "relative": 1658880,
+              "stride": 4096,
+              "format_code": 3
+            }
+          ],
+          "format": 8
+        },
+        "controls": [
+          {
+            "mask": 35,
+            "source_area": [
+              21,
+              6,
+              2003,
+              803
+            ],
+            "calls": [
+              {
+                "target": "0x5379d3b8",
+                "area": [
+                  0,
+                  4,
+                  2024,
+                  405
+                ],
+                "relative": 0,
+                "stride": 4096,
+                "format_code": 3
+              },
+              {
+                "target": "0x5379d464",
+                "area": [
+                  0,
+                  4,
+                  2024,
+                  404
+                ],
+                "relative": 1658880,
+                "stride": 4096,
+                "format_code": 3
+              }
+            ],
+            "format": 8
+          },
+          {
+            "mask": 3,
+            "source_area": [
+              21,
+              6,
+              2003,
+              803
+            ],
+            "calls": [
+              {
+                "target": "0x5379d3b8",
+                "area": [
+                  22,
+                  4,
+                  2010,
+                  400
+                ],
+                "relative": 0,
+                "stride": 8192,
+                "format_code": 3
+              },
+              {
+                "target": "0x5379d464",
+                "area": [
+                  22,
+                  4,
+                  2010,
+                  400
+                ],
+                "relative": 4096,
+                "stride": 8192,
+                "format_code": 3
+              }
+            ],
+            "format": 8
+          },
+          {
+            "mask": 1,
+            "source_area": [
+              21,
+              6,
+              2003,
+              803
+            ],
+            "calls": []
+          },
+          {
+            "mask": 2,
+            "source_area": [
+              21,
+              6,
+              2003,
+              803
+            ],
+            "calls": []
+          }
+        ],
+        "action3": {
+          "record": 4,
+          "phase": 0,
+          "raw": [
+            3,
+            8153
+          ]
+        },
+        "injected_events": [
+          {
+            "elapsed": 201,
+            "waits": [
+              [
+                68,
+                1,
+                32000
+              ],
+              [
+                68,
+                1,
+                32000
+              ],
+              [
+                176,
+                256,
+                10000
+              ],
+              [
+                176,
+                32,
+                2000
+              ]
+            ],
+            "supplied": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "flag87": 0,
+            "returned": 1,
+            "metadata_bytes": 32,
+            "drive": 1
+          },
+          {
+            "elapsed": 200,
+            "waits": [
+              [
+                68,
+                1,
+                32000
+              ],
+              [
+                176,
+                256,
+                10000
+              ],
+              [
+                176,
+                32,
+                2000
+              ]
+            ],
+            "supplied": [
+              0,
+              0,
+              1
+            ],
+            "flag87": 1,
+            "returned": 1,
+            "metadata_bytes": 32,
+            "drive": 1
+          },
+          {
+            "elapsed": 200,
+            "waits": [
+              [
+                68,
+                1,
+                32000
+              ],
+              [
+                176,
+                256,
+                10000
+              ],
+              [
+                176,
+                32,
+                2000
+              ]
+            ],
+            "supplied": [
+              1,
+              1,
+              0
+            ],
+            "flag87": 0,
+            "returned": 0,
+            "metadata_bytes": 32,
+            "drive": 1
+          }
+        ],
+        "same_input_twice": [
+          {
+            "elapsed": 200,
+            "waits": [
+              [
+                68,
+                1,
+                32000
+              ],
+              [
+                176,
+                256,
+                10000
+              ],
+              [
+                176,
+                32,
+                2000
+              ]
+            ],
+            "supplied": [
+              1,
+              1,
+              1
+            ],
+            "flag87": 0,
+            "returned": 1,
+            "metadata_bytes": 32,
+            "drive": 1
+          },
+          {
+            "elapsed": 200,
+            "waits": [
+              [
+                68,
+                1,
+                32000
+              ],
+              [
+                176,
+                256,
+                10000
+              ],
+              [
+                176,
+                32,
+                2000
+              ]
+            ],
+            "supplied": [
+              1,
+              1,
+              1
+            ],
+            "flag87": 0,
+            "returned": 1,
+            "metadata_bytes": 32,
+            "drive": 1
+          }
+        ]
+      }
+    }
+  ]
+}

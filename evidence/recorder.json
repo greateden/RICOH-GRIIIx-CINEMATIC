@@ -1,0 +1,409 @@
+{
+  "camera_tested": false,
+  "firmware": {
+    "slots": [
+      {
+        "map": 4,
+        "released": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ],
+        "same_binding_at_0_and_4": true,
+        "attempts": 8,
+        "calls": 7,
+        "active_offset_length": [
+          24576,
+          2457600
+        ],
+        "changed_offset_length": [
+          16801792,
+          2457600
+        ],
+        "ordinary_offset_length": [
+          0,
+          2494464
+        ]
+      },
+      {
+        "map": 16,
+        "released": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ],
+        "same_binding_at_0_and_4": true,
+        "attempts": 8,
+        "calls": 7,
+        "active_offset_length": [
+          24576,
+          2457600
+        ],
+        "changed_offset_length": [
+          16801792,
+          2457600
+        ],
+        "ordinary_offset_length": [
+          0,
+          2494464
+        ]
+      },
+      {
+        "map": 3,
+        "released": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3
+        ],
+        "same_binding_at_0_and_4": true,
+        "attempts": 8,
+        "calls": 7,
+        "active_offset_length": [
+          30720,
+          3459072
+        ],
+        "changed_offset_length": [
+          16807936,
+          3459072
+        ],
+        "ordinary_offset_length": [
+          0,
+          3502080
+        ]
+      }
+    ],
+    "applied": [
+      1,
+      3
+    ]
+  },
+  "simulation": {
+    "events": 2880,
+    "active_MBps": 45.6,
+    "banks": 8,
+    "copy_us": 1500,
+    "lease_us": 10000,
+    "pause_us": 250000,
+    "cycle_us": 5000000,
+    "offset_us": 8000,
+    "ideal_map4_map3": [
+      {
+        "verified_after_drain": 2880,
+        "peak": 7,
+        "worst_loss_per_1440": 0,
+        "pending_at_60_120": [
+          0,
+          0
+        ],
+        "rounded_minutes": {
+          "exposure_starts": 1440,
+          "at_exposure": [
+            1440,
+            1440
+          ],
+          "all_starts": [
+            1440,
+            1440
+          ],
+          "exact_1440": true,
+          "starts_with_pending": 300,
+          "max_pending": 6
+        },
+        "format5_records": 2880
+      },
+      {
+        "verified_after_drain": 2880,
+        "peak": 7,
+        "worst_loss_per_1440": 0,
+        "pending_at_60_120": [
+          0,
+          0
+        ],
+        "rounded_minutes": {
+          "exposure_starts": 1440,
+          "at_exposure": [
+            1440,
+            1440
+          ],
+          "all_starts": [
+            1440,
+            1440
+          ],
+          "exact_1440": true,
+          "starts_with_pending": 936,
+          "max_pending": 6
+        },
+        "format5_records": 2880
+      }
+    ],
+    "map3": [
+      {
+        "clock_kHz": 54000,
+        "rate": [
+          24000,
+          1001
+        ],
+        "base": 2962,
+        "busy_every": 0,
+        "source_minutes": {
+          "exposure_starts": 1441,
+          "at_exposure": [
+            1439,
+            1439
+          ],
+          "all_starts": [
+            1438,
+            1439
+          ],
+          "exact_1440": false
+        },
+        "error_1440_periods_us": [
+          59985.185,
+          60041.481
+        ],
+        "longer_than_60s": 1440
+      },
+      {
+        "clock_kHz": 49152,
+        "rate": [
+          24000,
+          1001
+        ],
+        "base": 2962,
+        "busy_every": 0,
+        "source_minutes": {
+          "exposure_starts": 1441,
+          "at_exposure": [
+            1439,
+            1439
+          ],
+          "all_starts": [
+            1438,
+            1439
+          ],
+          "exact_1440": false
+        },
+        "error_1440_periods_us": [
+          59974.121,
+          60002.279
+        ],
+        "longer_than_60s": 1440
+      },
+      {
+        "clock_kHz": 54000,
+        "rate": [
+          24,
+          1
+        ],
+        "base": 2959,
+        "busy_every": 0,
+        "source_minutes": {
+          "exposure_starts": 1440,
+          "at_exposure": [
+            1440,
+            1441
+          ],
+          "all_starts": [
+            1439,
+            1441
+          ],
+          "exact_1440": false
+        },
+        "error_1440_periods_us": [
+          -26.667,
+          29.63
+        ],
+        "longer_than_60s": 1365,
+        "writer": {
+          "verified_after_drain": 2880,
+          "peak": 7,
+          "worst_loss_per_1440": 0,
+          "pending_at_60_120": [
+            0,
+            0
+          ],
+          "rounded_minutes": {
+            "exposure_starts": 1440,
+            "at_exposure": [
+              1440,
+              1441
+            ],
+            "all_starts": [
+              1439,
+              1441
+            ],
+            "exact_1440": false,
+            "starts_with_pending": 962,
+            "max_pending": 7
+          },
+          "format5_records": 2880
+        }
+      },
+      {
+        "clock_kHz": 49152,
+        "rate": [
+          24,
+          1
+        ],
+        "base": 2959,
+        "busy_every": 0,
+        "source_minutes": {
+          "exposure_starts": 1439,
+          "at_exposure": [
+            1440,
+            1441
+          ],
+          "all_starts": [
+            1439,
+            1441
+          ],
+          "exact_1440": false
+        },
+        "error_1440_periods_us": [
+          -29.622,
+          26.693
+        ],
+        "longer_than_60s": 185,
+        "writer": {
+          "verified_after_drain": 2880,
+          "peak": 7,
+          "worst_loss_per_1440": 0,
+          "pending_at_60_120": [
+            0,
+            0
+          ],
+          "rounded_minutes": {
+            "exposure_starts": 1439,
+            "at_exposure": [
+              1440,
+              1441
+            ],
+            "all_starts": [
+              1439,
+              1441
+            ],
+            "exact_1440": false,
+            "starts_with_pending": 1367,
+            "max_pending": 7
+          },
+          "format5_records": 2880
+        }
+      },
+      {
+        "clock_kHz": 54000,
+        "rate": [
+          24,
+          1
+        ],
+        "base": 2959,
+        "busy_every": 7,
+        "source_minutes": {
+          "exposure_starts": 1440,
+          "at_exposure": [
+            1440,
+            1441
+          ],
+          "all_starts": [
+            1439,
+            1441
+          ],
+          "exact_1440": false
+        },
+        "error_1440_periods_us": [
+          -26.667,
+          29.63
+        ],
+        "longer_than_60s": 1099,
+        "writer": {
+          "verified_after_drain": 2880,
+          "peak": 7,
+          "worst_loss_per_1440": 0,
+          "pending_at_60_120": [
+            0,
+            0
+          ],
+          "rounded_minutes": {
+            "exposure_starts": 1440,
+            "at_exposure": [
+              1440,
+              1441
+            ],
+            "all_starts": [
+              1439,
+              1441
+            ],
+            "exact_1440": false,
+            "starts_with_pending": 1050,
+            "max_pending": 7
+          },
+          "format5_records": 2880
+        }
+      },
+      {
+        "clock_kHz": 49152,
+        "rate": [
+          24,
+          1
+        ],
+        "base": 2959,
+        "busy_every": 7,
+        "source_minutes": {
+          "exposure_starts": 1439,
+          "at_exposure": [
+            1440,
+            1441
+          ],
+          "all_starts": [
+            1439,
+            1441
+          ],
+          "exact_1440": false
+        },
+        "error_1440_periods_us": [
+          -57.78,
+          26.693
+        ],
+        "longer_than_60s": 393,
+        "writer": {
+          "verified_after_drain": 2880,
+          "peak": 7,
+          "worst_loss_per_1440": 0,
+          "pending_at_60_120": [
+            0,
+            0
+          ],
+          "rounded_minutes": {
+            "exposure_starts": 1439,
+            "at_exposure": [
+              1440,
+              1441
+            ],
+            "all_starts": [
+              1439,
+              1441
+            ],
+            "exact_1440": false,
+            "starts_with_pending": 1288,
+            "max_pending": 7
+          },
+          "format5_records": 2880
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,828 @@
+{
+  "camera_tested": false,
+  "stock_map": [
+    1,
+    3
+  ],
+  "stock_stores": [
+    [
+      1920,
+      2097152,
+      3145728
+    ],
+    [
+      1920,
+      2097152,
+      3145728
+    ],
+    [
+      1024,
+      589824,
+      884736
+    ]
+  ],
+  "log_v2_stock_matches": true,
+  "iv_class3": [
+    [
+      3840,
+      8355840,
+      4177920
+    ],
+    [
+      3840,
+      8355840,
+      4177920
+    ],
+    [
+      1024,
+      557056,
+      278528
+    ]
+  ],
+  "iiix_class3_direct": [
+    [
+      4096,
+      9437184,
+      4718592
+    ],
+    [
+      4096,
+      9437184,
+      4718592
+    ],
+    [
+      256,
+      32768,
+      32768
+    ]
+  ],
+  "windows": [
+    {
+      "look": "standard",
+      "applied": [
+        29,
+        10
+      ],
+      "window": [
+        3840,
+        2160
+      ],
+      "dimensions_substituted": false,
+      "stores": [
+        [
+          1920,
+          2097152,
+          3145728
+        ],
+        [
+          1920,
+          2097152,
+          3145728
+        ],
+        [
+          1024,
+          589824,
+          884736
+        ]
+      ]
+    },
+    {
+      "look": "GR-Log v2",
+      "applied": [
+        29,
+        10
+      ],
+      "window": [
+        3840,
+        2160
+      ],
+      "dimensions_substituted": false,
+      "stores": [
+        [
+          1920,
+          2097152,
+          3145728
+        ],
+        [
+          1920,
+          2097152,
+          3145728
+        ],
+        [
+          1024,
+          589824,
+          884736
+        ]
+      ]
+    },
+    {
+      "look": "standard",
+      "applied": [
+        29,
+        10
+      ],
+      "window": [
+        3840,
+        2160
+      ],
+      "dimensions_substituted": true,
+      "stores": [
+        [
+          3840,
+          8355840,
+          12533760
+        ],
+        [
+          3840,
+          8355840,
+          12533760
+        ],
+        [
+          1024,
+          557056,
+          835584
+        ]
+      ]
+    },
+    {
+      "look": "standard",
+      "applied": [
+        30,
+        11
+      ],
+      "window": [
+        3840,
+        2160
+      ],
+      "dimensions_substituted": false,
+      "stores": [
+        [
+          1920,
+          2097152,
+          3145728
+        ],
+        [
+          1920,
+          2097152,
+          3145728
+        ],
+        [
+          1024,
+          589824,
+          884736
+        ]
+      ]
+    },
+    {
+      "look": "GR-Log v2",
+      "applied": [
+        30,
+        11
+      ],
+      "window": [
+        3840,
+        2160
+      ],
+      "dimensions_substituted": false,
+      "stores": [
+        [
+          1920,
+          2097152,
+          3145728
+        ],
+        [
+          1920,
+          2097152,
+          3145728
+        ],
+        [
+          1024,
+          589824,
+          884736
+        ]
+      ]
+    },
+    {
+      "look": "standard",
+      "applied": [
+        30,
+        11
+      ],
+      "window": [
+        3840,
+        2160
+      ],
+      "dimensions_substituted": true,
+      "stores": [
+        [
+          3840,
+          8355840,
+          12533760
+        ],
+        [
+          3840,
+          8355840,
+          12533760
+        ],
+        [
+          1024,
+          557056,
+          835584
+        ]
+      ]
+    }
+  ],
+  "common_driver_results": {
+    "generated": {
+      "index": 0,
+      "accepted_prefix": true,
+      "clock_code": 0,
+      "timing_fields": [
+        48000,
+        1001
+      ],
+      "mode": "0x102",
+      "blocks": 8160
+    },
+    "substituted": {
+      "index": 13,
+      "accepted_prefix": true,
+      "clock_code": 4,
+      "timing_fields": [
+        48,
+        1
+      ],
+      "mode": "0x113",
+      "blocks": 32400
+    }
+  },
+  "timing": {
+    "feedback": {
+      "messages": [
+        "0x30a1008",
+        "0x2cc80807",
+        "0x4010025"
+      ],
+      "rate": [
+        24000,
+        1001
+      ],
+      "counter": 1440
+    },
+    "post_send_gate": [
+      {
+        "status": 1,
+        "controller_called": false
+      },
+      {
+        "status": 0,
+        "controller_called": true
+      }
+    ],
+    "mode_arguments": [
+      {
+        "selector": 6,
+        "sync": 11,
+        "flag": 0,
+        "vertical": [
+          592,
+          592
+        ],
+        "horizontal": [
+          760,
+          100
+        ],
+        "lines": 1184,
+        "clocks_per_line": 760,
+        "kHz": 54000,
+        "extension_lines": 1
+      },
+      {
+        "selector": 6,
+        "sync": 11,
+        "flag": 1,
+        "vertical": [
+          592,
+          592
+        ],
+        "horizontal": [
+          100,
+          100
+        ],
+        "lines": 1184,
+        "clocks_per_line": 692,
+        "kHz": 49152,
+        "extension_lines": 1
+      },
+      {
+        "selector": 36,
+        "sync": 38,
+        "flag": 0,
+        "vertical": [
+          900,
+          1470
+        ],
+        "horizontal": [
+          760,
+          100
+        ],
+        "lines": 2370,
+        "clocks_per_line": 760,
+        "kHz": 54000,
+        "extension_lines": 1
+      },
+      {
+        "selector": 36,
+        "sync": 38,
+        "flag": 1,
+        "vertical": [
+          900,
+          1470
+        ],
+        "horizontal": [
+          100,
+          100
+        ],
+        "lines": 2370,
+        "clocks_per_line": 692,
+        "kHz": 49152,
+        "extension_lines": 1
+      },
+      {
+        "selector": 1,
+        "sync": 6,
+        "flag": 0,
+        "vertical": [
+          900,
+          2062
+        ],
+        "horizontal": [
+          760,
+          100
+        ],
+        "lines": 2962,
+        "clocks_per_line": 760,
+        "kHz": 54000,
+        "extension_lines": 2
+      },
+      {
+        "selector": 1,
+        "sync": 6,
+        "flag": 1,
+        "vertical": [
+          900,
+          2062
+        ],
+        "horizontal": [
+          100,
+          100
+        ],
+        "lines": 2962,
+        "clocks_per_line": 692,
+        "kHz": 49152,
+        "extension_lines": 2
+      },
+      {
+        "selector": 2,
+        "sync": 7,
+        "flag": 0,
+        "vertical": [
+          900,
+          1470
+        ],
+        "horizontal": [
+          760,
+          100
+        ],
+        "lines": 2370,
+        "clocks_per_line": 760,
+        "kHz": 54000,
+        "extension_lines": 1
+      },
+      {
+        "selector": 2,
+        "sync": 7,
+        "flag": 1,
+        "vertical": [
+          900,
+          1470
+        ],
+        "horizontal": [
+          100,
+          100
+        ],
+        "lines": 2370,
+        "clocks_per_line": 692,
+        "kHz": 49152,
+        "extension_lines": 1
+      },
+      {
+        "selector": 4,
+        "sync": 9,
+        "flag": 0,
+        "vertical": [
+          1420,
+          1421
+        ],
+        "horizontal": [
+          760,
+          100
+        ],
+        "lines": 2841,
+        "clocks_per_line": 760,
+        "kHz": 54000,
+        "extension_lines": 1
+      },
+      {
+        "selector": 4,
+        "sync": 9,
+        "flag": 1,
+        "vertical": [
+          1420,
+          1421
+        ],
+        "horizontal": [
+          100,
+          100
+        ],
+        "lines": 2841,
+        "clocks_per_line": 692,
+        "kHz": 49152,
+        "extension_lines": 1
+      },
+      {
+        "selector": 29,
+        "sync": 22,
+        "flag": 0,
+        "vertical": [
+          4078,
+          4080
+        ],
+        "horizontal": [
+          760,
+          100
+        ],
+        "lines": 4079,
+        "clocks_per_line": 1520,
+        "kHz": 54000,
+        "extension_lines": 1
+      },
+      {
+        "selector": 29,
+        "sync": 22,
+        "flag": 1,
+        "vertical": [
+          4078,
+          4080
+        ],
+        "horizontal": [
+          100,
+          100
+        ],
+        "lines": 4079,
+        "clocks_per_line": 1384,
+        "kHz": 49152,
+        "extension_lines": 1
+      },
+      {
+        "selector": 30,
+        "sync": 22,
+        "flag": 0,
+        "vertical": [
+          4078,
+          4080
+        ],
+        "horizontal": [
+          760,
+          100
+        ],
+        "lines": 4079,
+        "clocks_per_line": 1520,
+        "kHz": 54000,
+        "extension_lines": 1
+      },
+      {
+        "selector": 30,
+        "sync": 22,
+        "flag": 1,
+        "vertical": [
+          4078,
+          4080
+        ],
+        "horizontal": [
+          100,
+          100
+        ],
+        "lines": 4079,
+        "clocks_per_line": 1384,
+        "kHz": 49152,
+        "extension_lines": 1
+      }
+    ],
+    "setter_changes": [
+      [
+        4,
+        4079,
+        2960
+      ]
+    ],
+    "uhd_limits": [
+      {
+        "flag": 0,
+        "minimum_2160_us": 60800.0,
+        "cycles_per_line_at_most": 1041,
+        "clocks_per_half_line_at_most": 520,
+        "lines_in_one_frame": 1480
+      },
+      {
+        "flag": 1,
+        "minimum_2160_us": 60820.312,
+        "cycles_per_line_at_most": 948,
+        "clocks_per_half_line_at_most": 474,
+        "lines_in_one_frame": 1479
+      }
+    ],
+    "map3_controller": [
+      {
+        "flag": 0,
+        "rate": [
+          24000,
+          1001
+        ],
+        "base": 2962,
+        "busy_every": 0,
+        "periods": 1440,
+        "extended_intervals": 1071,
+        "second_lengths": [
+          2062,
+          2064
+        ],
+        "maximum_error_to_request_us": 27.778,
+        "error_to_60s_us": 60013.333
+      },
+      {
+        "flag": 0,
+        "rate": [
+          24,
+          1
+        ],
+        "base": 2962,
+        "busy_every": 0,
+        "periods": 1440,
+        "extended_intervals": 0,
+        "second_lengths": [],
+        "maximum_error_to_request_us": 29866.667,
+        "error_to_60s_us": 29866.667
+      },
+      {
+        "flag": 1,
+        "rate": [
+          24000,
+          1001
+        ],
+        "base": 2962,
+        "busy_every": 0,
+        "periods": 1440,
+        "extended_intervals": 358,
+        "second_lengths": [
+          2062,
+          2064
+        ],
+        "maximum_error_to_request_us": 13.997,
+        "error_to_60s_us": 60002.279
+      },
+      {
+        "flag": 1,
+        "rate": [
+          24,
+          1
+        ],
+        "base": 2962,
+        "busy_every": 0,
+        "periods": 1440,
+        "extended_intervals": 0,
+        "second_lengths": [],
+        "maximum_error_to_request_us": 49921.875,
+        "error_to_60s_us": 49921.875
+      }
+    ],
+    "synthetic_only": {
+      "common_base": [
+        2959
+      ],
+      "controls": [
+        {
+          "flag": 0,
+          "rate": [
+            24,
+            1
+          ],
+          "base": 2960,
+          "busy_every": 0,
+          "periods": 1440,
+          "extended_intervals": 379,
+          "second_lengths": [
+            2060,
+            2062
+          ],
+          "maximum_error_to_request_us": 13.333,
+          "error_to_60s_us": 1.481
+        },
+        {
+          "flag": 1,
+          "rate": [
+            24,
+            1
+          ],
+          "base": 2960,
+          "busy_every": 0,
+          "periods": 1440,
+          "extended_intervals": 0,
+          "second_lengths": [],
+          "maximum_error_to_request_us": 9375.0,
+          "error_to_60s_us": 9375.0
+        },
+        {
+          "flag": 0,
+          "rate": [
+            24,
+            1
+          ],
+          "base": 2959,
+          "busy_every": 0,
+          "periods": 2880,
+          "extended_intervals": 2198,
+          "second_lengths": [
+            2059,
+            2061
+          ],
+          "maximum_error_to_request_us": 21.481,
+          "error_to_60s_us": 1.481,
+          "square_queue": {
+            "size": [
+              1080,
+              1080
+            ],
+            "banks": 8,
+            "MBps": 45.6,
+            "copy_us": 1500,
+            "pause_us": 250000,
+            "cycle_us": 5000000,
+            "service_us": 38445,
+            "sufficient_banks": 8,
+            "inputs": 2880,
+            "distinct_after_drain": 2880,
+            "peak": 7,
+            "losses_10_60_120": [
+              0,
+              0,
+              0
+            ],
+            "worst_rolling_minute": 0,
+            "pending_at_60_120": [
+              0,
+              0
+            ],
+            "windows_with_pending": 936,
+            "drain_us": 0
+          }
+        },
+        {
+          "flag": 1,
+          "rate": [
+            24,
+            1
+          ],
+          "base": 2959,
+          "busy_every": 0,
+          "periods": 2880,
+          "extended_intervals": 774,
+          "second_lengths": [
+            2059,
+            2061
+          ],
+          "maximum_error_to_request_us": 27.588,
+          "error_to_60s_us": 26.693,
+          "square_queue": {
+            "size": [
+              1080,
+              1080
+            ],
+            "banks": 8,
+            "MBps": 45.6,
+            "copy_us": 1500,
+            "pause_us": 250000,
+            "cycle_us": 5000000,
+            "service_us": 38445,
+            "sufficient_banks": 8,
+            "inputs": 2880,
+            "distinct_after_drain": 2880,
+            "peak": 7,
+            "losses_10_60_120": [
+              0,
+              0,
+              0
+            ],
+            "worst_rolling_minute": 0,
+            "pending_at_60_120": [
+              0,
+              0
+            ],
+            "windows_with_pending": 936,
+            "drain_us": 0
+          }
+        },
+        {
+          "flag": 0,
+          "rate": [
+            24,
+            1
+          ],
+          "base": 2959,
+          "busy_every": 7,
+          "periods": 2880,
+          "extended_intervals": 2197,
+          "second_lengths": [
+            2059,
+            2061
+          ],
+          "maximum_error_to_request_us": 35.556,
+          "error_to_60s_us": 1.481,
+          "square_queue": {
+            "size": [
+              1080,
+              1080
+            ],
+            "banks": 8,
+            "MBps": 45.6,
+            "copy_us": 1500,
+            "pause_us": 250000,
+            "cycle_us": 5000000,
+            "service_us": 38445,
+            "sufficient_banks": 8,
+            "inputs": 2880,
+            "distinct_after_drain": 2880,
+            "peak": 7,
+            "losses_10_60_120": [
+              0,
+              0,
+              0
+            ],
+            "worst_rolling_minute": 0,
+            "pending_at_60_120": [
+              0,
+              0
+            ],
+            "windows_with_pending": 936,
+            "drain_us": 0
+          }
+        },
+        {
+          "flag": 1,
+          "rate": [
+            24,
+            1
+          ],
+          "base": 2959,
+          "busy_every": 7,
+          "periods": 2880,
+          "extended_intervals": 775,
+          "second_lengths": [
+            2059,
+            2061
+          ],
+          "maximum_error_to_request_us": 48.177,
+          "error_to_60s_us": -1.465,
+          "square_queue": {
+            "size": [
+              1080,
+              1080
+            ],
+            "banks": 8,
+            "MBps": 45.6,
+            "copy_us": 1500,
+            "pause_us": 250000,
+            "cycle_us": 5000000,
+            "service_us": 38445,
+            "sufficient_banks": 8,
+            "inputs": 2880,
+            "distinct_after_drain": 2880,
+            "peak": 7,
+            "losses_10_60_120": [
+              0,
+              0,
+              0
+            ],
+            "worst_rolling_minute": 0,
+            "pending_at_60_120": [
+              0,
+              0
+            ],
+            "windows_with_pending": 936,
+            "drain_us": 0
+          }
+        }
+      ]
+    }
+  }
+}

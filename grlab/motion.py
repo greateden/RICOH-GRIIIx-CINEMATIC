@@ -50,14 +50,16 @@ def stamp(buffer, rec, tick):
     band[1, (tick//50) % 20] = high
 
 
-def read_clock(payload, w, h):
+def read_clock(payload, w, h, *, decode=decode_msb):
     # An even crop can move the centre by one sample. Find the clock in
     # the copied pixels without assuming an exactly centred crop.
     pitch = 3*w//2
     start = (h//2+9)*pitch
-    rows = decode_msb(payload[start:start+5*pitch], w, 5)
-    half = 60 if w == 1200 else 100
-    strip = rows[:, w//2-half:w//2+half]
+    rows = decode(payload[start:start+5*pitch], w, 5)
+    half = 60 if (w, h) == (1200, 800) else 100
+    # Even-origin crops of width 2 modulo 4 put the centre one pixel to the right.
+    centre = w//2 + (w//2 % 2)
+    strip = rows[:, centre-half:centre+half]
     active = np.flatnonzero(np.all((strip == 0x111) | (strip == 0xddd), axis=1))
     require(len(active) == 2 and active[1] == active[0]+1, 'Missing clock rows')
     cells = strip[active].reshape(2, 20, -1)

@@ -26,8 +26,8 @@ def decode_msb(buf, w, h):
     return out
 
 
-def packed_window(buf, rec, width, height):
-    """A view of complete three-byte pairs under the synthetic MSB convention."""
+def packed_window(buf, rec, width, height, *, parity=None):
+    """View whole byte triples. Optional even/odd banks are a layout hypothesis."""
     sw, sh = rec['bayer_fields']
     aw, ah = rec['active_fields']
     x, y = rec['origin_fields']
@@ -35,22 +35,46 @@ def packed_window(buf, rec, width, height):
             len(buf) == rec['pitch']*sh, 'Unexpected 12-bit buffer')
     require(x%2 == y%2 == 0 and x+aw <= sw and y+ah <= sh, 'Active area')
     pairs = np.frombuffer(buf, dtype='V3').reshape(sh, sw//2)
-    active = pairs[y:y+ah, x//2:(x+aw)//2]
-    if (width, height) == (1200, 800):
+    small = (width, height) == (1200, 800)
+    left, top = (0, 0) if small else crop_origin(aw, ah, width, height)
+    first = y+top
+    if parity is not None:
+        require(parity in (0, 1) and not height % 2, 'Invalid row bank')
+        first = first//2 + parity*((sh+1)//2)
+        height //= 2
+    active = pairs[first:first+height, x//2:(x+aw)//2]
+    if small:
         require((aw, ah) == (2000, 800), 'Unexpected selection geometry')
-        return active.reshape(800, 200, 5)[:, :, ::2]
-    left, top = crop_origin(aw, ah, width, height)
-    return active[top:top+height, left//2:(left+width)//2]
+        return active.reshape(height, 200, 5)[:, :, ::2]
+    return active[:, left//2:(left+width)//2]
 
 
-def synthetic_buffer(rec, src):
+def synthetic_buffer(rec, src, *, format5=False):
     """Fill the margins with a value outside the test chart's range."""
     sw, sh = rec['bayer_fields']
     x, y = rec['origin_fields']
     ah, aw = src.shape
     image = np.full((sh, sw), 4095, dtype='u2')
     image[y:y+ah, x:x+aw] = src
-    return packed(image, 12)
+    return pack5(image) if format5 else packed(image, 12)
+
+
+def pack5(image):
+    """Pack the little-endian pairs tested by the IIIx histogram consumer."""
+    h, w = image.shape
+    require(image.dtype == np.uint16 and not w % 2 and image.max() < 4096, 'Invalid format 5')
+    words = image[:, ::2].astype('<u4') | (image[:, 1::2].astype('<u4') << 12)
+    return words.astype('<u4', copy=False).view('u1').reshape(h, w//2, 4)[:, :, :3].tobytes()
+
+
+def decode5(buf, w, h):
+    """Extract 12-bit samples before repacking them for a TIFF or DNG strip."""
+    require(w > 0 and h > 0 and not w % 2 and len(buf) == 3*w*h//2, 'Incorrect format 5 size')
+    a, b, c = np.frombuffer(buf, 'u1').reshape(h, w//2, 3).astype('u2').transpose(2, 0, 1)
+    image = np.empty((h, w), 'u2')
+    image[:, ::2] = a | ((b & 15) << 8)
+    image[:, 1::2] = (b >> 4) | (c << 4)
+    return image
 
 
 def verify_pixels(rec, w, h, trace, ownership):

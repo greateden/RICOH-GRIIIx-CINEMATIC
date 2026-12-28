@@ -1,0 +1,647 @@
+{
+  "camera_tested": false,
+  "fps": 24,
+  "map3_active": [
+    2000,
+    1126
+  ],
+  "seconds": 120,
+  "card_MBps": 57.0,
+  "writer": {
+    "banks": 8,
+    "copy_us": 8000,
+    "lease_us": 10000,
+    "jitter_us": 1500,
+    "pause_us": 250000,
+    "cycle_us": 5000000,
+    "phase_us": 8000
+  },
+  "fixed_bank_bytes": 1753088,
+  "still_14_rows": 878,
+  "assumed_extra_rows": [
+    0,
+    79
+  ],
+  "storage_models": [
+    {
+      "bits": 12,
+      "active_MBps": 45.6,
+      "aspect": "1:1",
+      "maximum": {
+        "size": [
+          1096,
+          1096
+        ],
+        "record_bytes": 1802240,
+        "required_MBps": 43.25376,
+        "eight_records_bytes": 14417920,
+        "cycle_slack_us": 7240,
+        "min_active_MBps": 45.530657,
+        "distinct": 2880,
+        "worst_lost": 0,
+        "peak": 8,
+        "pending": [
+          1,
+          1
+        ]
+      },
+      "next_crop": {
+        "size": [
+          1098,
+          1098
+        ],
+        "record_bytes": 1810432,
+        "required_MBps": 43.450368,
+        "eight_records_bytes": 14483456,
+        "cycle_slack_us": -14360,
+        "min_active_MBps": 45.737615,
+        "distinct": 2872,
+        "worst_lost": 5,
+        "peak": 8,
+        "pending": [
+          1,
+          1
+        ]
+      },
+      "next_reason": "writer",
+      "fixed_bank_budget": [
+        1080,
+        1080
+      ],
+      "synthetic_pixels": {
+        "map": 3,
+        "size": [
+          1096,
+          1096
+        ],
+        "verified": 2880,
+        "peak": 8,
+        "record_bytes": 1802240,
+        "reserved_bytes": 14417920
+      }
+    },
+    {
+      "bits": 12,
+      "active_MBps": 45.6,
+      "aspect": "16:9",
+      "maximum": {
+        "size": [
+          1440,
+          810
+        ],
+        "record_bytes": 1753088,
+        "required_MBps": 42.074112,
+        "eight_records_bytes": 14024704,
+        "cycle_slack_us": 136600,
+        "min_active_MBps": 44.288912,
+        "distinct": 2880,
+        "worst_lost": 0,
+        "peak": 8,
+        "pending": [
+          1,
+          1
+        ]
+      },
+      "next_crop": {
+        "size": [
+          1472,
+          828
+        ],
+        "record_bytes": 1830912,
+        "required_MBps": 43.941888,
+        "eight_records_bytes": 14647296,
+        "cycle_slack_us": -68240,
+        "min_active_MBps": 46.255008,
+        "distinct": 2841,
+        "worst_lost": 21,
+        "peak": 8,
+        "pending": [
+          3,
+          2
+        ]
+      },
+      "next_reason": "writer",
+      "fixed_bank_budget": [
+        1440,
+        810
+      ],
+      "synthetic_pixels": {
+        "map": 3,
+        "size": [
+          1440,
+          810
+        ],
+        "verified": 2880,
+        "peak": 8,
+        "record_bytes": 1753088,
+        "reserved_bytes": 14024704
+      }
+    },
+    {
+      "bits": 12,
+      "active_MBps": 57.0,
+      "aspect": "1:1",
+      "maximum": {
+        "size": [
+          1126,
+          1126
+        ],
+        "record_bytes": 1904640,
+        "required_MBps": 45.71136,
+        "eight_records_bytes": 15237120,
+        "cycle_slack_us": 740200,
+        "min_active_MBps": 48.117626,
+        "distinct": 2880,
+        "worst_lost": 0,
+        "peak": 7,
+        "pending": [
+          1,
+          1
+        ]
+      },
+      "next_crop": {
+        "size": [
+          1128,
+          1128
+        ]
+      },
+      "next_reason": "height",
+      "fixed_bank_budget": [
+        1080,
+        1080
+      ],
+      "synthetic_pixels": {
+        "map": 3,
+        "size": [
+          1126,
+          1126
+        ],
+        "verified": 2880,
+        "peak": 7,
+        "record_bytes": 1904640,
+        "reserved_bytes": 15237120
+      }
+    },
+    {
+      "bits": 12,
+      "active_MBps": 57.0,
+      "aspect": "16:9",
+      "maximum": {
+        "size": [
+          1632,
+          918
+        ],
+        "record_bytes": 2248704,
+        "required_MBps": 53.968896,
+        "eight_records_bytes": 17989632,
+        "cycle_slack_us": 15880,
+        "min_active_MBps": 56.809843,
+        "distinct": 2880,
+        "worst_lost": 0,
+        "peak": 8,
+        "pending": [
+          1,
+          1
+        ]
+      },
+      "next_crop": {
+        "size": [
+          1664,
+          936
+        ],
+        "record_bytes": 2338816,
+        "required_MBps": 56.131584,
+        "eight_records_bytes": 18710528,
+        "cycle_slack_us": -173840,
+        "min_active_MBps": 59.086375,
+        "distinct": 2783,
+        "worst_lost": 51,
+        "peak": 8,
+        "pending": [
+          6,
+          5
+        ]
+      },
+      "next_reason": "writer",
+      "fixed_bank_budget": [
+        1440,
+        810
+      ],
+      "synthetic_pixels": {
+        "map": 3,
+        "size": [
+          1632,
+          918
+        ],
+        "verified": 2880,
+        "peak": 8,
+        "record_bytes": 2248704,
+        "reserved_bytes": 17989632
+      }
+    },
+    {
+      "bits": 14,
+      "active_MBps": 45.6,
+      "aspect": "1:1",
+      "maximum": {
+        "size": [
+          1014,
+          1014
+        ],
+        "record_bytes": 1802240,
+        "required_MBps": 43.25376,
+        "eight_records_bytes": 14417920,
+        "cycle_slack_us": 7240,
+        "min_active_MBps": 45.530657,
+        "distinct": 2880,
+        "worst_lost": 0,
+        "peak": 8,
+        "pending": [
+          1,
+          1
+        ]
+      },
+      "next_crop": {
+        "size": [
+          1016,
+          1016
+        ],
+        "record_bytes": 1810432,
+        "required_MBps": 43.450368,
+        "eight_records_bytes": 14483456,
+        "cycle_slack_us": -14360,
+        "min_active_MBps": 45.737615,
+        "distinct": 2872,
+        "worst_lost": 5,
+        "peak": 8,
+        "pending": [
+          1,
+          1
+        ]
+      },
+      "next_reason": "writer",
+      "hypothetical_still_14": [
+        [
+          878,
+          878
+        ],
+        [
+          798,
+          798
+        ]
+      ]
+    },
+    {
+      "bits": 14,
+      "active_MBps": 45.6,
+      "aspect": "16:9",
+      "maximum": {
+        "size": [
+          1344,
+          756
+        ],
+        "record_bytes": 1781760,
+        "required_MBps": 42.76224,
+        "eight_records_bytes": 14254080,
+        "cycle_slack_us": 61120,
+        "min_active_MBps": 45.013263,
+        "distinct": 2880,
+        "worst_lost": 0,
+        "peak": 8,
+        "pending": [
+          1,
+          1
+        ]
+      },
+      "next_crop": {
+        "size": [
+          1376,
+          774
+        ],
+        "record_bytes": 1867776,
+        "required_MBps": 44.826624,
+        "eight_records_bytes": 14942208,
+        "cycle_slack_us": -165200,
+        "min_active_MBps": 47.186317,
+        "distinct": 2788,
+        "worst_lost": 48,
+        "peak": 8,
+        "pending": [
+          5,
+          5
+        ]
+      },
+      "next_reason": "writer",
+      "hypothetical_still_14": [
+        [
+          1344,
+          756
+        ],
+        [
+          1344,
+          756
+        ]
+      ]
+    },
+    {
+      "bits": 14,
+      "active_MBps": 57.0,
+      "aspect": "1:1",
+      "maximum": {
+        "size": [
+          1126,
+          1126
+        ],
+        "record_bytes": 2220032,
+        "required_MBps": 53.280768,
+        "eight_records_bytes": 17760256,
+        "cycle_slack_us": 76240,
+        "min_active_MBps": 56.085491,
+        "distinct": 2880,
+        "worst_lost": 0,
+        "peak": 8,
+        "pending": [
+          1,
+          1
+        ]
+      },
+      "next_crop": {
+        "size": [
+          1128,
+          1128
+        ]
+      },
+      "next_reason": "height",
+      "hypothetical_still_14": [
+        [
+          878,
+          878
+        ],
+        [
+          798,
+          798
+        ]
+      ]
+    },
+    {
+      "bits": 14,
+      "active_MBps": 57.0,
+      "aspect": "16:9",
+      "maximum": {
+        "size": [
+          1504,
+          846
+        ],
+        "record_bytes": 2228224,
+        "required_MBps": 53.477376,
+        "eight_records_bytes": 17825792,
+        "cycle_slack_us": 58960,
+        "min_active_MBps": 56.292449,
+        "distinct": 2880,
+        "worst_lost": 0,
+        "peak": 8,
+        "pending": [
+          1,
+          1
+        ]
+      },
+      "next_crop": {
+        "size": [
+          1536,
+          864
+        ],
+        "record_bytes": 2326528,
+        "required_MBps": 55.836672,
+        "eight_records_bytes": 18612224,
+        "cycle_slack_us": -148040,
+        "min_active_MBps": 58.775939,
+        "distinct": 2797,
+        "worst_lost": 44,
+        "peak": 8,
+        "pending": [
+          4,
+          5
+        ]
+      },
+      "next_reason": "writer",
+      "hypothetical_still_14": [
+        [
+          1504,
+          846
+        ],
+        [
+          1408,
+          792
+        ]
+      ]
+    },
+    {
+      "bits": 16,
+      "active_MBps": 45.6,
+      "aspect": "1:1",
+      "maximum": {
+        "size": [
+          948,
+          948
+        ],
+        "record_bytes": 1798144,
+        "required_MBps": 43.155456,
+        "eight_records_bytes": 14385152,
+        "cycle_slack_us": 18040,
+        "min_active_MBps": 45.427178,
+        "distinct": 2880,
+        "worst_lost": 0,
+        "peak": 8,
+        "pending": [
+          1,
+          1
+        ]
+      },
+      "next_crop": {
+        "size": [
+          950,
+          950
+        ],
+        "record_bytes": 1806336,
+        "required_MBps": 43.352064,
+        "eight_records_bytes": 14450688,
+        "cycle_slack_us": -3560,
+        "min_active_MBps": 45.634136,
+        "distinct": 2878,
+        "worst_lost": 2,
+        "peak": 8,
+        "pending": [
+          1,
+          1
+        ]
+      },
+      "next_reason": "writer",
+      "hypothetical_still_14": [
+        [
+          878,
+          878
+        ],
+        [
+          798,
+          798
+        ]
+      ]
+    },
+    {
+      "bits": 16,
+      "active_MBps": 45.6,
+      "aspect": "16:9",
+      "maximum": {
+        "size": [
+          1248,
+          702
+        ],
+        "record_bytes": 1753088,
+        "required_MBps": 42.074112,
+        "eight_records_bytes": 14024704,
+        "cycle_slack_us": 136600,
+        "min_active_MBps": 44.288912,
+        "distinct": 2880,
+        "worst_lost": 0,
+        "peak": 8,
+        "pending": [
+          1,
+          1
+        ]
+      },
+      "next_crop": {
+        "size": [
+          1280,
+          720
+        ],
+        "record_bytes": 1847296,
+        "required_MBps": 44.335104,
+        "eight_records_bytes": 14778368,
+        "cycle_slack_us": -111320,
+        "min_active_MBps": 46.668924,
+        "distinct": 2817,
+        "worst_lost": 33,
+        "peak": 8,
+        "pending": [
+          4,
+          4
+        ]
+      },
+      "next_reason": "writer",
+      "hypothetical_still_14": [
+        [
+          1248,
+          702
+        ],
+        [
+          1248,
+          702
+        ]
+      ]
+    },
+    {
+      "bits": 16,
+      "active_MBps": 57.0,
+      "aspect": "1:1",
+      "maximum": {
+        "size": [
+          1060,
+          1060
+        ],
+        "record_bytes": 2248704,
+        "required_MBps": 53.968896,
+        "eight_records_bytes": 17989632,
+        "cycle_slack_us": 15880,
+        "min_active_MBps": 56.809843,
+        "distinct": 2880,
+        "worst_lost": 0,
+        "peak": 8,
+        "pending": [
+          1,
+          1
+        ]
+      },
+      "next_crop": {
+        "size": [
+          1062,
+          1062
+        ],
+        "record_bytes": 2256896,
+        "required_MBps": 54.165504,
+        "eight_records_bytes": 18055168,
+        "cycle_slack_us": -1400,
+        "min_active_MBps": 57.0168,
+        "distinct": 2880,
+        "worst_lost": 0,
+        "peak": 8,
+        "pending": [
+          1,
+          2
+        ]
+      },
+      "next_reason": "writer",
+      "hypothetical_still_14": [
+        [
+          878,
+          878
+        ],
+        [
+          798,
+          798
+        ]
+      ]
+    },
+    {
+      "bits": 16,
+      "active_MBps": 57.0,
+      "aspect": "16:9",
+      "maximum": {
+        "size": [
+          1408,
+          792
+        ],
+        "record_bytes": 2232320,
+        "required_MBps": 53.57568,
+        "eight_records_bytes": 17858560,
+        "cycle_slack_us": 50320,
+        "min_active_MBps": 56.395928,
+        "distinct": 2880,
+        "worst_lost": 0,
+        "peak": 8,
+        "pending": [
+          1,
+          1
+        ]
+      },
+      "next_crop": {
+        "size": [
+          1440,
+          810
+        ],
+        "record_bytes": 2334720,
+        "required_MBps": 56.03328,
+        "eight_records_bytes": 18677760,
+        "cycle_slack_us": -165200,
+        "min_active_MBps": 58.982897,
+        "distinct": 2788,
+        "worst_lost": 48,
+        "peak": 8,
+        "pending": [
+          5,
+          5
+        ]
+      },
+      "next_reason": "writer",
+      "hypothetical_still_14": [
+        [
+          1408,
+          792
+        ],
+        [
+          1408,
+          792
+        ]
+      ]
+    }
+  ]
+}

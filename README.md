@@ -11,14 +11,41 @@
 
 Can the GR IIIx with built-in ND record native UHD or 24p Bayer RAW using its existing readouts? We tested parts of the firmware in memory and used synthetic frames to model recording. **There are no camera recordings.**
 
+See [working names for all 18 maps, selectors, drives and timing records](docs/readouts.md). Start with the [findings and camera test decisions](docs/experiments.md#current-findings). The [optical checker](docs/experiments.md#ordinary-camera-test) can examine a timing-chart movie from an unmodified camera.
+
 | Target | Finding | Next measurement |
 |---|---|---|
-| Native UHD at 24p | Maps 10 and 11 can supply a central 3840×2160 window geometrically. A separate driver test matches the GR IV UHD index 13. Even 2160 rows take about 60.8 ms at the current line time. | Find a wide readout below 19.29 µs per line and verify the complete encoder configuration. |
+| Compressed 16∶9 at 24p | The largest admitted class is 1920×1080 at nominal 24p. A hypothetical 2560×1440 sensor window leaves only 39 rows on the slower branch. [48i offers no resolution gain](docs/experiments.md#decision-on-48i) and is closed. | Establish window timing upstream of the ISP and native detail at the output. |
+| Native UHD at 24p | A 3840×2160 window on maps 10 and 11 still produces Full HD buffer sizes. Even 2160 rows take about 60.8 ms at the current line time. | Find a wide readout below 19.29 µs per line and verify the complete encoder configuration. |
 | 1200×800 RAW | The ordinary 24p transition replaces maps 4 and 16 with map 3. Retaining the earlier selector in test RAM preserves 2000×800 in both messages. The selected 12-bit output needs 34.56 MB/s. | Compare all four edges with a fixed-view still DNG if either map survives on camera. |
-| 1080×1080 RAW | First candidate on map 3. Crop at (460, 22) before the movie margins reduce the source to 1800×1014. | Check independent exposures, Bayer access and slot release. |
+| 1080×1080 RAW | Crop map 3 at (460, 22) before movie margins. Eight independent buffers preserved 2880 synthetic frames through 250 ms stalls every 5 s at 45.6 MB/s. | Measure exposure cadence, copy time, slot release and available memory. |
 | 16∶9 RAW | At exact 24 Hz, **1440×810** and the square each need 41.9904 MB/s. Both pass the reserved 12-bit model. **1632×918** requires the full assumed card speed. | Measure sustained writes, pauses and copy time. |
 
-The 60 s model assumes a 57 MB/s writer, a 20% reserve, 100 ms pauses every two seconds and four independent copies. It needs **1440 distinct exposures**. The 24p movie fields say 24000/1001. A slower source can repeat frames even when every write succeeds. The default still setup matches the 14-bit selection. Live View retains a 12-bit layout and the sensor precision remains unmeasured.
+The [24 Hz crop limits](docs/experiments.md#square-and-widescreen-limits) use the existing map 3 and eight output buffers. With a 20% reserve on the assumed 57 MB/s writer, resizing the buffers gives a modelled ceiling of 1096×1096 or 1440×810. Keep 1080×1080 for the square trial. The [two-minute test](docs/experiments.md#exposure-driven-square-recording) checks overlapping groups of 1440 arrivals. Writes can still be pending at a minute boundary.
+
+The movie fields request 24000/1001. Changing the target to 24/1 and the base to 2959 lines in test memory preserves all 2880 synthetic arrivals but gives [1439 to 1441 exposures per sliding minute](docs/experiments.md#complete-60-s-intervals). The [highest accepted still selection](docs/experiments.md#sensor-selection-and-storage) is 14 bits. The [early still request](docs/experiments.md#order-of-the-two-drive-requests) is superseded on all ten tested view routes. The ordinary Live View format carries 12 bits. Sensor precision remains unmeasured.
+
+**Power and heat.** The [on-demand recorder](docs/experiments.md#recording-on-demand) leaves ordinary preview alone in the host model. After a press it waits for the existing mode change. The faster 1200×800 copy preserves every tested byte. The standard 24p map 3 copy remains unchanged. Neither camera power nor thermal duration has been measured. The [later still event](docs/experiments.md#two-transfer-banks-and-the-later-still-event) can report success twice without any new pixels.
+
+## Continue with Codex
+
+Open the same working tree, including the new evidence and tests. Paste this prompt into Codex.
+
+```text
+Continue the offline GR IIIx 1.71 study without relying on chat memory.
+Read AGENTS.md, README.md, docs/readouts.md, docs/experiments.md and
+docs/CODEX_PROMPT.md. Check git status and preserve all work including
+untracked files. Follow the brief's next unresolved stop and restart test.
+Keep ordinary preview until a record press. Reuse existing paths, preserve
+thermal protection and test each optimisation. Continue the 14-bit producer
+trace and the 24 Hz map 3 recorder. The 48i resolution study is closed. Use 24p.
+Keep local/ private, use RAM only for firmware experiments and never flash
+or publish. Record results and counterexamples in docs/experiments.md.
+Run the relevant checks and report in Traditional Chinese, separating
+firmware replay, host simulation and actual camera evidence.
+At about 1% of the five-hour quota remaining, save a checkpoint and
+give me a self-contained continuation prompt.
+```
 
 ## Reproduce the results
 
@@ -28,6 +55,9 @@ Use Python 3.10 or later from the repository root. On Windows, substitute `py -3
 python3 run.py
 python3 run.py csv --card 50
 python3 run.py limits --card 57
+python3 -m grlab.continuity
+python3 -m grlab.demand --bench
+python3 -m grlab.capacity --card 57
 python3 -m unittest discover -s tests -p test_limits.py
 python3 -m unittest discover -s tests -p test_feasibility.py
 python3 -m unittest discover -s tests -p test_stream.py
@@ -39,6 +69,13 @@ The commands above work without camera firmware. The following commands document
 python3 run.py check
 python3 run.py replay
 python3 run.py recording
+python3 run.py pipeline
+python3 run.py scan
+python3 run.py sensor
+python3 run.py drive-order
+python3 run.py still-event
+python3 run.py standby
+python3 run.py recorder
 python3 -m unittest discover -s tests -v
 ```
 

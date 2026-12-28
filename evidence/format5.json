@@ -1,0 +1,307 @@
+{
+  "camera_tested": false,
+  "synthetic_format5": [
+    {
+      "map": 4,
+      "size": [
+        1200,
+        800
+      ],
+      "verified": 2880,
+      "peak": 7,
+      "record_bytes": 1441792,
+      "reserved_bytes": 11534336,
+      "split_rows": false,
+      "worst_lost": 0,
+      "pending_at_60_120": [
+        0,
+        0
+      ]
+    },
+    {
+      "map": 4,
+      "size": [
+        1200,
+        800
+      ],
+      "verified": 2880,
+      "peak": 7,
+      "record_bytes": 1441792,
+      "reserved_bytes": 11534336,
+      "split_rows": true,
+      "worst_lost": 0,
+      "pending_at_60_120": [
+        0,
+        0
+      ]
+    },
+    {
+      "map": 16,
+      "size": [
+        1200,
+        800
+      ],
+      "verified": 2880,
+      "peak": 7,
+      "record_bytes": 1441792,
+      "reserved_bytes": 11534336,
+      "split_rows": false,
+      "worst_lost": 0,
+      "pending_at_60_120": [
+        0,
+        0
+      ]
+    },
+    {
+      "map": 16,
+      "size": [
+        1200,
+        800
+      ],
+      "verified": 2880,
+      "peak": 7,
+      "record_bytes": 1441792,
+      "reserved_bytes": 11534336,
+      "split_rows": true,
+      "worst_lost": 0,
+      "pending_at_60_120": [
+        0,
+        0
+      ]
+    },
+    {
+      "map": 3,
+      "size": [
+        1080,
+        1080
+      ],
+      "verified": 2880,
+      "peak": 8,
+      "record_bytes": 1753088,
+      "reserved_bytes": 14024704,
+      "split_rows": false,
+      "worst_lost": 0,
+      "pending_at_60_120": [
+        1,
+        1
+      ]
+    },
+    {
+      "map": 3,
+      "size": [
+        1080,
+        1080
+      ],
+      "verified": 2880,
+      "peak": 8,
+      "record_bytes": 1753088,
+      "reserved_bytes": 14024704,
+      "split_rows": true,
+      "worst_lost": 0,
+      "pending_at_60_120": [
+        1,
+        1
+      ]
+    }
+  ],
+  "storage_models_only": [
+    {
+      "size": [
+        1200,
+        800
+      ],
+      "bits": 12,
+      "speed": 45.6,
+      "required_MBps": 34.603008,
+      "sufficient_banks": 8,
+      "worst_lost": 0
+    },
+    {
+      "size": [
+        1200,
+        800
+      ],
+      "bits": 12,
+      "speed": 57,
+      "required_MBps": 34.603008,
+      "sufficient_banks": 7,
+      "worst_lost": 0
+    },
+    {
+      "size": [
+        1200,
+        800
+      ],
+      "bits": 14,
+      "speed": 45.6,
+      "required_MBps": 40.402944,
+      "sufficient_banks": 8,
+      "worst_lost": 0
+    },
+    {
+      "size": [
+        1200,
+        800
+      ],
+      "bits": 14,
+      "speed": 57,
+      "required_MBps": 40.402944,
+      "sufficient_banks": 7,
+      "worst_lost": 0
+    },
+    {
+      "size": [
+        1200,
+        800
+      ],
+      "bits": 16,
+      "speed": 45.6,
+      "required_MBps": 46.104576,
+      "sufficient_banks": null,
+      "worst_lost": 87
+    },
+    {
+      "size": [
+        1200,
+        800
+      ],
+      "bits": 16,
+      "speed": 57,
+      "required_MBps": 46.104576,
+      "sufficient_banks": 8,
+      "worst_lost": 0
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "bits": 12,
+      "speed": 45.6,
+      "required_MBps": 42.074112,
+      "sufficient_banks": 8,
+      "worst_lost": 0
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "bits": 12,
+      "speed": 57,
+      "required_MBps": 42.074112,
+      "sufficient_banks": 8,
+      "worst_lost": 0
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "bits": 14,
+      "speed": 45.6,
+      "required_MBps": 49.053696,
+      "sufficient_banks": null,
+      "worst_lost": 169
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "bits": 14,
+      "speed": 57,
+      "required_MBps": 49.053696,
+      "sufficient_banks": 8,
+      "worst_lost": 0
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "bits": 16,
+      "speed": 45.6,
+      "required_MBps": 56.03328,
+      "sufficient_banks": null,
+      "worst_lost": 327
+    },
+    {
+      "size": [
+        1080,
+        1080
+      ],
+      "bits": 16,
+      "speed": 57,
+      "required_MBps": 56.03328,
+      "sufficient_banks": null,
+      "worst_lost": 48
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "bits": 12,
+      "speed": 45.6,
+      "required_MBps": 74.71104,
+      "sufficient_banks": null,
+      "worst_lost": 606
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "bits": 12,
+      "speed": 57,
+      "required_MBps": 74.71104,
+      "sufficient_banks": null,
+      "worst_lost": 397
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "bits": 14,
+      "speed": 45.6,
+      "required_MBps": 87.097344,
+      "sufficient_banks": null,
+      "worst_lost": 724
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "bits": 14,
+      "speed": 57,
+      "required_MBps": 87.097344,
+      "sufficient_banks": null,
+      "worst_lost": 545
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "bits": 16,
+      "speed": 45.6,
+      "required_MBps": 99.581952,
+      "sufficient_banks": null,
+      "worst_lost": 814
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "bits": 16,
+      "speed": 57,
+      "required_MBps": 99.581952,
+      "sufficient_banks": null,
+      "worst_lost": 657
+    }
+  ]
+}

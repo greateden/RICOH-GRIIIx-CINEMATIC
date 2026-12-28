@@ -65,10 +65,11 @@ def allocation(u, fixed):
     return dict(fields=[w, h, extra], requests=requests)
 
 
-def handoff(u, events, requests):
+def handoff(u, events, requests, *, output=None):
     """Replay allocation, binding, the event gate and release on one manager.
 
-    A request toggles the debug byte. Skip the service lookup and output call.
+    A request toggles the debug byte. Skip the service lookup. An optional
+    probe can inspect the output path while the input is still held.
     Only the event bit under test is modelled. Other event handlers are omitted.
     """
     t = ImageTest(u, [
@@ -106,7 +107,10 @@ def handoff(u, events, requests):
             continue
         if stop == 0x53459a1c:
             scheduled.append(i)
-            t.run(t.r[14], (0x53459c70,))
+            resume = t.r[14]
+            if output is not None:
+                output(t, slot)
+            t.run(resume, (0x53459c70,))
             require(t.read(debug+4, 1) == 0, 'Request still set')
         t.run(0x53459c70, (0x53459c7c,))
         require(t.read(manager+0x58, 4) == 0x01010101 and

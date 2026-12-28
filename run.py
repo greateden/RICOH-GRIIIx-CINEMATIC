@@ -78,15 +78,19 @@ def replay(ref):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["status", "check", "replay", "depths", "csv",
-                                           "routes", "stream", "recording", "limits"],
+                                           "routes", "stream", "recording", "pipeline", "scan",
+                                           "sensor", "drive-order", "recorder", "standby", "still-event", "limits"],
                         nargs="?", default="status")
     parser.add_argument("--card", type=float, help="MB/s for status, csv, stream or limits, default 57")
     parser.add_argument("--trace", type=int, help="show each frame of one numbered stream case")
+    parser.add_argument("--pixels", action="store_true", help="verify synthetic recorder pixels")
     args = parser.parse_args()
     if args.card is not None and args.action not in ("status", "csv", "stream", "limits"):
         parser.error("--card applies to status, csv, stream and limits")
     if args.trace is not None and args.action != "stream":
         parser.error("--trace applies to stream")
+    if args.pixels and args.action != "recorder":
+        parser.error("--pixels applies to recorder")
     card = 57.0 if args.card is None else args.card
     ref = read_json("baseline.json")
     if args.action == "status":
@@ -98,12 +102,31 @@ def main():
     elif args.action == "limits":
         from grlab.limits import limits
         print(json.dumps(limits(ref, card), indent=2))
-    elif args.action in ("routes", "recording"):
+    elif args.action == "sensor":
+        from grlab.sensor import sensor
+        print(json.dumps(sensor(View(inspect(III, GR3X)[0], "IIIx")), indent=2))
+    elif args.action == "drive-order":
+        from grlab.drive_order import drive_order
+        print(json.dumps(drive_order(View(inspect(III, GR3X)[0], "IIIx")), indent=2))
+    elif args.action == "still-event":
+        from grlab.still_event import still_event
+        print(json.dumps(still_event(View(inspect(III, GR3X)[0], "IIIx")), indent=2))
+    elif args.action == "standby":
+        from grlab.standby import standby
+        print(json.dumps(standby(View(inspect(III, GR3X)[0], "IIIx")), indent=2))
+    elif args.action == "recorder":
+        from grlab.recorder import recorder
+        print(json.dumps(recorder(View(inspect(III, GR3X)[0], "IIIx"), ref,
+                                  check_pixels=args.pixels), indent=2))
+    elif args.action in ("routes", "recording", "pipeline", "scan"):
         from grlab.movie import routes
+        from grlab.provision import pipeline
         from grlab.recording import recording
+        from grlab.scan import scan
         u = View(inspect(III, GR3X)[0], "IIIx")
         v = View(inspect(IV, GR4)[0], "IV")
-        probe = recording if args.action == "recording" else routes
+        probe = {"routes": routes, "recording": recording, "pipeline": pipeline,
+                 "scan": scan}[args.action]
         print(json.dumps(probe(u, v), indent=2))
     elif args.action == "depths":
         from grlab.feasibility import low_bit_probe

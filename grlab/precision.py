@@ -28,19 +28,27 @@ def drive(u, mode):
                 fields_96_98=hwords(t, TEMP+96, 2), field_104=t.read(TEMP+104, 2))
 
 
-def live_drive(u, selector):
-    """Observe the Live View input to the same driver, with event +12 set to 32."""
+def live_mode(u, selector, code=32):
+    """Stop at the drive hand-off or an assertion. Skip logging only."""
     t = ImageTest(u, [(0x5364ce48, 0x5364cf84), (0x5364c710, 0x5364c8a4),
-                      (0x5364d030, 0x5364d3f8)])
+                      (0x5364d030, 0x5364d54c)])
     ctrl = 0x55362788
     t.areas.append((ctrl-4, bytearray(64)))
     t.write(ctrl-4, 4, 1)
     t.r[:2] = STATE, EVENT
     t.write(EVENT, 4, selector)
-    t.write(EVENT+12, 2, 32)
-    t.run(0x5364ce48, (0x5371a704,))
+    t.write(EVENT+12, 2, code)
+    pc = 0x5364ce48
+    while (stop := t.run(pc, (0x5371a704, 0x536bca48, 0x536bb94c))) != 0x5371a704:
+        if stop == 0x536bca48:
+            return None
+        pc = t.r[14]
     require(t.r[1] == ctrl, 'Unexpected drive object')
-    return dict(selector=selector, **drive(u, t.read(ctrl, 1)))
+    return t.read(ctrl, 1)
+
+
+def live_drive(u, selector):
+    return dict(selector=selector, **drive(u, live_mode(u, selector)))
 
 
 def packing(t, obj):
@@ -63,7 +71,7 @@ def still(u, bits):
     cis = t.read(obj+104, 4)
     t.write(cis+31, 1, 255)
     t.write(SYSTEM+261+118, 1, int(bits is not None))
-    t.write(SYSTEM+1788, 2, bits or 12)
+    t.write(SYSTEM+1788, 2, 12 if bits is None else bits)
     t.allowed.extend([(0x53663b68, 0x53663e84), (0x5366433c, 0x536644c0),
                       (0x536577f8, 0x53657804), (0x53660548, 0x536605c8),
                       (0x53646938, 0x5364699c), (0x5364a2c0, 0x5364a31c)])

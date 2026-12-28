@@ -33,6 +33,19 @@ def message(t, code, argument=0):
     return t.r[0]
 
 
+def apply_pending(t):
+    """Consume a proposed selector and follow the event to the mode flag."""
+    t.r[0], t.r[13], t.r[14] = CONTEXT, SP, EXIT
+    t.run(0x53449418)
+    require(not t.read(PENDING, 1) and t.read(CONTEXT+1888, 2) == 1, 'Change not consumed')
+    t.r[0:2] = CONTEXT, EVENT
+    t.run(0x5344a5f8, (0x53442a28,))
+    # Skip the display, focus and synchronisation services. Use uncropped mode.
+    t.r[5], t.r[10] = CONTEXT+32768, 0
+    t.run(0x5344a79c, (0x53446f7c,))
+    t.run(0x5344a7f4, (0x5344a8d8,))
+
+
 def switch(t, override):
     """Request movie mode, queue the selector and consume it on a later event."""
     require(message(t, 0x190006) == 0, 'Recording request accepted in still Live View')
@@ -47,15 +60,7 @@ def switch(t, override):
     if override is not None:
         # Counterfactual only. The observed request does not do this.
         t.write(PROPOSED, 4, override)
-    t.r[0], t.r[13], t.r[14] = CONTEXT, SP, EXIT
-    t.run(0x53449418)
-    require(not t.read(PENDING, 1) and t.read(CONTEXT+1888, 2) == 1, 'Change not consumed')
-    t.r[0:2] = CONTEXT, EVENT
-    t.run(0x5344a5f8, (0x53442a28,))
-    # Skip the display, focus and synchronisation services. Use uncropped mode.
-    t.r[5], t.r[10] = CONTEXT+32768, 0
-    t.run(0x5344a79c, (0x53446f7c,))
-    t.run(0x5344a7f4, (0x5344a8d8,))
+    apply_pending(t)
     require(t.read(MOVIE, 1) == 1 and not t.read(FLAGS, 4) & 1, 'Movie flag')
     require(message(t, 0x190006) == 1 and t.read(FLAGS, 4) & 64, 'Recording request')
     require(message(t, 0x190006) == 0, 'Duplicate request')
@@ -99,10 +104,9 @@ def update(t):
         pc = t.r[14]
 
 
-def transition(t, fixed=None, *, retain=False, override=None):
+def live_view(t, fixed):
+    """Initialise ordinary view and the event inputs without requesting a movie."""
     initial, obj = start(t, 2, False, fixed, 256)
-    if retain:
-        override = initial
     maps = [t.read(TEMP+4*(k+1), 4) for k in range(18)]
     t.allowed.extend([(0x5344c144, 0x5344c2a4), (0x5344c044, 0x5344c0f8),
                       (0x5343f9e4, 0x53440068), (0x53446074, 0x53446090),
@@ -121,6 +125,13 @@ def transition(t, fixed=None, *, retain=False, override=None):
     t.write(TEMP+0x43008, 2, 256)
     t.write(EVENT+112, 4, frame)
     t.write(EVENT+12, 4, 4)
+    return initial, obj, maps
+
+
+def transition(t, fixed=None, *, retain=False, override=None):
+    initial, obj, maps = live_view(t, fixed)
+    if retain:
+        override = initial
     proposed = switch(t, override)
     current = t.read(CURRENT, 4)
     index = maps.index(t.read(LOOKUP, 4))

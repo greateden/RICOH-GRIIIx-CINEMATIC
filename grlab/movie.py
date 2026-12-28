@@ -40,7 +40,7 @@ def sync_table(u):
     return t
 
 
-def timing(u):
+def timing(u, *, maps=(3, 4, 5, 10, 11, 15, 16)):
     """Follow the VSync getter to its VFP tail."""
     t = sync_table(u)
     scale, clk1, divisor, clk0 = u.nums(0x5371f7b8, 4, 'd')
@@ -51,7 +51,7 @@ def timing(u):
     t.write(state+0x1000+24, 4, TEMP)
     result = {}
     dispatch = mode_check(u)
-    for key in ('3', '4', '5', '10', '11', '15', '16'):
+    for key in map(str, maps):
         for selector in dispatch[key]:
             t.write(state+2384, 4, selector)
             row = dict(map=int(key), sync=None, period_us=[])

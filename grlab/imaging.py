@@ -102,6 +102,9 @@ class ImageTest:
                 pc=r[rm]
             elif e&0xfff0ff0==0x16f0f10: # CLZ
                 r[rd]=32-r[rm].bit_length()
+            elif e&0xff0f0f0==0x1600080: # SMULBB, signed low halfwords
+                x,y=((r[k]&65535)^32768 for k in (rm,rs))
+                r[rn]=((x-32768)*(y-32768))&M
             elif t==4:
                 regs=[k for k in range(16) if e&(1<<k)]
                 up=bool(e&(1<<23));pre=bool(e&(1<<24));load=bool(e&(1<<20))
@@ -144,9 +147,18 @@ class ImageTest:
                 r[rd],r[rn]=x&M,(x>>32)&M
             elif e&0xfc000f0==0x0000090:
                 r[rn]=(r[rm]*r[rs]+(r[rd] if e&0x200000 else 0))&M
+                if e&0x100000:  # MULS and MLAS update N and Z only.
+                    self.n=bool(r[rn]&0x80000000)
+                    self.z=r[rn]==0
             elif e&0xff000f0==0x1d000d0: # LDRSB, positive immediate offset
                 x=self.read(r[rn]+((e>>4)&240)+rm,1)
                 r[rd]=(x if x<128 else x-256)&M
+            elif e&0xf7000d0==0x14000d0: # LDRD/STRD, immediate without writeback
+                require(rd%2==0 and rd<14 and rn!=15,'Unsupported register pair')
+                delta=16*rs+rm
+                a=(r[rn]+(delta if e&0x800000 else -delta))&M
+                if e&32:self.write(a,8,r[rd]+(r[rd+1]<<32))
+                else:r[rd:rd+2]=self.read(a,4),self.read(a+4,4)
             elif t in (2,3) or (t==0 and e&0xf0==0xb0):
                 if t==0:
                     delta=((e>>4)&240)|rm if e&0x400000 else r[rm]
