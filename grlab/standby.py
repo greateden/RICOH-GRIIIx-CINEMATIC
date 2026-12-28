@@ -23,6 +23,12 @@ def enable_return(t):
 
 def return_pending(t, initial):
     """Follow an accepted mode request back through the existing selector."""
+    propose_return(t, initial)
+    apply_pending(t)
+
+
+def propose_return(t, initial):
+    """Leave the proposal pending for the event batch before consumption."""
     t.r[4] = CONTEXT
     t.run(0x53446074, (0x53446078,))
     t.run(0x5344607c, (0x53445d34,))
@@ -31,7 +37,6 @@ def return_pending(t, initial):
     require(t.read(PENDING, 1) and t.read(PROPOSED, 4) == initial, 'Return proposal')
     # Omit floating-point zoom bookkeeping. The change is already pending.
     t.run(0x53446310, (0x534460a4,))
-    apply_pending(t)
 
 
 def cycle(u, fixed):

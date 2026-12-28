@@ -7,8 +7,8 @@ from grlab.load import study
 from grlab.spool import Receipt, Ring, verify
 from run import read_json
 
-VIEW = dict(selector=6, map_id=4, change=0, flags=0, safe=True,
-            movie=0, pending=0, phase=0, active=0, movie_event=0)
+VIEW = dict(selector=6, map_id=4, change=0, flags=0, safe=True, start_quiet=True,
+            movie=0, pending=0, phase=0, active=0, movie_event=0, resources_released=True)
 
 
 @unittest.skipUnless(find_spec('numpy'), 'NumPy required for packed buffers')

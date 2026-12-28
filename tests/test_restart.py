@@ -149,7 +149,8 @@ class RestartTests(unittest.TestCase):
                 s = Session()
                 self.assertTrue(s.stop(s.press()))
                 self.assertTrue(s.completion(1, 'cancelled', success=True))
-                self.assertFalse(s.view_confirmed(1, safe=True, **case['final']))
+                self.assertFalse(s.view_confirmed(1, safe=True, start_quiet=True,
+                                                  resources_released=True, **case['final']))
                 self.assertIsNone(s.press())
                 if active:
                     self.assertEqual(s.state, 'blocked')
@@ -191,7 +192,8 @@ class RestartTests(unittest.TestCase):
             for code, status in zip(Session.FINISH, (0, *row['statuses'], 0, 0), strict=True):
                 s.completion(1, code, success=status == 0)
             self.assertEqual(s.view_confirmed(1, selector=6, map_id=4, flags=0, change=0, safe=True,
-                             movie=0, pending=0, phase=0, active=0, movie_event=0),
+                             movie=0, pending=0, phase=0, active=0, movie_event=0,
+                             start_quiet=True, resources_released=True),
                              all(flags))
             self.assertEqual(s.press(), 2 if all(flags) else None)
 

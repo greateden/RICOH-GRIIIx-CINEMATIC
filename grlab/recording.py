@@ -33,17 +33,28 @@ def message(t, code, argument=0):
     return t.r[0]
 
 
-def apply_pending(t):
-    """Consume a proposed selector and follow the event to the mode flag."""
+def consume_pending(t):
+    """Consume the proposal at the end of the batch."""
     t.r[0], t.r[13], t.r[14] = CONTEXT, SP, EXIT
     t.run(0x53449418)
     require(not t.read(PENDING, 1) and t.read(CONTEXT+1888, 2) == 1, 'Change not consumed')
-    t.r[0:2] = CONTEXT, EVENT
+
+
+def apply_event(t, event):
+    """Follow the next change event to the mode flag."""
+    t.r[0:2] = CONTEXT, event
     t.run(0x5344a5f8, (0x53442a28,))
+    # Retain the zoom test used by the later event setup at 0x5344a964.
+    t.run(0x5344a6a8, (0x5344a6c0,))
     # Skip the display, focus and synchronisation services. Use uncropped mode.
     t.r[5], t.r[10] = CONTEXT+32768, 0
     t.run(0x5344a79c, (0x53446f7c,))
     t.run(0x5344a7f4, (0x5344a8d8,))
+
+
+def apply_pending(t):
+    consume_pending(t)
+    apply_event(t, EVENT)
 
 
 def enter_movie(t, override=None):
@@ -77,15 +88,17 @@ def switch(t, override):
     return proposed
 
 
-def update(t):
-    """One type-4 event. Retain the firmware gate and both config sends."""
-    t.r[:3] = CONTEXT, EVENT+0xff0, 1
+def update(t, batch=EVENT+0xff0, count=1):
+    """Run the movie consumer on an event list. The original control supplies one."""
+    t.r[:3] = CONTEXT, batch, count
     t.r[13:15] = SP, EXIT
     # Assume other tasks are ready, settings return 24p and the queue accepts.
     returns = {0x53451b30: 0, 0x536bca48: 0, 0x53440214: 0, 0x53657728: SYSTEM,
                0x5354d3bc: 2, 0x5354d444: 0, 0x5383132c: 0, 0x5356b9c0: 0,
                0x5356ba28: 0, 0x5356a1f4: 1, 0x534494bc: 0, 0x53442988: 0,
                0x53456c48: 0}
+    if batch != EVENT+0xff0:
+        returns[0x534476d8] = 0  # Omitted ancillary work on a type-1 event.
     sent = []
     pc = 0x5344ce24
     while True:
@@ -121,7 +134,8 @@ def live_view(t, fixed):
     t.allowed.extend([(0x5344c144, 0x5344c2a4), (0x5344c044, 0x5344c0f8),
                       (0x5343f9e4, 0x53440068), (0x53446074, 0x53446090),
                       (0x53446330, 0x534463b0), (0x53449418, 0x534494bc),
-                      (0x5344a5f8, 0x5344a670), (0x5344a79c, 0x5344a8d8),
+                      (0x5344a5f8, 0x5344a670), (0x5344a6a8, 0x5344a6c0),
+                      (0x5344a79c, 0x5344a8d8),
                       (0x5344ace8, 0x5344ad74), (0x5344aeac, 0x5344aecc),
                       (0x5364c640, 0x5364c688), (0x5344ce24, 0x5344cf70),
                       (0x5344c4a4, 0x5344ce04), (0x5364c594, 0x5364c5ec),

@@ -163,8 +163,9 @@ class Session:
         return True
 
     def view_confirmed(self, ticket, *, selector, map_id, change, flags, safe,
-                       movie=None, pending=None, phase=None, active=None, movie_event=None):
-        """Require the ordinary view and a separate safety decision after drain."""
+                       movie=None, pending=None, phase=None, active=None, movie_event=None,
+                       start_quiet=None, resources_released=None):
+        """Require separate evidence of start quiescence and resource release."""
         if not self.matches(ticket):
             return False
         if safe is not True:
@@ -175,8 +176,8 @@ class Session:
             self.inhibit('active after completion')
             return False
         fields = selector, map_id, change, flags, movie, pending, phase, active, movie_event
-        if (self.state != 'returning' or self.busy or self.pending
-                or (self.expected is not None and not self.output_ok)
+        if (self.state != 'returning' or self.busy or self.pending or start_quiet is not True
+                or resources_released is not True or (self.expected is not None and not self.output_ok)
                 or not all(type(x) is int for x in fields)
                 or fields != (6, 4, 0, 0, 0, 0, 0, 0, 0)):
             return False
@@ -191,7 +192,8 @@ def confirm_simulated_stop(session, ticket):
     for event in Session.FINISH:
         require(session.completion(ticket, event, success=True), 'Finish event')
     return session.view_confirmed(ticket, selector=6, map_id=4, change=0, flags=0, safe=True,
-                                  movie=0, pending=0, phase=0, active=0, movie_event=0)
+                                  movie=0, pending=0, phase=0, active=0, movie_event=0,
+                                  start_quiet=True, resources_released=True)
 
 
 def workload(index, rec):

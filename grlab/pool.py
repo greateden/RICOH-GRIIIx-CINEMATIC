@@ -53,7 +53,7 @@ def register(t, result):
 def request(t, size, result, block):
     """Run method +8 with a supplied service status and optional exact-size block."""
     resume = t.r[14]
-    require(t.r[:3] == [OBJECT, size, 0] and size in (12, 108), 'Pool request')
+    require(t.r[:3] == [OBJECT, size, 0] and size in (4, 8, 12, 16, 20, 32, 48, 64, 108, 136), 'Pool request')
     t.run(METHOD, (GET,))
     handle, length, out = t.r[:3]
     require(handle == 1 and length == (size+7)//8*8+40 and not t.read(out, 4),
@@ -91,8 +91,8 @@ def pair(t):
     return rows
 
 
-def release(t, order, result, *, damaged=False):
-    """Call method +12 explicitly. Stop before any failed diagnostic call."""
+def prepare_release(t):
+    """Keep the service and trailer checks on both direct and caller-led paths."""
     t.allowed += [(0x536b0174, 0x536b02ac), (0x536af560, 0x536af568),
                   (0x536af708, 0x536af828),
                   (0x536af8a0, 0x536af8e8)]
@@ -100,28 +100,41 @@ def release(t, order, result, *, damaged=False):
     t.write(0x5536cb48, 4, OBJECT)  # Supply the non-zero initial check only.
     method = t.read(t.read(OBJECT, 4)+12, 4)
     require(method == 0x536b0174, 'Release method')
+    return method
+
+
+def to_put(t, method, block, *, damaged=False):
+    """Run the release checks through unlinking. Stop before the RTOS call."""
+    trailer = block+t.read(block+4, 4)-8
+    t.run(method, (0x536bd594,))
+    require(t.r[0] == 1 and t.r[14] == 0x536b01d8, 'Uninitialised service')
+    t.run(t.r[14], (0x53140cdc,))
+    require(t.r[:3] == [trailer, 0x53d67124, 8], 'Trailer check')
+    if damaged:
+        t.write(trailer, 1, t.read(trailer, 1) ^ 1)
+    t.r[0] = int(t.read(trailer, 8) != t.read(t.r[1], 8))
+    stop = t.run(t.r[14], (0x536af828, 0x531413e8))
+    if damaged:
+        require(stop == 0x536af828 and t.read(LIST, 4) == BLOCKS[1]
+                and t.read(LIST+4, 4) == BLOCKS[0], 'Expected trailer diagnostic')
+        return dict(diagnostic=hex(stop), released_before_diagnostic=False)
+    require(stop == 0x531413e8 and t.r[:3] == [trailer, 0, 8], 'Clear trailer')
+    t.write(trailer, 8, 0)
+    t.run(t.r[14], (PUT,))
+    require(t.r[:2] == [1, block] and not t.read(block, 24), 'Release arguments')
+
+
+def release(t, order, result, *, damaged=False):
+    """Call method +12 explicitly. Stop before any failed diagnostic call."""
+    method = prepare_release(t)
     rows = []
     for n, index in enumerate(order):
         block = BLOCKS[index]
-        pointer, length = t.read(block, 4), t.read(block+4, 4)
-        trailer = block+length-8
+        pointer = t.read(block, 4)
         with task(t, 2, OBJECT, pointer, 0):
-            t.run(method, (0x536bd594,))
-            require(t.r[0] == 1 and t.r[14] == 0x536b01d8, 'Uninitialised service')
-            t.run(t.r[14], (0x53140cdc,))
-            require(t.r[:3] == [trailer, 0x53d67124, 8], 'Trailer check')
-            if damaged:
-                t.write(trailer, 1, t.read(trailer, 1) ^ 1)
-            t.r[0] = int(t.read(trailer, 8) != t.read(t.r[1], 8))
-            stop = t.run(t.r[14], (0x536af828, 0x531413e8))
-            if damaged:
-                require(stop == 0x536af828 and t.read(LIST, 4) == BLOCKS[1]
-                        and t.read(LIST+4, 4) == BLOCKS[0], 'Expected trailer diagnostic')
-                return dict(diagnostic=hex(stop), released_before_diagnostic=False)
-            require(stop == 0x531413e8 and t.r[:3] == [trailer, 0, 8], 'Clear trailer')
-            t.write(trailer, 8, 0)
-            t.run(t.r[14], (PUT,))
-            require(t.r[:2] == [1, block] and not t.read(block, 24), 'Release arguments')
+            diagnostic = to_put(t, method, block, damaged=damaged)
+            if diagnostic:
+                return diagnostic
             remaining = BLOCKS[order[1]] if n == 0 else 0
             require(t.read(LIST, 4) == t.read(LIST+4, 4) == remaining
                     and (not remaining or not t.read(remaining+16, 8)), 'Release list')

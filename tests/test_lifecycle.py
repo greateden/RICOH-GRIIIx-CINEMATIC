@@ -12,8 +12,8 @@ from grlab.demand import Session
 from grlab.spool import NOMINAL, Receipt, Ring, check_time, readback, recover
 from run import read_json
 
-VIEW = dict(selector=6, map_id=4, change=0, flags=0, safe=True,
-            movie=0, pending=0, phase=0, active=0, movie_event=0)
+VIEW = dict(selector=6, map_id=4, change=0, flags=0, safe=True, start_quiet=True,
+            movie=0, pending=0, phase=0, active=0, movie_event=0, resources_released=True)
 
 
 class ReturnFields(unittest.TestCase):
@@ -102,6 +102,13 @@ class Lifecycle(unittest.TestCase):
                     self.assertNotEqual(previous, receipt)
                     self.assertFalse(s.output_closed(ticket-1, flushed=True, closed=True, receipt=previous))
                     self.assertTrue(s.output_closed(ticket, flushed=True, closed=True, receipt=receipt))
+                    for field in ('start_quiet', 'resources_released'):
+                        partial = VIEW.copy()
+                        del partial[field]
+                        self.assertFalse(s.view_confirmed(ticket, **partial))
+                        for value in (None, False, 0, 1, 'yes'):
+                            self.assertFalse(s.view_confirmed(ticket, **partial, **{field: value}))
+                            self.assertIsNone(s.press())
                     self.assertTrue(s.view_confirmed(ticket, **VIEW))
                     previous = receipt
                 self.assertEqual(s.state, 'view')

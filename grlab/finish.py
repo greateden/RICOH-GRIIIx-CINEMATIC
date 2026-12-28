@@ -207,9 +207,9 @@ def notice(t, first):
     return list(map(hex, (code, intermediate, reply)))
 
 
-def first_reply(t, accepted):
-    """Follow the method at media +2472, through command 3 and its listener."""
-    require(t.r[3] == 0x5361bb18, 'First service method')
+def writer_command(t, command):
+    """Stop at the queue send with an allocated synthetic command packet."""
+    require(t.r[3] == {0: 0x5361bb94, 3: 0x5361bb18}[command], 'Writer method')
     packet = AUX+3456
     with task(t, 2, *t.r[:4]):
         t.write(packet, 4, AUX+3488)
@@ -223,16 +223,29 @@ def first_reply(t, accepted):
                 require(t.r[0], 'First service assertion')
             t.r[0], pc = (packet if stop == 0x536b2880 else 0), t.r[14]
         queue = t.r[0]
-        require(t.r[1] == packet and t.read(packet+4, 4) == 3
-                and t.read(packet+8, 4) == MEDIA+4, 'First service command')
+        require(t.r[1] == packet and t.read(packet+4, 4) == command
+                and t.read(packet+8, 4) == MEDIA+4, 'Writer command')
+        return queue, packet
+
+
+@contextmanager
+def writer_dispatch(t, command):
+    """Supply queue delivery. Stop at the selected writer method."""
+    queue, packet = writer_command(t, command)
     with task(t, 3, queue, packet):
         pc = t.read(t.read(queue, 4)+12, 4)
         require(pc == 0x5361dc18, 'First service dispatcher')
-        for target in (0x536bca48, 0x536bca48, 0x5361d998):
+        for target in (0x536bca48, 0x536bca48, 0x5361d998 if command else 0x5361da98):
             t.run(pc, (target,))
             require(t.r[0], 'First service dispatch assertion')
             pc = t.r[14]
-        t.r[0] = int(accepted)  # The lower method at +36 is not executed.
+        yield
+
+
+def first_reply(t, close):
+    """Follow the method at media +2472, through command 3 and its listener."""
+    with writer_dispatch(t, 3):
+        t.r[0] = close.writer_result(t)
         t.run(0x5361d99c, (0x5361db88,))
         require(t.r[:3] == [MEDIA+4, 0x74002, AUX+1024+60] and t.r[12] == 0x53698808,
                 'First service listener')
@@ -243,14 +256,15 @@ def first_reply(t, accepted):
 
 
 def contents_reply(t, index, close):
-    """Follow both contents methods through the volume selector and their queues."""
-    target = t.r[3] if index == 1 else t.r[12]
-    require(target == (0x5359d9e8 if index == 1 else 0x5359dd90), 'Contents router')
+    """Route create, close or information through the volume selector and queue."""
+    target = t.r[12] if index == 2 else t.r[3]
+    require(target == (0x5359d938, 0x5359d9e8, 0x5359dd90)[index], 'Contents router')
     with task(t, 2, *t.r[:4]):
         t.run(target, (0x535877dc,))
         t.r[0] = 0  # Supply ordinary routing after the two external getters.
-        target = t.run(0x5359d914, (0x535a4c1c, 0x535a76a4))
-        require(t.r[0] == AUX+2560 and target == (0x535a4c1c if index == 1 else 0x535a76a4),
+        methods = (0x535a4a90, 0x535a4c1c, 0x535a76a4)
+        target = t.run(0x5359d914, methods)
+        require(t.r[0] == AUX+2560 and target == methods[index],
                 'Contents service selection')
         packet = AUX+3328
         t.write(packet, 4, AUX+3360)
@@ -268,7 +282,7 @@ def contents_reply(t, index, close):
         require(t.r[1] == packet and t.read(packet+8, 4) == MEDIA+4, 'Contents listener')
         command = t.read(packet+4, 4)
         table = 0x53d34240 + (command-3)*20
-        require(command == (3 if index == 1 else 14)
+        require(command == (1, 3, 14)[index]
                 and t.v.w(table) == command, 'Contents command')
         if index == 1:
             require(t.read(AUX+3392, 4) == MEDIA+584 and t.v.w(table+8) == 0x535a9690,
@@ -306,7 +320,7 @@ def media_request(t, packet, statuses, result, close):
             if stop in (0x53699f08, 0x53699f5c, 0x53697d98):
                 i = (0x53699f08, 0x53699f5c, 0x53697d98).index(stop)
                 if i == 0 and close is not None:
-                    code, close.first_status, signal = first_reply(t, close.first_accepted)
+                    code, close.first_status, signal = first_reply(t, close)
                 else:
                     code = 0x74002 if i == 0 else contents_reply(t, i, close)
                 result['requested_replies'].append(hex(code))

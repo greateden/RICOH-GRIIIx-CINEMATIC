@@ -74,7 +74,8 @@ def main():
     parser.add_argument("action", choices=["status", "check", "replay", "depths", "csv",
                                            "routes", "stream", "recording", "restart", "contents", "pipeline", "scan",
                                            "sensor", "drive-order", "recorder", "standby", "still-event",
-                                           "lifecycle", "pool", "cancel", "limits"],
+                                           "lifecycle", "pool", "cancel", "events", "files",
+                                           "ownership", "limits"],
                         nargs="?", default="status")
     parser.add_argument("--card", type=float, help="MB/s for status, csv, stream or limits, default 57")
     parser.add_argument("--trace", type=int, help="show each frame of one numbered stream case")
@@ -115,6 +116,15 @@ def main():
     elif args.action == "cancel":
         from grlab.cancel import cancel
         print(json.dumps(cancel(View(inspect(III, GR3X)[0], "IIIx")), indent=2))
+    elif args.action == "events":
+        from grlab.events import events
+        print(json.dumps(events(View(inspect(III, GR3X)[0], "IIIx")), indent=2))
+    elif args.action == "files":
+        from grlab.files import files
+        print(json.dumps(files(View(inspect(III, GR3X)[0], "IIIx")), indent=2))
+    elif args.action == "ownership":
+        from grlab.ownership import ownership
+        print(json.dumps(ownership(View(inspect(III, GR3X)[0], "IIIx")), indent=2))
     elif args.action in ("lifecycle", "pool"):
         from grlab.lifecycle import lifecycle, pool_cases
         study = lifecycle if args.action == "lifecycle" else pool_cases

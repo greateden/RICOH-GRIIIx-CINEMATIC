@@ -47,12 +47,13 @@ def audit_probes():
             continue
         raise AssertionError(event)
     blocked.clear()
-    for action in ('check', 'replay', 'restart', 'contents', 'lifecycle', 'pool', 'cancel'):
+    reports = ('restart', 'contents', 'lifecycle', 'pool', 'cancel', 'events', 'files', 'ownership')
+    for action in ('check', 'replay', *reports):
         sys.argv = ['run.py', action]
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
             runpy.run_path('run.py', run_name='__main__')
-        if action in ('restart', 'contents', 'lifecycle', 'pool', 'cancel'):
+        if action in reports:
             name = action+'-bound' if action in ('restart', 'contents') else action
             with open('evidence/'+name+'.json', encoding='utf-8') as f:
                 if json.loads(output.getvalue()) != json.load(f):
@@ -169,7 +170,8 @@ class Boundaries(unittest.TestCase):
                                 capture_output=True, text=True, timeout=150)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout.splitlines(),
-                         ['check', 'replay', 'restart', 'contents', 'lifecycle', 'pool', 'cancel'])
+                         ['check', 'replay', 'restart', 'contents', 'lifecycle', 'pool', 'cancel',
+                          'events', 'files', 'ownership'])
 
     def test_unhandled_calls_and_unconditional_instructions_stop(self):
         class Code:

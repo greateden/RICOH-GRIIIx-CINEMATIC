@@ -7,15 +7,22 @@ class Close:
     """One synthetic service sequence. Keep all three observer statuses separate."""
 
     def __init__(self, available=True, accepted=True, file_id=17, *,
-                 first_accepted=True, info_available=True):
+                 first_accepted=True, info_available=True, metadata_result=0):
         self.available = available
         self.accepted = accepted
         self.file_id = file_id
         self.first_accepted = first_accepted
         self.info_available = info_available
+        self.metadata_result = metadata_result
+        self.lower_ids = []
+        self.metadata_ids = []
         self.first_status = self.info_status = None
         self.signal = None
         self.observed = {}
+
+    def writer_result(self, t):
+        """The original control supplies the return of method +36."""
+        return int(self.first_accepted)
 
     def dispatch(self, t, media, aux, command):
         queue, packet = t.r[:2]
@@ -33,13 +40,16 @@ class Close:
         manager, handle, backend = aux+6400, aux+6656, aux+6912
         scratch = aux+7168
         if closing:
-            t.write(obj+132, 4, manager)
-            t.write(manager+24, 4, handle)
-            t.write(manager+44, 4, 1)
-            t.write(handle+4, 4, backend)
-            t.write(backend, 4, backend+32)
-            t.write(media+584+4, 4, self.file_id)
-            t.write(media+584+304, 4, scratch-465592)
+            # The original controls seed a descriptor here. The creation probe
+            # keeps the manager, identifier and counters from the earlier call.
+            if self.file_id is not None:
+                t.write(obj+132, 4, manager)
+                t.write(manager+24, 4, handle)
+                t.write(manager+44, 4, 1)
+                t.write(handle+4, 4, backend)
+                t.write(backend, 4, backend+32)
+                t.write(media+584+4, 4, self.file_id)
+                t.write(media+584+304, 4, scratch-465592)
             t.write(scratch, 8, 1)
             t.write(obj+148, 4, 1)  # Same volume as the routing probe.
             t.write(obj+124, 8, 1 << 56)
@@ -79,9 +89,15 @@ class Close:
                     self.info_status = status
                 t.r[14], pc = stop+4, t.r[3]
             elif stop in (0x535b5510, 0x535b552c):
-                require(t.r[:2] == [backend, self.file_id], 'Lower object or identifier changed')
+                require(t.r[0] == backend and (self.file_id is None or t.r[1] == self.file_id),
+                        'Lower object or identifier changed')
+                self.lower_ids.append(t.r[1])
                 called = stop == 0x535b552c
                 t.r[0], pc = int(called and self.accepted), stop+4
+            elif stop in (0x535a8cd0, 0x535a85c0):
+                require(t.r[1] == media+584, 'Metadata descriptor')
+                self.metadata_ids.append(t.read(t.r[1]+4, 4))
+                t.r[0], pc = self.metadata_result, t.r[14]
             elif stop == 0x535a97f8:
                 require((t.v.w(stop), t.v.w(0x535a9808)) == (0xf2c00010, 0xed430b02),
                         'Metadata initialisation')

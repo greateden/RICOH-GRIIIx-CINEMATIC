@@ -84,6 +84,12 @@ def configure_clip(t, maps, *, pause=None):
     if pause:
         pause('movie_event')
     t.write(EVENT+1334, 1, 1)
+    packets, group = send_config(t, pause)
+    return phases, packets, group
+
+
+def send_config(t, pause=None):
+    """Repeat the eligible update with the same supplied configuration replies."""
     packets = update(t)
     require(len(packets) == 1, 'First configuration')
     if pause:
@@ -103,7 +109,7 @@ def configure_clip(t, maps, *, pause=None):
     group = finish.start_service(t)
     if pause:
         pause('active_reply')
-    return phases, packets, group
+    return packets, group
 
 
 def start_clip(t, maps):
@@ -189,6 +195,18 @@ def begin_stop(t):
     return request, first
 
 
+def restore(t, initial, obj):
+    """Supply the next ordinary event, as in the original two-clip control."""
+    require(message(t, 0x190004), 'Mode return')
+    t.write(EVENT+1334, 1, 0)  # External non-movie event.
+    return_pending(t, initial)
+    phases = settle(t)
+    require(t.read(CURRENT, 4) == initial and t.read(LOOKUP, 4) == obj
+            and not t.read(MOVIE, 1) and not t.read(PENDING, 1)
+            and not message(t, 0x190006), 'Return to view')
+    return phases
+
+
 def cycle(t, fixed=None, *, faults=False):
     initial, obj, maps = prepare(t, fixed)
     finish.prepare_service(t)
@@ -213,13 +231,7 @@ def cycle(t, fixed=None, *, faults=False):
         clip['stopped'] = tick(t)
         require(clip['stopped'] == ['0x4010009'] and not t.read(ACTIVE, 1)
                 and not t.read(FLAGS, 4) and not t.read(PHASE, 1), 'Stop callback')
-        require(message(t, 0x190004), 'Mode return')
-        t.write(EVENT+1334, 1, 0)  # External non-movie event.
-        return_pending(t, initial)
-        clip['return'] = settle(t)
-        require(t.read(CURRENT, 4) == initial and t.read(LOOKUP, 4) == obj
-                and not t.read(MOVIE, 1) and not t.read(PENDING, 1)
-                and not message(t, 0x190006), 'Return to view')
+        clip['return'] = restore(t, initial, obj)
         report['clips'].append(clip)
     require(report['clips'][0] == report['clips'][1], 'Restart differs')
     return report
