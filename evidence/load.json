@@ -1,0 +1,187 @@
+{
+  "camera_tested": false,
+  "watts": null,
+  "battery_minutes": null,
+  "thermal_stop_s": null,
+  "key_to_first_exposure_ms": null,
+  "seed": 171,
+  "clips_per_case": 2,
+  "cases": [
+    {
+      "map": 4,
+      "size": [
+        1200,
+        800
+      ],
+      "pending": 1,
+      "identical_records": 14,
+      "before_bytes": 11534336,
+      "after_bytes": [
+        1441792
+      ],
+      "after_drain_bytes": 0
+    },
+    {
+      "map": 4,
+      "size": [
+        1200,
+        800
+      ],
+      "pending": 8,
+      "identical_records": 28,
+      "before_bytes": 11534336,
+      "after_bytes": [
+        11534336,
+        10092544,
+        8650752,
+        7208960,
+        5767168,
+        4325376,
+        2883584,
+        1441792
+      ],
+      "after_drain_bytes": 0
+    },
+    {
+      "map": 16,
+      "size": [
+        1200,
+        800
+      ],
+      "pending": 1,
+      "identical_records": 14,
+      "before_bytes": 11534336,
+      "after_bytes": [
+        1441792
+      ],
+      "after_drain_bytes": 0
+    },
+    {
+      "map": 16,
+      "size": [
+        1200,
+        800
+      ],
+      "pending": 8,
+      "identical_records": 28,
+      "before_bytes": 11534336,
+      "after_bytes": [
+        11534336,
+        10092544,
+        8650752,
+        7208960,
+        5767168,
+        4325376,
+        2883584,
+        1441792
+      ],
+      "after_drain_bytes": 0
+    },
+    {
+      "map": 3,
+      "size": [
+        1080,
+        1080
+      ],
+      "pending": 2,
+      "identical_records": 16,
+      "before_bytes": 14024704,
+      "after_bytes": [
+        3506176,
+        1753088
+      ],
+      "after_drain_bytes": 0
+    },
+    {
+      "map": 3,
+      "size": [
+        1080,
+        1080
+      ],
+      "pending": 8,
+      "identical_records": 28,
+      "before_bytes": 14024704,
+      "after_bytes": [
+        14024704,
+        12271616,
+        10518528,
+        8765440,
+        7012352,
+        5259264,
+        3506176,
+        1753088
+      ],
+      "after_drain_bytes": 0
+    }
+  ],
+  "host": {
+    "machine": "arm64",
+    "python": "3.12.4",
+    "numpy": "2.2.6",
+    "warmups": 4,
+    "starts": 40,
+    "percentiles": [
+      50,
+      99
+    ],
+    "timings": [
+      {
+        "map": 4,
+        "size": [
+          1200,
+          800
+        ],
+        "ready_us": [
+          370.0,
+          1202.34
+        ],
+        "first_us": [
+          449.98,
+          516.94
+        ],
+        "subsequent_us": [
+          453.71,
+          551.94
+        ]
+      },
+      {
+        "map": 16,
+        "size": [
+          1200,
+          800
+        ],
+        "ready_us": [
+          393.25,
+          588.99
+        ],
+        "first_us": [
+          472.77,
+          524.92
+        ],
+        "subsequent_us": [
+          468.77,
+          593.32
+        ]
+      },
+      {
+        "map": 3,
+        "size": [
+          1080,
+          1080
+        ],
+        "ready_us": [
+          508.19,
+          714.29
+        ],
+        "first_us": [
+          92.48,
+          139.64
+        ],
+        "subsequent_us": [
+          102.75,
+          145.72
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "camera_tested": false,
+  "rtos_executed": false,
+  "failure_reachable": null,
+  "available_bytes": null,
+  "method": "0x536afe18",
+  "setup": [
+    {
+      "create_result": -1,
+      "registered": false,
+      "descriptor_bytes": 16777200
+    },
+    {
+      "create_result": 0,
+      "registered": false,
+      "descriptor_bytes": 16777200
+    },
+    {
+      "create_result": 1,
+      "registered": true,
+      "descriptor_bytes": 16777200
+    }
+  ],
+  "successful": [
+    {
+      "size": 12,
+      "service_bytes": 56,
+      "service_result": 0,
+      "returned_null": false
+    },
+    {
+      "size": 108,
+      "service_bytes": 152,
+      "service_result": 0,
+      "returned_null": false
+    }
+  ],
+  "releases": [
+    [
+      {
+        "size": 12,
+        "listed_before_service": 1,
+        "service_result": 0,
+        "check": 1
+      },
+      {
+        "size": 108,
+        "listed_before_service": 0,
+        "service_result": 0,
+        "check": 1
+      }
+    ],
+    [
+      {
+        "size": 12,
+        "listed_before_service": 1,
+        "service_result": 0,
+        "check": 1
+      },
+      {
+        "size": 108,
+        "listed_before_service": 0,
+        "service_result": -1,
+        "check": 0
+      }
+    ],
+    [
+      {
+        "size": 12,
+        "listed_before_service": 1,
+        "service_result": 0,
+        "check": 1
+      },
+      {
+        "size": 108,
+        "listed_before_service": 0,
+        "service_result": 1,
+        "check": 0
+      }
+    ],
+    [
+      {
+        "size": 108,
+        "listed_before_service": 1,
+        "service_result": 0,
+        "check": 1
+      },
+      {
+        "size": 12,
+        "listed_before_service": 0,
+        "service_result": 0,
+        "check": 1
+      }
+    ],
+    [
+      {
+        "size": 108,
+        "listed_before_service": 1,
+        "service_result": 0,
+        "check": 1
+      },
+      {
+        "size": 12,
+        "listed_before_service": 0,
+        "service_result": -1,
+        "check": 0
+      }
+    ],
+    [
+      {
+        "size": 108,
+        "listed_before_service": 1,
+        "service_result": 0,
+        "check": 1
+      },
+      {
+        "size": 12,
+        "listed_before_service": 0,
+        "service_result": 1,
+        "check": 0
+      }
+    ]
+  ],
+  "damaged": {
+    "diagnostic": "0x536af828",
+    "released_before_diagnostic": false
+  },
+  "faults": [
+    {
+      "null_request": 1,
+      "sizes": [
+        12
+      ],
+      "selector": 2,
+      "method_offset": 8,
+      "direct_return": true,
+      "pc": "0x534ffdd0",
+      "rejected": "Unexpected store 0x0",
+      "requests": [
+        {
+          "size": 12,
+          "service_bytes": 56,
+          "service_result": -1,
+          "returned_null": true
+        }
+      ]
+    },
+    {
+      "null_request": 1,
+      "sizes": [
+        12
+      ],
+      "selector": 2,
+      "method_offset": 8,
+      "direct_return": true,
+      "pc": "0x534ffdd0",
+      "rejected": "Unexpected store 0x0",
+      "requests": [
+        {
+          "size": 12,
+          "service_bytes": 56,
+          "service_result": 1,
+          "returned_null": true
+        }
+      ]
+    },
+    {
+      "null_request": 2,
+      "sizes": [
+        12,
+        108
+      ],
+      "selector": 2,
+      "method_offset": 8,
+      "direct_return": true,
+      "pc": "0x536ba6e8",
+      "rejected": "Unexpected store 0x10",
+      "requests": [
+        {
+          "size": 12,
+          "service_bytes": 56,
+          "service_result": 0,
+          "returned_null": false
+        },
+        {
+          "size": 108,
+          "service_bytes": 152,
+          "service_result": -1,
+          "returned_null": true
+        }
+      ]
+    },
+    {
+      "null_request": 2,
+      "sizes": [
+        12,
+        108
+      ],
+      "selector": 2,
+      "method_offset": 8,
+      "direct_return": true,
+      "pc": "0x536ba6e8",
+      "rejected": "Unexpected store 0x10",
+      "requests": [
+        {
+          "size": 12,
+          "service_bytes": 56,
+          "service_result": 0,
+          "returned_null": false
+        },
+        {
+          "size": 108,
+          "service_bytes": 152,
+          "service_result": 1,
+          "returned_null": true
+        }
+      ]
+    }
+  ]
+}

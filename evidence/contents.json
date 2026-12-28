@@ -1,0 +1,54 @@
+{
+  "camera_tested": false,
+  "file_durability": null,
+  "cases": {
+    "accepted": {
+      "lower_call": true,
+      "count": 0,
+      "status": 0,
+      "event": "0x10002",
+      "inner_return": 1,
+      "media_reply": "0x80000a",
+      "last": [
+        "0x30a1007",
+        "0x2c480806",
+        "0x4010027"
+      ],
+      "callbacks": [
+        "0x4010009"
+      ]
+    },
+    "refused": {
+      "lower_call": true,
+      "count": 1,
+      "status": 1,
+      "event": "0x10002",
+      "inner_return": 0,
+      "media_reply": "0x80000a",
+      "last": [
+        "0x30a1007",
+        "0x2c480806",
+        "0x4010027"
+      ],
+      "callbacks": [
+        "0x4010009"
+      ]
+    },
+    "unavailable": {
+      "lower_call": false,
+      "count": 1,
+      "status": 1,
+      "event": "0x10002",
+      "inner_return": 0,
+      "media_reply": "0x80000a",
+      "last": [
+        "0x30a1007",
+        "0x2c480806",
+        "0x4010027"
+      ],
+      "callbacks": [
+        "0x4010009"
+      ]
+    }
+  }
+}

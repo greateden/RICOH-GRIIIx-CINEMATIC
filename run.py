@@ -1,14 +1,13 @@
 """Entry point for the offline GR IIIx video study. Python 3.10+."""
 import argparse
 import csv
-import hashlib
 import json
 from pathlib import Path
 import sys
 
 from grlab.feasibility import DEPTHS, raw_costs, uhd_geometry
 from grlab.imaging import View
-from grlab.reader import GR3X, GR4, inspect, read_file
+from grlab.reader import GR3X, GR4, check_sequence, inspect, read_file, sample_manifest
 
 ROOT = Path(__file__).resolve().parent
 LOCAL = ROOT / "local"
@@ -47,14 +46,9 @@ def check(ref):
     for path, model in [(III, GR3X), (IV, GR4)]:
         read_file(path, model)
         print("OK original member SHA-256:", model.name, model.version)
-    for item in read_json("dng-tests.json")["clips"]:
+    for item in sample_manifest(read_json("dng-tests.json")["clips"]):
         w, h = item["size"]
-        folder = LOCAL / "samples" / f"SYNTHETIC_{w}x{h}_24p"
-        digest = hashlib.sha256()
-        for n in range(item["frames"]):
-            digest.update((folder / f"CFA_{n:04d}.dng").read_bytes())
-        if digest.hexdigest() != item["sha256"]:
-            raise ValueError(f"Sample sequence differs: {folder}")
+        check_sequence(LOCAL / "samples", item)
         print("OK synthetic sequence:", w, h, item["frames"], "frames")
     with (EVIDENCE / "targets.csv").open(newline="", encoding="utf-8") as f:
         stored = list(csv.DictReader(f))
@@ -78,8 +72,9 @@ def replay(ref):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["status", "check", "replay", "depths", "csv",
-                                           "routes", "stream", "recording", "pipeline", "scan",
-                                           "sensor", "drive-order", "recorder", "standby", "still-event", "limits"],
+                                           "routes", "stream", "recording", "restart", "contents", "pipeline", "scan",
+                                           "sensor", "drive-order", "recorder", "standby", "still-event",
+                                           "lifecycle", "pool", "cancel", "limits"],
                         nargs="?", default="status")
     parser.add_argument("--card", type=float, help="MB/s for status, csv, stream or limits, default 57")
     parser.add_argument("--trace", type=int, help="show each frame of one numbered stream case")
@@ -114,19 +109,30 @@ def main():
     elif args.action == "standby":
         from grlab.standby import standby
         print(json.dumps(standby(View(inspect(III, GR3X)[0], "IIIx")), indent=2))
+    elif args.action == "contents":
+        from grlab.contents import contents
+        print(json.dumps(contents(View(inspect(III, GR3X)[0], "IIIx")), indent=2))
+    elif args.action == "cancel":
+        from grlab.cancel import cancel
+        print(json.dumps(cancel(View(inspect(III, GR3X)[0], "IIIx")), indent=2))
+    elif args.action in ("lifecycle", "pool"):
+        from grlab.lifecycle import lifecycle, pool_cases
+        study = lifecycle if args.action == "lifecycle" else pool_cases
+        print(json.dumps(study(View(inspect(III, GR3X)[0], "IIIx")), indent=2))
     elif args.action == "recorder":
         from grlab.recorder import recorder
         print(json.dumps(recorder(View(inspect(III, GR3X)[0], "IIIx"), ref,
                                   check_pixels=args.pixels), indent=2))
-    elif args.action in ("routes", "recording", "pipeline", "scan"):
+    elif args.action in ("routes", "recording", "restart", "pipeline", "scan"):
         from grlab.movie import routes
         from grlab.provision import pipeline
         from grlab.recording import recording
+        from grlab.restart import restart
         from grlab.scan import scan
         u = View(inspect(III, GR3X)[0], "IIIx")
         v = View(inspect(IV, GR4)[0], "IV")
         probe = {"routes": routes, "recording": recording, "pipeline": pipeline,
-                 "scan": scan}[args.action]
+                 "restart": restart, "scan": scan}[args.action]
         print(json.dumps(probe(u, v), indent=2))
     elif args.action == "depths":
         from grlab.feasibility import low_bit_probe

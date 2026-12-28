@@ -10,6 +10,15 @@ import unittest
 
 @unittest.skipUnless(find_spec('numpy'), 'NumPy required')
 class OpticalTests(unittest.TestCase):
+    def test_missing_stream_and_changed_frame_dimensions(self):
+        from unittest.mock import patch
+        from grlab.optical import inspect_movie
+        for metadata in (b'{}', b'{"streams":[{"width":800,"height":450}],'
+                         b'"frames":[{"width":800,"height":449}]}'):
+            with patch('grlab.optical.sp.check_output', return_value=metadata):
+                with self.assertRaises(ValueError):
+                    inspect_movie(Path(__file__), (310, 490, 145, 305))
+
     def test_short_ambiguous_and_wrap(self):
         from grlab.optical import summary
         pts = list(range(1441))

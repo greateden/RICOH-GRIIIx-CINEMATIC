@@ -9,13 +9,17 @@ from .reader import require
 
 def histogram(u, fmt, w, h, pitch, data):
     """Count all values using the image's own histogram loop and row step."""
-    require(len(data) == h*pitch, 'Incorrect row count')
+    require(min(w, h, pitch) > 0 and len(data) == h*pitch and len(data) <= 0x3e000,
+            'Incorrect row count or test allocation')
+    require(fmt in (5, 6, 8) and not w % 2
+            and pitch >= (3*w//2 if fmt == 5 else 2*w), 'Short histogram row')
     t = ImageTest(u, [(0x5364fcf0, 0x5364fedc)])
-    bins, pixels = TEMP+0x1000, TEMP+0x12000
+    bins, pixels = TEMP+0x1000, TEMP+0x60000
     for i, value in enumerate((0, 0, w, h, pitch, pixels)):
         t.write(TEMP+i*4, 4, value)
     t.write(TEMP+48, 1, fmt)
-    t.write(pixels, len(data), int.from_bytes(data, 'little'))
+    # Pixels have a separate extent so a bad final row cannot read test padding.
+    t.areas.append((pixels, bytearray(data)))
     t.r[1:3] = TEMP, bins
     pc = 0x5364fcf0
     while t.run(pc, (EXIT, 0x536bca48)) != EXIT:

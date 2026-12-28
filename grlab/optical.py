@@ -75,19 +75,23 @@ def summary(pts, tick, codes):
 
 
 def inspect_movie(path, marks, trace=None):
+    require(path.is_file(), 'Expected a local movie file')
     source = ['-v', 'error', '-protocol_whitelist', 'file', '-f', 'mov', '-i', str(path.resolve())]
     report = json.loads(sp.check_output(['ffprobe', *source, '-select_streams', 'v:0',
-            '-show_entries', 'stream=width,height,time_base,field_order:frame=pts,interlaced_frame',
+            '-show_entries', 'stream=width,height,time_base,field_order:frame=pts,interlaced_frame,width,height',
             '-of', 'json']))
+    require(len(report.get('streams', ())) == 1 and report.get('frames'), 'Missing video or frames')
     stream = report['streams'][0]
+    size = [stream['width'], stream['height']]
+    require(all([f.get('width'), f.get('height')] == size for f in report['frames']),
+            'Frame size changed')
     require(stream.get('field_order') == 'progressive' and
             all(f.get('interlaced_frame') == 0 and 'pts' in f for f in report['frames']),
             'Need progressive frames with PTS')
     pts = [f['pts'] for f in report['frames']]
     tick = Fraction(stream['time_base'])
-    size = [stream['width'], stream['height']]
     (x0, y0, w, h), x, y = samples(marks, *size)
-    cmd = ['ffmpeg', '-xerror', '-noautorotate', *source, '-map', '0:v:0', '-vf',
+    cmd = ['ffmpeg', '-nostdin', '-xerror', '-noautorotate', *source, '-map', '0:v:0', '-vf',
            f'crop={w}:{h}:{x0}:{y0}:exact=1,format=gray', '-fps_mode', 'passthrough',
            '-f', 'rawvideo', '-']
     codes = []
@@ -114,5 +118,5 @@ if __name__ == '__main__':
     args = parser.parse_args()
     try:
         print(json.dumps(inspect_movie(args.movie, args.marks, args.trace), indent=2))
-    except (OSError, ValueError, sp.CalledProcessError) as exc:
+    except (OSError, ValueError, KeyError, ZeroDivisionError, sp.CalledProcessError) as exc:
         parser.error(str(exc))

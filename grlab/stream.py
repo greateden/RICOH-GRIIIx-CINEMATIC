@@ -71,6 +71,9 @@ def simulate(choose, trial):
         complete(work)
         source = int(now*p.source_hz)
         slot = choose(cursor, mask)
+        require((slot is None and mask == 0) or
+                (type(slot) is int and 0 <= slot < 4 and mask & (1 << slot)),
+                'Unavailable or invalid input slot')
         row = dict(sequence=seq, capture_us=round(now*1_000_000), source=source,
                    source_us=round(Fraction(source*1_000_000, p.source_hz)),
                    slot=slot, finish_us=None, status=None)

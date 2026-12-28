@@ -53,7 +53,7 @@ def exposure_windows(stamps, finishes=None):
 
 def dng_size(data):
     """Read the CFA DefaultCropSize in a classic TIFF DNG, including SubIFDs."""
-    require(data[:4] in (b'II*\0', b'MM\0*'), 'Expected classic TIFF')
+    require(len(data) >= 8 and data[:4] in (b'II*\0', b'MM\0*'), 'Expected classic TIFF')
     endian = '<' if data[:2] == b'II' else '>'
 
     def number(pos, code='I'):
@@ -63,6 +63,7 @@ def dng_size(data):
         require(0 < count <= 64 and kind in (3, 4, 5, 13), 'Unsupported DNG field')
         width = {3: 2, 4: 4, 5: 8, 13: 4}[kind]
         start = pos if width*count <= 4 else number(pos)
+        require(8 <= start and start+width*count <= len(data), 'DNG field outside file')
         for p in range(start, start+width*count, width):
             n = number(p, 'H' if kind == 3 else 'I')
             d = number(p+4) if kind == 5 else 1
@@ -76,18 +77,26 @@ def dng_size(data):
         if not base or base in seen:
             continue
         seen.add(base)
+        require(8 <= base <= len(data)-2, 'DNG directory outside file')
         count = number(base, 'H')
-        require(len(seen) <= 64 and count <= 4096, 'Unusual DNG directory')
+        require(len(seen) <= 64 and count <= 4096 and base+6+12*count <= len(data),
+                'Unusual or incomplete DNG directory')
         fields = {}
         for p in range(base+2, base+2+count*12, 12):
             tag, kind, n = unpack_from(endian+'HHI', data, p)
+            require(tag not in fields, 'Duplicate DNG field')
             if tag == 50706:
+                require(kind == 1 and n == 4 and data[p+8] == 1, 'Unexpected DNG version')
                 version = True
-            if tag in (262, 330, 50720):
+                fields[tag] = True
+            if tag in (256, 257, 262, 330, 50720):
                 fields[tag] = tuple(values(p+8, kind, n))
         queue.append(number(base+2+12*count))
         queue.extend(fields.get(330, ()))
         if fields.get(262) == (32803,) and 50720 in fields:
+            require(len(fields[50720]) == 2 and all(len(fields.get(tag, ())) == 1
+                    and 0 < size <= fields[tag][0] for tag, size in zip((256, 257), fields[50720])),
+                    'DNG crop outside image')
             sizes.add(fields[50720])
     require(version and len(sizes) == 1, 'Expected one CFA DNG crop size')
     w, h = sizes.pop()
@@ -112,16 +121,23 @@ def audit(rows, reference, marks, *, strict_24=False):
     require(rows and rows[0]['phase'] == 'live', 'Include the last Live View event')
     live, *movie = rows
     require(len(movie) >= MINUTE, 'Need at least 1440 movie events')
-    original = [int(live[k]) for k in ('selector', 'map')]
-    applied = [int(movie[0][k]) for k in ('selector', 'map')]
+    def integer(value):
+        require(type(value) is int or (isinstance(value, str) and value.isascii()
+                and value.isdecimal()), 'Expected an integer trace field')
+        n = int(value)
+        require(0 <= n < 2**64, 'Trace field outside unsigned range')
+        return n
+
+    original = [integer(live[k]) for k in ('selector', 'map')]
+    applied = [integer(movie[0][k]) for k in ('selector', 'map')]
     dispatch = json.loads(DISPATCH.read_text(encoding='utf-8'))['liveview']['dispatch']
     for selector, index in (original, applied):
         require(selector in dispatch.get(str(index), ()), 'Selector and map disagree')
-    size = [int(movie[0][k]) for k in ('width', 'height')]
+    size = [integer(movie[0][k]) for k in ('width', 'height')]
     start = int(movie[0]['capture_us'])
     initial_stamp = int(movie[0]['source_us'])
     initial_target = int(movie[0]['target_ms'])
-    require(int(live['capture_us']) < start, 'Transition order')
+    require(integer(live['capture_us']) < start, 'Transition order')
     previous, released, edges = None, {}, []
     jitter = source_error = optical = release_lag = 0
     min_slack = None
@@ -130,7 +146,7 @@ def audit(rows, reference, marks, *, strict_24=False):
     min_margin = None
     for i, row in enumerate(movie):
         def value(name):
-            return int(row[name])
+            return integer(row[name])
 
         require(row['phase'] == 'movie' and value('sequence') == i, f'Missing event at {i}')
         require([value('selector'), value('map')] == applied and
@@ -203,7 +219,11 @@ def main():
         data = args.reference.read_bytes()
         size = dng_size(data)
         with args.trace.open(newline='', encoding='utf-8-sig') as f:
-            rows = list(csv.DictReader(f))
+            reader = csv.DictReader(f, strict=True)
+            require(reader.fieldnames and len(reader.fieldnames) == len(set(reader.fieldnames)),
+                    'Missing or duplicate CSV columns')
+            rows = list(reader)
+            require(all(None not in row for row in rows), 'Extra CSV fields')
         result = audit(rows, size, args.marks, strict_24=args.strict_24)
         print(json.dumps(dict(evidence='supplied measurements', reference_sha256=sha(data),
                               reference_size=size, **result), indent=2))

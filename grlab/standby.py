@@ -15,32 +15,14 @@ def catalogue(u):
     return rows
 
 
-def cycle(u, fixed):
-    t = map_objects(u)[0]
-    initial, obj, maps = live_view(t, fixed)
-    start = [initial, maps.index(obj)]
-    # Negative controls on a separate context. A transition starts afresh.
-    for _ in range(24):
-        require(not update(t), 'Movie send in idle view')
-    require(t.read(CURRENT, 4) == initial and t.read(LOOKUP, 4) == obj
-            and not any(t.read(p, 1) for p in (MOVIE, PENDING, FLAGS, SYSTEM+261+79)),
-            'Unexpected idle change')
-    require(not message(t, 0x190006) and message(t, 0x190003)
-            and not message(t, 0x190006), 'Revisit direct path to recording')
+def enable_return(t):
+    """Extend only a probe that follows the return branch."""
+    t.allowed += [(0x534425b8, 0x5344262c), (0x53446090, 0x534460a4),
+                  (0x534461f4, 0x534462dc), (0x53446310, 0x53446330)]
 
-    view_ranges = t.allowed.copy()
-    t = map_objects(u)[0]
-    row = transition(t, fixed)
-    require(row['live'] == start and row['applied'] == [1, 3], 'Unexpected movie route')
-    # The command is a mode change. No encoder stop or file close is implied.
-    t.allowed = view_ranges + [(0x534425b8, 0x5344262c), (0x53446090, 0x534460a4),
-                               (0x534461f4, 0x534462dc), (0x53446310, 0x53446330)]
-    require(t.read(CONTEXT+1888, 2) == 1 and not message(t, 0x190004), 'Busy mode change')
-    # Simulate external completion and an ordinary view event. No peripheral is running.
-    t.write(CONTEXT+1888, 2, 0)
-    t.write(EVENT+1334, 1, 0)
-    require(message(t, 0x190004) and t.read(FLAGS, 4) & 2
-            and not message(t, 0x190004), 'Return request')
+
+def return_pending(t, initial):
+    """Follow an accepted mode request back through the existing selector."""
     t.r[4] = CONTEXT
     t.run(0x53446074, (0x53446078,))
     t.run(0x5344607c, (0x53445d34,))
@@ -50,6 +32,36 @@ def cycle(u, fixed):
     # Omit floating-point zoom bookkeeping. The change is already pending.
     t.run(0x53446310, (0x534460a4,))
     apply_pending(t)
+
+
+def cycle(u, fixed):
+    t = map_objects(u)[0]
+    initial, obj, maps = live_view(t, fixed)
+    start = [initial, maps.index(obj)]
+    # Negative controls on a separate context. A transition starts afresh.
+    for _ in range(24):
+        require(not update(t), 'Movie send in idle view')
+    require(t.read(CURRENT, 4) == initial and t.read(LOOKUP, 4) == obj
+            and not t.read(FLAGS, 4) and not t.read(CONTEXT+1888, 2)
+            and not any(t.read(p, 1) for p in (MOVIE, PENDING, SYSTEM+261+79)),
+            'Unexpected idle change')
+    require(not message(t, 0x190006) and message(t, 0x190003)
+            and not message(t, 0x190006), 'Revisit direct path to recording')
+
+    view_ranges = t.allowed.copy()
+    t = map_objects(u)[0]
+    row = transition(t, fixed)
+    require(row['live'] == start and row['applied'] == [1, 3], 'Unexpected movie route')
+    # The command is a mode change. No encoder stop or file close is implied.
+    t.allowed = view_ranges
+    enable_return(t)
+    require(t.read(CONTEXT+1888, 2) == 1 and not message(t, 0x190004), 'Busy mode change')
+    # Simulate external completion and an ordinary view event. No peripheral is running.
+    t.write(CONTEXT+1888, 2, 0)
+    t.write(EVENT+1334, 1, 0)
+    require(message(t, 0x190004) and t.read(FLAGS, 4) & 2
+            and not message(t, 0x190004), 'Return request')
+    return_pending(t, initial)
     restored = [t.read(CURRENT, 4), maps.index(t.read(LOOKUP, 4))]
     require(restored == start and not t.read(MOVIE, 1) and not t.read(FLAGS, 4) & 2
             and not message(t, 0x190006), 'Failed to restore the view')

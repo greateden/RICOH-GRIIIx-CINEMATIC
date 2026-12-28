@@ -248,16 +248,24 @@ def log_context(u, v):
     # Isolate the look experiment from the manual movie bit-rate changes.
     plan, triples, entry, length, _ = recipes.build(u, v, logv2.generate(u))
     trial = View(plan.apply(u.image), 'IIIx')
+    return look_context(trial, triples[0], entry, length, recipes.VIVID, 0)
+
+
+def look_context(trial, triplet, entry, length, slot, level):
+    """Select an active curve triplet in the same test RAM as the movie."""
     t = map_objects(trial)[0]
     t.areas.append((RAM, bytearray(trial.read(RAM, trial.size))))
     look = TEMP+0x50000
     t.areas.append((look+0x38a98, bytearray(1)))  # Only the activation flag.
     t.allowed = [(entry, entry+length), (SITE, SITE+20)]
-    t.r[1], t.r[6], t.r[7] = recipes.VIVID, CONTEXT, CONFIG
+    t.r[1], t.r[6], t.r[7] = slot, CONTEXT, CONFIG
+    t.write(CONFIG+0x77c, 1, slot)
+    t.write(CONFIG+0x786, 1, level if slot == recipes.YELLOW else 0)
+    t.write(CONFIG+0x787, 1, level if slot == recipes.GREEN else 0)
     t.write(CONTEXT+0x2d0, 4, look)
     t.run(SITE, (SITE+20,))
-    require(t.read(look+0x38a98, 1) == 4, 'Log activation')
-    require([t.read(recipes.LIB+36+4*k, 4) for k in range(3)] == triples[0], 'Log triplet')
+    require(t.read(look+0x38a98, 1) == 4, 'Look activation')
+    require([t.read(recipes.LIB+36+4*k, 4) for k in range(3)] == triplet, 'Look triplet')
     return t
 
 

@@ -3,7 +3,8 @@ from fractions import Fraction
 from struct import pack
 from .imaging import SITE, cinema_curves
 from .reader import require, sha
-from .video171 import MAP, as_bytes, branch, literal, loc
+from .video171 import (MAP, STOCK_DECODED, VIDEO_GUARDED, VIDEO_LOOKS, VIDEO_ONLY,
+                       as_bytes, branch, literal, loc)
 
 MA3,MA4=0x55018f48,0x55054554
 CM3,CM4=0x55018fec,0x55054800
@@ -11,6 +12,13 @@ LIB=0x5503785c
 START,END=0x53002080,0x53004000
 YELLOW,GREEN,VIVID,STD=18,19,12,11
 ACTIVE=(12,18,19,22,23)
+DONOR = '38352e38a626e14f599cb3df740b115b515a05a3c6bf45de55fb70b06bdd0bdf'
+# The three complete look layouts used by movie.log_context and lab.trial.
+LOOK_OUTPUTS = {
+    STOCK_DECODED: '4f6cedfaa3736ed32e4116d78614309bb8463286426d08ea45f0b572bdec6e13',
+    VIDEO_ONLY: VIDEO_LOOKS,
+    VIDEO_GUARDED: 'db343fa8eae345059e1dc3def23415e3864f98c10559db4f54149cc5aa528b89',
+}
 
 
 def normalise(a,b,c):
@@ -62,6 +70,7 @@ def selector(entry,table):
 
 class Plan:
     def __init__(self,stock):
+        require(stock.model=='IIIx' and sha(stock.image)==STOCK_DECODED,'Unexpected look reference')
         self.u=stock
         self.at=START
         self.changes=[]
@@ -85,6 +94,9 @@ class Plan:
             self.cache[b]=self.put(self.old.pop(0),b,name) if self.old else self.add(b,name)
         return self.cache[b]
     def apply(self,src):
+        src=bytes(src)
+        digest=sha(src)
+        require(digest in LOOK_OUTPUTS,'Unrecognised look input')
         end=0
         out=bytearray(src)
         video=[(self.u.offset(loc(k)),region[2]) for k,region in MAP.items()]
@@ -93,12 +105,13 @@ class Plan:
             require(all(p+len(b)<=a or p>=a+n for a,n in video),'Video overlap')
             end=p+len(b)
             out[p:end]=b
-        require(len(out)==len(src),'Length change')
+        require(len(out)==len(src) and sha(out)==LOOK_OUTPUTS[digest], 'Unexpected look output')
         return bytes(out)
 
 
 def build(u,v,log):
     require(u.model=='IIIx' and v.model=='IV' and u.w(SITE)==0x159632d0,'Model/site')
+    require(sha(v.image)==DONOR, 'Unexpected IV donor')
     plan=Plan(u)
     require(len({u.w(0x550190a4+k*4) for k in (STD,)+ACTIVE})==1,'Gamma profiles')
     std=u.w(CM3+4*STD)

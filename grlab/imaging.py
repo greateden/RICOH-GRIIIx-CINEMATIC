@@ -1,6 +1,6 @@
 """Run selected A32 integer instructions against a mapped image and synthetic RAM."""
 from struct import calcsize, unpack_from
-from .reader import require
+from .reader import GR3X, GR4, require
 
 BASE=0x53000000
 RAM=0x55000000
@@ -17,13 +17,16 @@ PROFILE={'IIIx':(0x10870,0x54084640,0x3a300,0x10be940),'IV':(0x17d28,0x543b4900,
 
 class View:
     def __init__(self,b,model):
-        self.image=b
+        require(model in PROFILE and len(b)==(GR3X if model=='IIIx' else GR4).image_size,
+                'Unexpected model or image length')
+        self.image=b=bytes(b)
         self.model=model
         self.start,self.load,self.size,self.end=PROFILE[model]
         require(b[self.start-16:self.start-12]==b'RTOS' and
                 unpack_from('<I',b,self.start-4)[0]==self.end and
                 unpack_from('<III',b,self.start+0x450)==(self.load,RAM,self.size),'RTOS mapping')
     def offset(self,a,n=1):
+        require(type(a) is int and type(n) is int and n>=0,'Invalid image length')
         if RAM<=a<RAM+self.size:
             require(a+n<=RAM+self.size,'Data overrun')
             a=self.load+a-RAM
@@ -33,6 +36,7 @@ class View:
         p=self.offset(a,n)
         return self.image[p:p+n]
     def nums(self,a,n=1,t='I'):
+        require(type(n) is int and n>0 and t in ('h','H','i','I','d'), 'Invalid numeric read')
         return unpack_from('<'+str(n)+t,self.image,self.offset(a,n*calcsize('<'+t)))
     def w(self,a):
         return self.nums(a)[0]
@@ -55,40 +59,60 @@ class ImageTest:
             self.areas.append((RAM,bytearray(v.read(RAM,v.size))))
         self.z=self.n=self.c=self.vf=False
         self.steps=0
+        self.empty_runs=0
     def read(self,a,n):
+        if n<0 or a<0 or a+n>M+1:raise ValueError('Invalid read length or address')
         for start,b in self.areas:
             if start<=a and a+n<=start+len(b):return int.from_bytes(b[a-start:a-start+n],'little')
+            if a<start+len(b) and start<a+n:raise ValueError('Read crosses a RAM boundary')
         return int.from_bytes(self.v.read(a,n),'little')
     def write(self,a,n,x):
+        if n<=0 or a<0 or a+n>M+1:raise ValueError('Invalid store length or address')
         for start,b in self.areas:
             if start<=a and a+n<=start+len(b):
                 b[a-start:a-start+n]=(x&((1<<(8*n))-1)).to_bytes(n,'little')
                 return
         raise ValueError('Unexpected store '+hex(a))
-    def shift(self,raw):
+    def shift(self,raw,update_carry=False):
         r=self.r
         a=r[raw&15]
         t=(raw>>5)&3
         k=(r[(raw>>8)&15]&255) if raw&16 else ((raw>>7)&31)
         if not k and (raw&16 or not t):return a
-        if t==0:return (a<<k)&M
-        if t==1:return a>>(k or 32)
-        if t==2:return (signed(a)>>(k or 32))&M
-        if k==0:return ((int(self.c)<<31)|(a>>1))
-        k%=32
-        return ((a>>k)|(a<<(32-k)))&M
+        if t==0:
+            result=(a<<k)&M
+            carry=(a<<(k-1))&0x80000000
+        elif t in (1,2):
+            value=a if t==1 else signed(a)
+            result=(value>>(k or 32))&M
+            carry=(value>>((k or 32)-1))&1
+        elif k==0:
+            result=(int(self.c)<<31)|(a>>1)
+            carry=a&1
+        else:
+            k%=32
+            result=((a>>k)|(a<<(32-k)))&M
+            carry=result&0x80000000
+        if update_carry:self.c=bool(carry)
+        return result
     def run(self,pc,stops=None):
         r=self.r
         if stops is None:stops=(EXIT,)
+        # A synthetic service returning to a stop can otherwise loop outside
+        # the instruction budget without fetching a single instruction.
+        self.empty_runs=self.empty_runs+1 if pc in stops else 0
+        require(self.empty_runs<=64, 'Repeated stops without instruction progress')
         while pc not in stops:
             self.steps+=1
-            require(self.steps<300000 and not pc%4 and any(lo<=pc<hi for lo,hi in self.allowed),
+            require(self.steps<300000 and not pc%4 and any(lo<=pc and pc+4<=hi for lo,hi in self.allowed),
                     f'Unexpected control flow at {pc:#x}')
             w=self.v.w(pc)
             r[15]=pc+8
             at=pc
             pc+=4
             cc=w>>28
+            if cc == 15 or w&0xffffff0 == 0x12fff30:
+                raise ValueError(f'Unsupported unconditional instruction or BLX at {at:#x}')
             z,c,n,v=self.z,self.c,self.n,self.vf
             if not (z,not z,c,not c,n,not n,v,not v,c and not z,not c or z,n==v,n!=v,
                     not z and n==v,z or n!=v,True,False)[cc]:continue
@@ -107,6 +131,7 @@ class ImageTest:
                 r[rn]=((x-32768)*(y-32768))&M
             elif t==4:
                 regs=[k for k in range(16) if e&(1<<k)]
+                require(regs and rn!=15 and not e&0x400000, 'Unsupported block transfer')
                 up=bool(e&(1<<23));pre=bool(e&(1<<24));load=bool(e&(1<<20))
                 size=4*len(regs)
                 a=r[rn]-(0 if up else size)+(4 if pre==up else 0)
@@ -123,6 +148,7 @@ class ImageTest:
                 val=(rn<<12)|(e&0xfff)
                 r[rd]=(r[rd]&65535)|(val<<16) if e&0x400000 else val
             elif e&0xfe00070==0x7e00050: # UBFX
+                require(((e>>7)&31)+((e>>16)&31)<32 and rm!=15 and rd!=15, 'Invalid bit field')
                 r[rd]=(r[rm]>>((e>>7)&31))&((2<<(e>>16&31))-1)
             elif e&0xfe00070==0x7c00010: # BFI, BFC
                 lo=(e>>7)&31
@@ -140,16 +166,23 @@ class ImageTest:
                 require(y!=0,'Unexpected divide by zero')
                 r[rn]=int(x/y)&M
             elif e&0xf8000f0==0x0800090:
+                require(rn!=rd and 15 not in (rn,rd,rm,rs), 'Unsupported long multiply')
                 a,b=r[rm],r[rs]
                 if e&0x400000:a,b=signed(a),signed(b)
                 x=a*b
                 if e&0x200000:x+=r[rd]+(r[rn]<<32)
                 r[rd],r[rn]=x&M,(x>>32)&M
+                if e&0x100000:
+                    self.n=bool(r[rn]&0x80000000)
+                    self.z=not (r[rn] or r[rd])
             elif e&0xfc000f0==0x0000090:
                 r[rn]=(r[rm]*r[rs]+(r[rd] if e&0x200000 else 0))&M
                 if e&0x100000:  # MULS and MLAS update N and Z only.
                     self.n=bool(r[rn]&0x80000000)
                     self.z=r[rn]==0
+            elif e&0xff000f0==0x0600090: # MLS Rd,Rn,Rm,Ra, no flags
+                require(15 not in (rn,rd,rm,rs), 'Unsupported multiply subtract')
+                r[rn]=(r[rd]-r[rm]*r[rs])&M
             elif e&0xff000f0==0x1d000d0: # LDRSB, positive immediate offset
                 x=self.read(r[rn]+((e>>4)&240)+rm,1)
                 r[rd]=(x if x<128 else x-256)&M
@@ -160,6 +193,7 @@ class ImageTest:
                 if e&32:self.write(a,8,r[rd]+(r[rd+1]<<32))
                 else:r[rd:rd+2]=self.read(a,4),self.read(a+4,4)
             elif t in (2,3) or (t==0 and e&0xf0==0xb0):
+                require(t!=3 or not e&16, 'Unsupported media instruction')
                 if t==0:
                     delta=((e>>4)&240)|rm if e&0x400000 else r[rm]
                     size=2
@@ -176,10 +210,14 @@ class ImageTest:
                 if (e&0x200000) or not (e&0x1000000):r[rn]=new
             elif t in (0,1):
                 op=(e>>21)&15
+                require(t!=0 or e&0x90!=0x90, 'Unsupported extra transfer')
+                require(op not in (8,9,10,11) or e&0x100000, 'Unsupported status instruction')
+                logical_flags=bool(e&0x100000 and op in (0,1,8,12,13,14,15))
                 if t==1:
                     k=rs*2
                     b=(((e&255)>>k)|((e&255)<<(32-k)))&M
-                else:b=self.shift(e)
+                    if k and logical_flags:self.c=bool(b&0x80000000)
+                else:b=self.shift(e,logical_flags)
                 a=r[rn]
                 if op in (2,10):x=a-b
                 elif op in (4,11):x=a+b

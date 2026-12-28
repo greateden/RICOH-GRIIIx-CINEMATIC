@@ -6,78 +6,192 @@ from .capture import DISPATCH
 from .continuity import SMALL, SQUARE, Trial, schedule
 from .feasibility import FPS
 from .reader import require
-from .spool import Ring, record_size
+from .spool import NOMINAL, SYNTHETIC, Receipt, Ring, record_size
 
 
 class Session:
-    """Single event loop. The caller supplies the actual mode and completion events."""
+    """Single host event loop. No device commands, polling or warning override.
 
-    def __init__(self):
+    Callers must obtain the ticket association and success independently.
+    The replayed numeric messages alone cannot establish either condition.
+    """
+    FINISH = (0x4010026, 0x74002, 0x10002, 0x1000c, 0x4010027, 0x4010009)
+
+    def __init__(self, *, rate=NOMINAL, route=(1, 3)):
+        # The three preview routes are explicit retention controls only.
+        require(route in ((1, 3), (6, 4), (38, 4), (36, 16))
+                and all(type(n) is int for n in route), 'Unknown route')
+        self.route = route
+        self.rate = rate
         self.state = 'view'
         self.ticket = 0
         self.ring = None
+        self.pending = ()
+        self.fault = None
+        self.busy = False
+        self.expected = None
+        self.output_ok = False
+
+    def matches(self, ticket):
+        return type(ticket) is int and ticket == self.ticket
 
     def press(self):
-        """Return a new request ID only on a start press in ordinary view."""
-        if self.state != 'view':
+        """Only an explicit press in ordinary view may begin a new clip."""
+        if self.state != 'view' or self.busy:
             return None
         self.ticket += 1
         self.state = 'starting'
+        self.expected = None
+        self.output_ok = False
         return self.ticket
 
     def ready(self, ticket, selector, rec):
-        if self.state != 'starting' or ticket != self.ticket:
+        if self.state != 'starting' or not self.matches(ticket) or self.busy:
             return False
+        self.busy = True
         try:
-            require((selector, rec['index']) in ((6, 4), (38, 4), (36, 16), (1, 3)),
+            require(type(selector) is int and type(rec['index']) is int
+                    and (selector, rec['index']) == self.route,
                     'Unexpected readout')
-            self.ring = Ring(rec, SQUARE if rec['index'] == 3 else SMALL)
-        except Exception:
+            ring = Ring(rec, SQUARE if rec['index'] == 3 else SMALL, rate=self.rate)
+            if self.state != 'starting':
+                return False  # Cancellation or warning during preparation.
+            self.ring = ring
+            self.state = 'recording'
+            return True
+        except BaseException:
             self.stop(ticket)
             raise
-        self.state = 'recording'
-        return True
+        finally:
+            self.busy = False
 
     def frame(self, ticket, *args, **kwargs):
         """Never read an idle, cancelled or stale buffer. Do not renumber a gap."""
-        if self.state != 'recording' or ticket != self.ticket:
+        if self.state != 'recording' or not self.matches(ticket):
             return False
+        if self.busy:
+            # A lost final exposure has no later counter gap to reveal it.
+            self.inhibit('overlapping acquisition')
+            return False
+        self.busy = True
         try:
             self.ring.submit(*args, **kwargs)
-        except Exception:
-            self.stop(ticket)
+        except BaseException:
+            if self.state == 'recording':
+                self.fault = 'incomplete acquisition'
+                self.stop(ticket)
             raise
+        finally:
+            self.busy = False
         return True
 
     def stop(self, ticket):
-        """A stop or warning ends acquisition immediately. Preserve accepted copies."""
-        if ticket != self.ticket or self.state not in ('starting', 'recording'):
+        """Normal stop. Release spare records immediately, even during backpressure."""
+        if not self.matches(ticket) or self.state not in ('starting', 'recording'):
             return False
+        self.pending = ('cancelled',) if self.state == 'starting' else self.FINISH
+        if self.ring is not None:
+            self.ring.retire()
+            self.expected = self.ring.expected
         self.state = 'draining' if self.ring and self.ring.queued else 'returning'
         if self.state == 'returning':
             self.ring = None
+            if self.fault:
+                self.inhibit(self.fault)
+        return True
+
+    def inhibit(self, reason):
+        """Latch any device warning or uncertain write. Never delay a stock shutdown."""
+        if self.state != 'blocked':
+            self.fault = reason
+            self.state = 'blocked'
+            if self.ring is not None:
+                self.ring.retire()
+                if not self.ring.queued:
+                    self.ring = None
+
+    def timeout(self, ticket):
+        """An external deadline expired. There is no idle timer or automatic retry."""
+        if not self.matches(ticket) or self.state in ('view', 'blocked'):
+            return False
+        self.inhibit('timeout')
         return True
 
     def writable(self, ticket, write):
-        """One attempt per external readiness event. Never spin on a stalled sink."""
-        if self.ring is None or ticket != self.ticket:
+        """One attempt per external readiness event. No retry after an ambiguous error."""
+        if (self.state not in ('recording', 'draining') or not self.matches(ticket)
+                or self.busy or not self.ring.queued):
             return 0
+        self.busy = True
         try:
             n = self.ring.pump(write)
-        except Exception:
-            self.stop(ticket)
+        except BaseException:
+            self.inhibit('writer')
             raise
-        if self.state == 'draining' and not self.ring.queued:
+        finally:
+            self.busy = False
+        if self.state in ('draining', 'blocked') and not self.ring.queued:
             self.ring = None
-            self.state = 'returning'
+            if self.state == 'draining':
+                if self.fault:
+                    self.inhibit(self.fault)
+                else:
+                    self.state = 'returning'
         return n
 
-    def view_confirmed(self, ticket):
-        """Caller confirms ordinary view and safe restart after any device stop."""
-        if self.state != 'returning' or ticket != self.ticket:
+    def completion(self, ticket, event, *, success):
+        """External evidence for this clip, including explicit close status."""
+        if not self.matches(ticket) or self.state in ('view', 'blocked'):
+            return False
+        if (self.state != 'returning' or self.busy or success is not True or not self.pending
+                or type(event) is not type(self.pending[0]) or event != self.pending[0]):
+            self.inhibit('unconfirmed or out-of-order completion')
+            return False
+        self.pending = self.pending[1:]
+        return True
+
+    def output_closed(self, ticket, *, flushed, closed, receipt):
+        """Independent host output check, separate from the three media replies."""
+        if not self.matches(ticket) or self.state in ('view', 'blocked'):
+            return False
+        if (self.state != 'returning' or self.busy or self.output_ok
+                or flushed is not True or closed is not True
+                or type(receipt) is not Receipt or receipt != self.expected):
+            self.inhibit('unconfirmed output')
+            return False
+        self.output_ok = True
+        return True
+
+    def view_confirmed(self, ticket, *, selector, map_id, change, flags, safe,
+                       movie=None, pending=None, phase=None, active=None, movie_event=None):
+        """Require the ordinary view and a separate safety decision after drain."""
+        if not self.matches(ticket):
+            return False
+        if safe is not True:
+            self.inhibit('unconfirmed safety')
+            return False
+        # A late active reply can clear the record bit even on selector 6.
+        if self.state == 'returning' and not self.pending and type(active) is int and active:
+            self.inhibit('active after completion')
+            return False
+        fields = selector, map_id, change, flags, movie, pending, phase, active, movie_event
+        if (self.state != 'returning' or self.busy or self.pending
+                or (self.expected is not None and not self.output_ok)
+                or not all(type(x) is int for x in fields)
+                or fields != (6, 4, 0, 0, 0, 0, 0, 0, 0)):
             return False
         self.state = 'view'
         return True
+
+
+def confirm_simulated_stop(session, ticket):
+    """Positive control only. These are supplied events, never measured replies."""
+    require(session.output_closed(ticket, flushed=True, closed=True, receipt=session.expected),
+            'Simulated output')
+    for event in Session.FINISH:
+        require(session.completion(ticket, event, success=True), 'Finish event')
+    return session.view_confirmed(ticket, selector=6, map_id=4, change=0, flags=0, safe=True,
+                                  movie=0, pending=0, phase=0, active=0, movie_event=0)
 
 
 def workload(index, rec):
@@ -88,13 +202,14 @@ def workload(index, rec):
     stats, events = schedule(trial)
     length = record_size(*size)
     slots = [bytearray(rec['pitch']*rec['bayer_fields'][1]) for _ in range(4)]
-    s = Session()
+    selector = {4: 38, 16: 36, 3: 1}[index]
+    s = Session(rate=SYNTHETIC, route=(selector, index))
     idle = 60*FPS
     for _ in range(idle):
         require(not s.frame(0) and s.ring is None, 'Idle access')
     ticket = s.press()
     require(s.ring is None and not s.frame(ticket), 'Early access')
-    require(s.ready(ticket, {4: 38, 16: 36, 3: 1}[index], rec), 'Start')
+    require(s.ready(ticket, selector, rec), 'Start')
     done = 0
 
     def consume(buf):
@@ -113,7 +228,7 @@ def workload(index, rec):
     require(s.stop(ticket) and not s.frame(ticket), 'Late access')
     for _ in range(backlog):
         require(s.writable(ticket, consume) == length, 'Drain failed')
-    require(done == len(events) and s.ring is None and s.view_confirmed(ticket), 'Return')
+    require(done == len(events) and s.ring is None and confirm_simulated_stop(s, ticket), 'Return')
     return dict(map=index, size=list(size), idle_events=idle, idle_submissions=0,
                 verified=done, peak=stats['peak'], pending_at_stop=backlog,
                 pending_after_drain=0, idle_output_bytes=0,

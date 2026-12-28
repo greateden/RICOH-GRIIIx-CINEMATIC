@@ -19,6 +19,31 @@ def require(condition, detail):
         raise ValueError(detail)
 
 
+def sample_manifest(clips):
+    require([row['size'] for row in clips] == [[1200, 800], [1080, 1080], [1920, 1080]],
+            'Unexpected sample manifest')
+    return clips
+
+
+def check_sequence(folder, item):
+    """Check frame boundaries before trusting the historical concatenated hash."""
+    w, h = item['size']
+    path = folder / f'SYNTHETIC_{w}x{h}_24p'
+    count = item['frames']
+    require(count == 24 and item['bytes'] % count == 0, 'Unexpected sample manifest')
+    length = item['bytes']//count
+    frames = [path / f'CFA_{i:04d}.dng' for i in range(count)]
+    require({p for p in path.iterdir() if p.suffix.lower() == '.dng'} == set(frames),
+            'Unexpected sample sequence')
+    digest = hashlib.sha256()
+    for frame in frames:
+        require(frame.is_file() and frame.stat().st_size == length, 'Unexpected sample size')
+        data = frame.read_bytes()
+        require(len(data) == length, 'Sample changed during read')
+        digest.update(data)
+    require(digest.hexdigest() == item['sha256'], 'Sample sequence differs')
+
+
 def check_sum(b):
     require(len(b)%4==0,"Unaligned input")
     if sys.byteorder=="little" and memoryview(b).cast("I").itemsize==4:
@@ -89,6 +114,7 @@ def decompress(data, model):
                 if pos>=end:
                     break
                 if not (flags & (1<<bit)):
+                    require(len(image)<expected,"Literal exceeds output length")
                     image.append(data[pos])
                     pos+=1
                     continue

@@ -46,10 +46,14 @@ def apply_pending(t):
     t.run(0x5344a7f4, (0x5344a8d8,))
 
 
-def switch(t, override):
+def enter_movie(t, override=None):
     """Request movie mode, queue the selector and consume it on a later event."""
-    require(message(t, 0x190006) == 0, 'Recording request accepted in still Live View')
     require(message(t, 0x190003) == 1 and t.read(FLAGS, 4) == 1, 'Mode request')
+    return apply_movie(t, override)
+
+
+def apply_movie(t, override=None):
+    """Consume a mode request already checked by the caller."""
     t.r[4] = CONTEXT
     t.run(0x53446074, (0x53446078,))
     t.run(0x5344607c, (0x53445d34,))  # Omit floating-point zoom calculation.
@@ -62,6 +66,12 @@ def switch(t, override):
         t.write(PROPOSED, 4, override)
     apply_pending(t)
     require(t.read(MOVIE, 1) == 1 and not t.read(FLAGS, 4) & 1, 'Movie flag')
+    return proposed
+
+
+def switch(t, override):
+    require(message(t, 0x190006) == 0, 'Recording request accepted in still Live View')
+    proposed = enter_movie(t, override)
     require(message(t, 0x190006) == 1 and t.read(FLAGS, 4) & 64, 'Recording request')
     require(message(t, 0x190006) == 0, 'Duplicate request')
     return proposed

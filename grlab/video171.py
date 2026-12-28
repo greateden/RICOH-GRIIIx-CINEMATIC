@@ -7,6 +7,10 @@ from .reader import sha, require, GR3X
 
 BIAS = 0x52FEF790
 STOCK_DECODED = "3d91125318fb3c1dd19012292dd99b5053139302b05f1d9d1bfe22d620e046ac"
+# Complete intermediate RAM inputs from the two orders in lab.trial.
+VIDEO_ONLY = "345849c2463e55361b3ba056131ca3474d7e1fe136db902ba605e7c324d6ab13"
+VIDEO_GUARDED = "3e9b3dd431bd3602a0b5c9f07d036e53fe06d425465aca5641aeb0be723f8c0b"
+VIDEO_LOOKS = "fd2b9ca342adb5ddccf1ec4746c7581d7f8f7c4220888deea364034b37d2ccf3"
 EXPECTED_TEMPLATE = "306610ded34cd7849658e84b02e24e888a453e23b462deb54664800393cdb53a"
 DIRECT = "3cabffde002c73160d259ee400f63d7657f2d48e7ff1aef68fc0102384ba8681"
 GUARDED = "8831fa11830af375e09d0d20efc8e61ffd7dd0d183afe835a990a703342a4352"
@@ -43,7 +47,7 @@ def loc(name, version=171):
 
 def read(image, va, size):
     pos = va - BIAS
-    require(0 <= pos and pos + size <= len(image), "Outside decoded image")
+    require(0 <= pos and 0 <= size <= len(image)-pos, "Outside decoded image")
     return image[pos:pos+size]
 
 
@@ -184,6 +188,8 @@ def apply_group(stock, source, names, layout):
     This deliberately leaves the original checksum untouched. Bench use only.
     """
     require(names in (VIDEO, ND), "Only complete reviewed groups")
+    stock, source = bytes(stock), bytes(source)
+    layout = {k: bytes(layout[k]) for k in NAMES}
     require(len(stock)==len(source)==GR3X.image_size and sha(stock)==STOCK_DECODED,
             "Wrong source or length")
     require(fingerprint(layout,171) in (DIRECT, GUARDED),
@@ -203,6 +209,8 @@ def apply_group(stock, source, names, layout):
         require(sha(stock[start:end])==digest and source[start:end]==stock[start:end],
                 "Collision at "+name)
         windows.append((start,end,layout[name]))
+    if names == ND:
+        require(sha(source) in (VIDEO_ONLY, VIDEO_LOOKS), "Unrecognised ND input")
     result=bytearray(source)
     for p,q,value in windows:
         result[p:q]=value

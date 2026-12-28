@@ -44,6 +44,26 @@ class PackedTests(unittest.TestCase):
             packed_window(bytes(rec['diagnostic_request_bytes']), rec, 1200, 800)
         with self.assertRaisesRegex(ValueError, 'Active area'):
             packed_window(bytes(3072*809), dict(rec, origin_fields=[23, 8]), 1200, 800)
+        for origin in ([-2, 8], [22, -2]):
+            with self.assertRaisesRegex(ValueError, 'Active area'):
+                packed_window(bytes(3072*809), dict(rec, origin_fields=origin), 1200, 800)
+        for data in (np.zeros(3072*809, 'u2'), memoryview(bytes(3072*809*2))[::2]):
+            with self.assertRaisesRegex(ValueError, 'buffer'):
+                packed_window(data, rec, 1200, 800)
+
+    def test_bad_packing_cannot_silently_pad_or_truncate(self):
+        from grlab.bayer import crop_origin, packed, unpacked
+        from grlab.samples import histogram
+        for n in (2, 4):
+            with self.assertRaisesRegex(ValueError, 'strip length'):
+                unpacked(bytes(n), 2, 1, 12)
+        with self.assertRaises(ValueError):
+            packed(np.zeros((2, 3), 'u2'), 12)
+        with self.assertRaisesRegex(ValueError, 'Bad crop'):
+            crop_origin(20, 10, -2, 2)
+        for fmt, pitch in ((5, 5), (8, 7)):
+            with self.assertRaisesRegex(ValueError, 'Short histogram'):
+                histogram(None, fmt, 4, 1, pitch, bytes(pitch))
 
     def test_overwrite_during_repeated_exposure(self):
         from grlab.stream import Trial, simulate

@@ -5,13 +5,13 @@ import unittest
 from pathlib import Path
 from grlab.reader import inspect,GR3X,GR4
 from grlab.imaging import View, ImageTest, SITE
-from grlab.recipes import build,CM3,MA3,Plan
+from grlab.recipes import build,CM3,MA3,Plan,LIB
 from grlab.logv2 import generate,decoder
 from grlab.liveview import byte_count,mode_check
 from grlab.budget import backlog
 from grlab.checks import check_selector,check_colour
 from grlab.video171 import loc
-from grlab.movie import routes
+from grlab.movie import routes, look_context
 from grlab.stream import results
 from grlab.diagnostics import handoff
 
@@ -33,6 +33,58 @@ class Checks(unittest.TestCase):
 
     def test_substitution_twice(self):
         with self.assertRaises(ValueError):self.layout.apply(self.z.image)
+
+    def test_reject_unrelated_input_change(self):
+        other = bytearray(self.u.image)
+        other[-5] ^= 1
+        with self.assertRaisesRegex(ValueError, 'Unrecognised look input'):
+            self.layout.apply(other)
+        with self.assertRaisesRegex(ValueError, 'Unexpected look reference'):
+            Plan(View(other, 'IIIx'))
+
+    def test_reject_truncation_and_unrecognised_donor_or_plan(self):
+        from copy import copy
+        with self.assertRaisesRegex(ValueError, 'numeric'):
+            self.u.nums(SITE, 1, '4I')
+        with self.assertRaisesRegex(ValueError, 'length'):
+            View(self.u.image[:-1], 'IIIx')
+        donor = bytearray(self.v.image)
+        donor[-5] ^= 1
+        with self.assertRaisesRegex(ValueError, 'IV donor'):
+            build(self.u, View(donor, 'IV'), self.log)
+        layout = copy(self.layout)
+        layout.changes = layout.changes[:-1]
+        with self.assertRaisesRegex(ValueError, 'look output'):
+            layout.apply(self.u.image)
+
+    def test_two_clips_with_all_looks_and_guarded_movie_controls(self):
+        from grlab.bench import movie_checks, observe
+        from grlab.reader import sha
+        from grlab.restart import cycle
+        from grlab.video171 import VIDEO, ND, apply_group, check_links, movie_only
+        stock = self.u.image
+        layout = movie_only()
+        video = apply_group(stock, stock, VIDEO, layout)
+        merged = self.layout.apply(apply_group(stock, video, ND, layout))
+        ref = json.loads((EVIDENCE/'baseline.json').read_text())
+        self.assertEqual(sha(merged), ref['simulated_image_sha256'])
+        self.assertEqual(check_links(merged), ref['tests']['branch_targets'])
+        movie_checks(stock, merged)
+        expected = json.loads((EVIDENCE/'restart-bound.json').read_text())['ordinary']['clips']
+        choices = [(12, 0), (18, 1), (18, 2), (18, 3), (19, 4), (19, 5), (19, 8)]
+        for triplet, (slot, level) in zip(self.rgb, choices, strict=True):
+            with self.subTest(slot=slot, level=level):
+                t = look_context(View(merged, 'IIIx'), triplet, self.ep, self.n, slot, level)
+                self.assertEqual(cycle(t)['clips'], expected)
+                self.assertEqual([t.read(LIB+36+4*k, 4) for k in range(3)], triplet)
+                # AE uses a separate sparse object on the same image.
+                for fixed in (False, True):
+                    for setting in (1, 2):
+                        before = int(setting == 2)
+                        args = dict(fixed=fixed, setting=setting, current=before, saved=before)
+                        self.assertEqual(observe(merged, movie=1, **args), (1-before, 1))
+                        self.assertEqual(observe(merged, movie=0, **args),
+                                         observe(stock, movie=0, **args))
 
     def test_reserved_region(self):
         p=Plan(self.u)

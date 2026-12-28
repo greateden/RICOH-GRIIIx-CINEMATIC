@@ -15,6 +15,7 @@ DIMS=[(1200,800),(1080,1080),(1500,1500),(2000,2000),(1920,1080)]
 def packed(a,bits):
     # TIFF FillOrder=1: for non-byte-aligned data MSB first, row restarted.
     h,w=a.shape
+    require(bits in (10,12,14,16) and min(h,w)>0 and (bits!=12 or w%2==0),'Bad packing geometry')
     require(a.dtype==np.uint16 and 0<=int(a.max())<1<<bits,'Invalid code value')
     if bits==16:return a.astype('<u2',copy=False).tobytes()
     if bits==12:
@@ -31,6 +32,8 @@ def packed(a,bits):
 
 
 def unpacked(buf,w,h,bits):
+    require(bits in (10,12,14,16) and min(h,w)>0 and
+            memoryview(buf).nbytes==((w*bits+7)//8)*h,'Incorrect strip length')
     if bits==16:return np.frombuffer(buf,'<u2').reshape(h,w)
     # Independent general reader. Handles partial bytes, including 1500x10.
     src=np.frombuffer(buf,'u1').reshape(h,-1)
@@ -143,7 +146,7 @@ def regrid(a,filtering=False):
 
 
 def crop_origin(sx,sy,w,h):
-    require(sx>=w and sy>=h and not(w%2 or h%2),'Bad crop')
+    require(sx>=w>0 and sy>=h>0 and not(w%2 or h%2),'Bad crop')
     return (sx-w)//2&~1, (sy-h)//2&~1
 
 
@@ -185,7 +188,9 @@ def test(libraw=False,folder=None):
             dest=regrid(src) if w==1200 else crop(src,w,h)
             buf=dng(dest)
             if validate:validate(buf,w,h)
-            if folder:(sub/f'CFA_{i:04d}.dng').write_bytes(buf)
+            if folder:
+                with (sub/f'CFA_{i:04d}.dng').open('xb') as f:
+                    f.write(buf)
             hsh.update(buf);total+=len(buf)
         clips.append(dict(size=[w,h],frames=24,sha256=hsh.hexdigest(),bytes=total))
     return dict(synthetic_only=True,reader=version,roundtrips=cases,clips=clips,

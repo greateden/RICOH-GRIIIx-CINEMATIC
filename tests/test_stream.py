@@ -64,3 +64,8 @@ class StreamTests(unittest.TestCase):
                        dict(ownership='invalid'), dict(source_hz=-1)]:
             with self.assertRaises(ValueError):
                 simulate(choose, Trial(1, 1, **params))
+
+    def test_outside_or_busy_slot_is_not_an_available_buffer(self):
+        for slot in (-1, 4, False, None, 0):
+            with self.subTest(slot=slot), self.assertRaisesRegex(ValueError, 'slot'):
+                simulate(lambda cursor, mask: slot, Trial(1, 1440000, ownership='hold'))

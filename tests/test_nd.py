@@ -63,6 +63,10 @@ class Regression(unittest.TestCase):
         x[-5]^=1
         with self.assertRaisesRegex(ValueError,"Stray change"):
             compare_ranges(self.v,x,ND,self.code)
+        x=bytearray(self.v)
+        x[-5]^=1
+        with self.assertRaisesRegex(ValueError,"Unrecognised ND input"):
+            apply_group(self.s,x,ND,self.code)
 
     def test_return_to_stills(self):
         for fixed in (True,False):

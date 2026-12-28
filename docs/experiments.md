@@ -4,14 +4,15 @@
 
 ## Current findings
 
-**Camera status.** No IIIx footage, original still or device trace was available. The only test ready for an unmodified camera is the [ordinary optical test](#ordinary-camera-test). No custom mode is ready to install. There is no measured stability or thermal limit for one.
+**Camera status, 28 December 2026.** [NO-GO for modified-camera tests](review.md). No IIIx footage, original still or device trace was available. The present priority is [failure handling through the second press](#delays-cancellation-and-failure-at-stop). Keep continuous 14-bit, exact 24 Hz RAW and higher resolutions on hold. The earlier measurement plans below are conditional. Only observations from ordinary stock operation are in scope.
 
 | Question | Strongest evidence | Decision |
 |---|---|---|
 | What can be tested now? | The ordinary [24p transition](#live-view-to-24p-recording) requests 1920×1080 at 24000/1001. The final source is 1800×1014 with the replayed margins. | Test cadence, field of view and resolved detail on original footage. Exact 24 Hz and native Full HD detail are open. |
 | Can compressed 16∶9 go higher? | [Size and field trials](#compressed-video-and-field-timing) identify a 3072×1728 grid. Neither 3K nor UHD fits the current wide line time. | Look for a real sensor window at 2560×1440 or below. Stop if shortening the window leaves the sensor period unchanged. |
 | Does 48i beat 24p? | Both have the same optimistic 2624×1476 ceiling. Each 48i field contains only 738 rows at that size. | [Close the interlaced route](#decision-on-48i). Continue with 24p. |
-| Can the extra recorder sleep in ordinary view? | [Mode and host tests](#recording-on-demand) accept a delayed start and reject a direct recording command. Idle host submissions are zero. | Reuse the existing mode transition. Establish the stop acknowledgement before enabling another clip. |
+| Can the extra recorder sleep in ordinary view? | [Mode and host tests](#recording-on-demand) accept a delayed start and reject a direct recording command. Idle host submissions are zero. | Reuse the existing mode transition. Require independent close evidence and an explicit new press. |
+| Is it safe to start a second clip? | [Two requests](#stop-close-and-a-second-clip) agree in the same RAM context. The final callback survives a failed close. | No on-camera use. See the [code and evidence review](review.md). |
 | Will it run cooler? | [Host timing](#work-per-record-and-camera-temperature) improves for 1200×800. The 1080×1080 path is unchanged. | Measure the camera separately. No temperature or battery saving is established. |
 | Can Live View retain 14 bits? | The [in-place setter](#order-of-the-two-drive-requests) reaches drive 1 with format 8. All ten view choices replace that request before the first observed wait. No completed exposure was established. | The [later still event](#two-transfer-banks-and-the-later-still-event) can return success twice without new input. Require independent exposures. |
 | Does map 3 give exactly 1440 exposures per minute? | [Complete 60 s intervals](#complete-60-s-intervals) contain 1439 to 1441 simulated exposures at 2959 lines. The writer preserves all 2880 arrivals. | Keep the 1080×1080 writer trial. The clock fails the strict count even with no drops. |
@@ -36,7 +37,13 @@ python3 run.py sensor
 python3 run.py drive-order
 python3 run.py still-event
 python3 run.py standby
+python3 run.py restart
+python3 run.py contents
+python3 run.py lifecycle
+python3 run.py cancel
+python3 run.py pool
 python3 -m grlab.demand --bench
+python3 -m grlab.load --bench
 python3 run.py recorder
 python3 run.py recorder --pixels
 python3 -m grlab.capacity --card 57
@@ -47,7 +54,7 @@ python3 run.py stream --trace 64
 python3 -m unittest discover -s tests -v
 ```
 
-`check` verifies the two original ZIP members, the concatenated hashes of three synthetic clips and the [nine storage budgets](../evidence/targets.csv). `replay` compares the original in-memory experiments field by field. The integration tests separately compare `routes` and `stream` with the new evidence. The interpreter executes selected integer instructions inside declared ranges. Its objects, service returns and event flags are synthetic. No RTOS scheduler, sensor, ISP, card or codec runs.
+`check` verifies the two original ZIP members, the exact frame lists, lengths and concatenated hashes of three synthetic clips and the [nine storage budgets](../evidence/targets.csv). `replay` compares the original in-memory experiments field by field. The integration tests separately compare `routes` and `stream` with the new evidence. The interpreter executes selected integer instructions inside declared ranges. Its objects, service returns and event flags are synthetic. No RTOS scheduler, sensor, ISP, card or codec runs.
 
 The [reader](../grlab/reader.py) pins each firmware member by SHA-256. The separate REA inventory `ev_89072dfe3513d514f306f6a4bdd7c9d884009d9d6fbe7e48f0d9389e855e954e` covers the IIIx archive only. Its SHA-256 was `f379a37e19cc2bf5c390c857564a80bf80773c71b6da0c77de0a2d8b1f350011`.
 
@@ -102,9 +109,9 @@ The earlier setup probe stops at `0x534411d8`. The longer replay reaches `0x5344
 
 On a fresh context the [ordinary transition](#live-view-to-24p-recording) reaches selector 1 on map 3 and both messages. Command `0x190004` then fails while context +1888 is 1. **Only after supplying** a clear field and a non-movie event does the return command succeed. It sets mask 2 at +1832. At `0x53446284` the non-movie selection proposes the starting selector. The existing pending-change consumer and map lookup restore the original pair, clear the movie byte and reject a direct record request again. The probe omits floating-point zoom bookkeeping and supplies no display callback.
 
-**Counterexample.** The restored map coexists with mask `0x200` at +1832 and +1888 equal to 1. Restoring a selector cannot certify encoder stop, file close or restart readiness. The probe neither identifies a physical key handler nor changes the camera. Next trace the writers that clear those two fields, the normal stop reply and the path taken on a warning. Test a second clip without clearing fields by hand. Keep both configuration messages until their independent side effects are known.
+**Counterexample.** The restored map coexists with mask `0x200` at +1832 and +1888 equal to 1. Restoring a selector cannot certify encoder stop, file close or restart readiness. The probe neither identifies a physical key handler nor changes the camera. This earlier test is the manual-clear control for the [longer replay](#stop-close-and-a-second-clip). Keep both configuration messages until their independent side effects are known.
 
-**Host simulation.** [Session](../grlab/demand.py) · [Workload](../evidence/demand.json) · [Fault tests](../tests/test_demand.py). Run `python3 -m grlab.demand` with NumPy. The proposed user action is a single press from normal view. Only a matching ready event after that press allocates the recorder. A stop or warning rejects new frames immediately. Accepted copies wait for write-ready events. Each permits one attempt. No busy retry runs during a stall. After draining, a separate confirmation of safe ordinary view is required. Cancellation, stale replies, a second press, a wrong selector/map pair, short writes, a lost lease and a writer error have explicit tests. No automatic restart or override of a device stop is permitted.
+**Host simulation.** [Session](../grlab/demand.py) · [Workload](../evidence/demand.json) · [Fault tests](../tests/test_demand.py). Run `python3 -m grlab.demand` with NumPy. The proposed user action is a single press from normal view. Only a matching ready event after that press allocates the recorder. A stop or warning rejects new frames immediately. On normal stop accepted copies wait for write-ready events. A warning instead blocks the session, including further writes. Each permits one attempt. No busy retry runs during a stall. After draining, a separate confirmation of safe ordinary view is required. Cancellation, stale replies, a second press, a wrong selector/map pair, short writes, a lost lease and a writer error have explicit tests. No automatic restart or override of a device stop is permitted.
 
 Compare 60 s of idle time with a hypothetical extra recorder saving at 24 Hz throughout. Then feed 2880 synthetic events under the [eight-buffer model](#exposure-driven-square-recording), including ±1.5 ms jitter, 8 ms copies, 10 ms leases and 250 ms stalls every 5 s at 45.6 MB/s. Input ownership is assumed. The test uses blank buffers and checks sequence, timestamp and CRC. The moving chart and row order have [separate tests](#testing-14-bit-samples).
 
@@ -114,6 +121,98 @@ Compare 60 s of idle time with a hypothetical extra recorder saving at 24 Hz thr
 | 3, 1080×1080 | 14,024,704 | 2,524,446,720 | 2 | 2880 |
 
 All three host runs made zero idle submissions. The byte figures include record padding and exclude ordinary display, sensor, ISP and firmware activity. No savings apply to an existing preview that already skips the extra work. The smaller crop assumes retention of map 4 or 16, which the ordinary movie transition fails. A delayed start may increase key-to-first-exposure latency. Measure it and retain the first genuine exposure after readiness.
+
+### Stop, close and a second clip
+
+[Replay](../grlab/restart.py) · [Stop service](../grlab/finish.py) · [Close decision](../grlab/contents.py) · [Two clips](../evidence/restart-bound.json) · [Close controls](../evidence/contents-bound.json) · [Tests](../tests/test_restart.py)
+
+**Firmware fragments, 28 December 2026.** Run `python3 run.py restart` and `python3 run.py contents`. Each pair shares a Live View context, movie service and synthetic RAM. The ordinary 6/4 pair, the 38/4 and 36/16 controls and a separate GR-Log v2 run each reached selector 1 on map 3 twice. Both requests matched the earlier configuration and both returned to their starting selector and map. The test never clears +1888 or +1832 by hand. It does supply events, per-clip controller state, slot and queue conditions, object bindings, file identifiers 17 and 18 and lower service returns. It executes neither a physical button nor an encoder.
+
+| Stage | Replayed behaviour | Supplied or omitted |
+|---|---|---|
+| Mode change | `0x5344947c` stores 1 at +1888. `0x534494b0` sets mask 0x200 at +1832. The loop prologue at `0x5344d0c8` prepares the pointer and zero register. At `0x5344d440…474` a halfword shift gives 2. On the next visit the code tests bit 1, writes zero and clears just 0x200. Each direction gives (1, 512) → (2, 512) → (0, 0). | Two loop visits, with the intervening batch omitted. No inference of two frames or a fixed delay. Display callbacks are observed only. |
+| Start | Keep both `0x4b441002` and `0x4b441003`. Rate code 4 gives group size 12 via `0x5366dcb0`. With `0x4010024` argument 0, the active branch reaches `0x4010008`, the timing call and `0x4bc41001`. | Movie event, readiness and reply supplied. The earlier argument 1 is a control. Injected again on an active context it sets both stop bits at the next tick. |
+| Stop | The state-1 branch at `0x5323c410` enters `0x532379b4`, sets state 2 and sends `0x42410806`. The fragment at `0x5343a2bc` builds `0x4b441004` with a zero argument byte. `0x53500260` reaches `0x534f6f60`, setting mask 1 at service +1447. | Controller state at +2176, singleton lookups and queue delivery supplied. No mapping to a physical key established. |
+| Drain | Only the last of two submissions at positions 10 and 11 carries the end flag. The group emits `0x30a1006`. At `0x534fbe14` the output branch signals mask 1 at service +108. Any of +1252 non-zero, +1448 unequal to +1456 or +1658 non-zero sends it back to a delay call with argument 64. | Positions, slot and completed output count 12 supplied. No delay units assumed. No shortcut around these three checks. |
+| First reply | `0x30a1002 → 0x2c480802 → 0x4010026` sets 0x80. Four further ticks alone do not end the active state. | Listener delivery supplied between message translations at `0x53500618` and `0x5343cf0c`. |
+| Media | `0x534fc97c` prepares command `0x800008`. At media +4568 clear, replies `0x74002`, `0x10002` and `0x1000c` signal masks 524288, 2 and 32 at media +4596. Reply `0x80000a` signals 262144 at service +108, matching the wait at `0x534fcb44`. | Three dispatch branches produce the statuses from supplied lower conditions. Withholding each of the four signals stops the harness at its wait. This does not measure a real timeout. |
+| Return | With the service list empty, `0x30a1007 → 0x2c480806 → 0x4010027` adds 0x100. Both bits clear on the branch to `0x4010009`. Request `0x190004` sets mask 2, restores the previous selector and reaches the settling sequence above. A direct recording command fails again. | Empty list, non-movie event and callback delivery supplied. No display, card or RTOS ran. |
+
+**Binding and first reply.** With supplied singleton children, the stores at `0x536974a0` and `0x536974d0` bind media +2456 and +2472. The latter service sends command 3 via `0x5361bb18` and dispatches via `0x5361dc18`. Given the lower method +36 result, the listener sees `0x74002`. The earlier [two clips](../evidence/restart.json) and [close controls](../evidence/contents.json) used an injected `0x72004`. Both codes signal 524288. Replacing that code alone reconciles the saved two-clip reports. A wait mask cannot identify the producer.
+
+**Close and information replies.** With volume 1 supplied, the +2456 router methods at `0x5359d9e8` and `0x5359dd90` select a child initialised using `0x535a6c88`. The close request at `0x535a4c1c` carries command 3, listener media +4 and descriptor media +584. Queue handler `0x535a8998` selects `0x535a9690` for close and `0x535a7b54` for command 14. The initial status is 1. Through `0x535bc6a8`, close tests a supplied lower return at `0x535b552c`. Success decrements the synthetic manager count and clears the status at `0x535a9838`. Information availability is supplied separately. The dispatcher passes both resulting statuses to the listener via `0x53698808`.
+
+| Input to the close probe | Lower call reached | Manager count from 1 | Status at reply +4 | Return from `0x53699ebc` | Stop observer |
+|---|---|---:|---:|---:|---|
+| Lower call returns 1 | Yes | 0 | 0 | 1 | 0x4010009 |
+| Lower call returns 0 | Yes | 1 | 1 | 0 | 0x4010009 |
+| Service flags unavailable | No | 1 | 1 | 0 | 0x4010009 |
+
+**Counterexamples.** `0x5369c3d4` replaces the inner return before the next call. A supplied alternative dispatch byte of 1 at media +4568 reaches the same final observer without these three inner waits. A return request can be accepted while active. A last reply alone leaves 0x100 set. Reversing the pair or injecting a stale pair can also reach the final callback without draining. Neither a selector nor these callbacks certify closure. Status zero cannot prove that bytes reached the card. Catalogue work, device methods, locks, allocation, queue lifetimes and parts of the metadata path were omitted.
+
+### Delays, cancellation and failure at stop
+
+[RAM probe](../grlab/lifecycle.py) · [Saved cases](../evidence/lifecycle.json) · [Replay checks](../tests/test_restart.py) · [Host files and faults](../tests/test_lifecycle.py)
+
+**Start.** Run `python3 run.py lifecycle`. At each of five gates, supply 12 extra type-4 updates while withholding the next input. The gates precede the start reply, movie event, configuration reply, readiness and active reply. There was no premature send or active byte during a pause. In five separate repetitions, request return (`0x190004`) at one of the gates. Each request was accepted with +1832 equal to 0x42. If the remaining start inputs arrive before the pending return is serviced, both configurations still go out. All five runs and the control reach `0x4010008`, the timing call and `0x4bc41001`. Mask 2 remains in the five runs. Acceptance cannot acknowledge cancellation. The schedule is imposed. No physical race or timeout has been measured.
+
+**Stop.** Start with 1 through 12 submissions left in the group. Supply the initial position and slot once per case. The replay advances the position and marks only the final submission. With 7 through 12 left, the path also calls `0x534fdf6c` at position 5. Supplying 0 or 1 as its return with all its side effects omitted leaves the observed group end unchanged. Do not remove this helper. With completed count 12 supplied, all 12 cases signal mask 1. Cross the three drain conditions at service +1252, +1448 versus +1456 and +1658. All seven non-empty combinations re-signal and request a delay of 64, in unknown units. Progress resumes after the harness withdraws the injected conditions. This says nothing about whether a real backlog clears.
+
+**Allocation control.** Replay the helper prefix separately. `0x536b2880` selects 2 and `0x536af4f0` dispatches via method +8. Supply the slot at `0x5536ca90` and stop at a synthetic method. Its return address is the caller's continuation. Injecting zero for the 12-byte request produces a rejected store to 0 at `0x534ffdd0`. Supplying exactly 12 bytes and injecting zero for the next 108-byte request produces a rejected store to 0x10 at `0x536ba6e8`. The [pool replay](#allocation-and-release) moves the injection point down to the service boundary. A later constructor needs additional state. No inferred later allocation is counted.
+
+**Service replies.** Clone one active stop state for each of 16 combinations of four supplied inputs. In order, the three zero-status conditions were first acceptance, service available and close accepted, then service available and information available. Only the middle condition predicts the inner return. All 16 reach `0x4010009`. Given separate positive empty-output and ordinary-view controls, the host admits the next press only for the one all-success combination. The 15 other cases are counterexamples to the notification as a success test. The enumeration gives no failure frequency.
+
+**Host files.** Run `python3 -m unittest discover -s tests -p test_lifecycle.py -v`. Start two clips per route in a single session, first 1200×800 at 38/4 and 36/16 as explicit retention controls, then 1080×1080 at 1/3. The default session requires 1/3 and uses synthetic timestamps at 24000/1001. Each clip reuses one tagged input immediately after each callback. Write two records, queue eight, write 113 bytes of the head, stop and alternate stalled and successful events. All six temporary files passed host flush, `fsync`, close, reopen, exact length, record order, counters, timing, checksum and pixel-tag checks. Two separate presses were required. The six service notices and safe ordinary view were supplied. No camera file or card controller participated.
+
+**Failure controls.** The earlier model accepted a complete notice sequence with 1,441,792 bytes still unwritten. A warning during allocation could be lost when the pool was published. An incomplete acquisition could also return to view after draining a valid prefix. A final frame arriving inside a write callback could be lost without a later counter gap. Tests now block these outcomes. They also inject missing, duplicate and reordered messages, external deadline expiry, allocation failure, lost ownership, a full ring, read-only storage, `ENOSPC`, `EIO`, timeout and interruption. Write errors occur before transfer and with one byte left. Failed flush and close are supplied results. Truncation, surplus data, a damaged record and a different valid record of the right length fail the output check.
+
+### Return during start
+
+[Return probe](../grlab/cancel.py) · [36 schedules](../evidence/cancel.json) · [Replay and host controls](../tests/test_restart.py). Run `python3 run.py cancel`.
+
+**Firmware fragments.** At each of the same five gates, process the accepted return immediately with a supplied non-movie event. Use the ordinary selector consumer and two visits to the mode-change loop tail. Without a manual reset, (+1888, +1832) follows (1, 576) → (2, 576) → (0, 64). All five snapshots have selector 6 on map 4, movie byte 0, pending selector byte 0 and active byte 0. The outstanding recording request survives. The last two snapshots also retain phase 1. Three additional type-4 updates produce no configuration.
+
+**Controls.** From each snapshot, vary the missing input, movie event byte +1334 and a fresh mode request `0x190003`. At the movie-event gate the event itself is the only missing input. No case sends another record command `0x190006`. Supply outstanding replies in ordinary view, wait three further updates and observe at most four updates after the remaining inputs. Supply readiness once after the configuration phase changes. Stop at the first send or active notification.
+
+| Gate at return | Supplied outstanding input with movie event | First response, with or without mode re-entry |
+|---|---|---|
+| Start reply | `0x4010029` | First configuration on update 1 |
+| Movie event | Event only | First configuration on update 1 |
+| Configuration reply | `0x4010022` and subsequent readiness | Second configuration on update 3 |
+| Ready | Readiness | Second configuration on update 1 |
+| Active reply | `0x4010024` with argument 0 | Active on update 1, then `0x4010008`, timing and `0x4bc41001` |
+
+The 26 schedules lacking the movie event or a requisite input made no observed progress to a send or activation in that window. The other ten advanced. In the last row **without** re-entry, the observed selector/map remain 6/4, movie byte 0, change 0 and command flags 0, yet active, phase and the supplied movie event are all 1. This falsifies a restart check based only on the earlier selector and flags. It does not establish that the event source can produce this combination on a camera. Queue order and the actual cancellation acknowledgement remain open.
+
+**Host response.** All 36 final states deny a new press even with a supplied positive cancellation reply and safety decision. Require explicit zero values for active, phase, movie, pending selector and movie event as well as the normal selector, change and flags. An active clip after a confirmed finish or cancellation blocks the session. Missing fields never imply an idle state.
+
+### Allocation and release
+
+[Pool model](../grlab/pool.py) · [Registration and return cases](../evidence/pool.json) · [Checks](../tests/test_restart.py). Run `python3 run.py pool`.
+
+**Firmware fragments.** Constructor `0x536b0738` and setup at `0x536b5820` give the same object. The descriptor passed to `0x530513a8` specifies 16,777,200 bytes. Starting with an empty slot, supplied creation results −1 and 0 leave it empty. Result 1 registers selector 2 via `0x536af500`, with alignment 8. This descriptor gives no free-space measurement or permission to allocate a recording ring. The other clients, concurrency, fragmentation and reserved memory are unknown.
+
+**Allocation.** Method +8 resolves to `0x536afe18`. The two requests for 12 and 108 bytes reach `0x53051b64` with sizes 56 and 152. Under supplied success, two exact-size synthetic blocks fit the bookkeeping, payload and eight-byte trailer. The list links agree in both directions. Supply −1 or 1 separately at either lower request. Each non-zero result makes the method itself return zero. The calling helper then reaches the same rejected store as its corresponding null control. No RTOS call was executed. The conditions under which this service can return, block or stop the task remain unknown.
+
+**Release.** Invoke method +12 at `0x536b0174` separately for both release orders. With the initial service check satisfied, the list unlocked and the trailer intact, the first call leaves one item and the second leaves none **before** the lower release at `0x53051f30`. Supplying 0 for the last release gives check argument 1. Both −1 and 1 give 0 with the same empty list. Stop before the failed check. A changed trailer byte instead reaches the diagnostic at `0x536af828` before unlinking. The comparison, trailer copy and clearing are modelled on synthetic blocks. No evidence ties either explicit release order to a completed recording. An empty list alone cannot prove reclamation. Never skip the diagnostic or retry an uncertain release.
+
+### Idle and drain costs
+
+[Comparison](../grlab/load.py) · [Storage and host timing](../evidence/load.json) · [Session tests](../tests/test_demand.py). Run `python3 -m grlab.load --bench`. The host session schedules no idle work. The earlier 1440 deliberately injected idle callbacks still make zero submissions. A press issues a host ticket. Only a matching ready event allocates eight buffers. A normal stop retires unused buffers and releases each remaining one after its final byte. A blocked write waits for the next external readiness event. The first experiment above rechecked 2880 records per input against the earlier saved workload.
+
+Use four random slots, seed 171, two clips per case, six initial writes, a 113-byte partial head and stalls with either the modelled backlog or a full ring. Compare with the same writer retaining all eight buffers. Across 128 records the full records and drained tails agreed byte for byte. The 72 head and occupancy combinations cover wraparound and an empty ring.
+
+| Map and crop | Queued at normal stop | Original buffer bytes | Retained at stop | After drain |
+|---|---:|---:|---:|---:|
+| 4 and 16, 1200×800 | 1 | 11,534,336 | 1,441,792 | 0 |
+| 3, 1080×1080 | 2 | 14,024,704 | 3,506,176 | 0 |
+| All three, full | 8 | Eight records | Eight records | 0 |
+
+These are lengths of referenced byte arrays. Active peak capacity is unchanged. Allocator residency, memory traffic, energy and camera RAM are unmeasured. On the recorded arm64 host, four warm-ups and 40 starts per map gave median pool preparation times of 370, 393 and 508 µs in table order (4, 16, 3). First submissions took 450, 473 and 92 µs. The following eight per start took 454, 469 and 103 µs. The [raw results](../evidence/load.json) include p99. This excludes the shutter, mode change, card and display.
+
+**Safety policy in the host model.** One event loop owns the session. Drain accepted records before accepting any completion. Require the current ticket and explicit success in order for `0x4010026`, `0x74002`, `0x10002`, `0x1000c`, `0x4010027` and `0x4010009`. Independently require confirmed output flush, close and a matching [readback](../grlab/spool.py). A cancelled start needs a positive cancellation reply. Both paths require a separate safe ordinary 6/4 view with zero change and command fields, then a fresh press. Tickets, deadlines and safety decisions have no verified camera source. A warning, ambiguous write, overlapping acquisition or invalid completion blocks the session. A capture gap can drain only the accepted prefix before blocking. A blocked session can retain up to eight incomplete records for diagnosis. There is no automatic retry or restart. Tests inject temperature, battery, card and device-stop notices in each of five states.
+
+One external write-ready event permits one synchronous attempt. Zero, `None` and `InterruptedError` mean no progress under this contract. A `BlockingIOError` can report an accepted prefix. The borrowed view expires on return. Each accepted record adds its stored four-byte CRC to a rolling CRC32 with byte and record counts. No additional image copy or payload scan is needed on acquisition. Post-close verification does scan the complete output. This detects accidental differences but cannot establish file identity, authenticity or durable storage. The cost regressions use the previous synthetic 24/1 schedule and supply a matching receipt directly. Reopening actual host files is a separate test.
 
 ### Work per record and camera temperature
 
@@ -126,6 +225,8 @@ All three host runs made zero idle submissions. The byte figures include record 
 | 3 | 85 → 85 | 117.84 → 117.60 |
 
 For 1200×800 the old three-byte record copy spent much of its time stepping over triples. The new NumPy path assigns nine strided byte slices for each group of five pairs. It preserves the selected pairs 0, 2 and 4, makes no extra image and retains the CRC and generation checks. Multiple passes could cost more cache traffic on another processor. The existing map 3 direct row copy was left in place as a control. The [six format 5 replays](../evidence/format5.json) matched their previous fields, including both input layouts and 2880 records each. Keep the earlier, conservative copy budget until physical slot timing is available.
+
+**28 December recheck.** With both copy methods on the revised ring, all 424 pairs per map agreed. In map order 4, 16 and 3 the CPU medians in µs were 1013 → 460, 1011 → 460 and 90 → 90. Wall p99 in µs was 1072 → 495, 1070 → 548 and 133 → 123. In the separate startup test, pool preparation medians were 318, 350 and 447 µs, with p99 of 490, 1096 and 811 µs. All deterministic fields matched the original three workloads and six drain cases. These host timings vary between runs and exclude post-close verification.
 
 **Camera evidence.** There are no current, battery, temperature or thermal-stop measurements. The owner's report of high GR Kit consumption motivates an independent baseline. This checkout provides no measured GR Kit load. Ordinary selector 6 has a shorter initial period than selector 1, so even the direction of the change in total preview power is uncertain. Avoid inferring battery minutes or a longer thermal limit from host CPU time.
 

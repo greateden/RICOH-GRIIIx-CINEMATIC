@@ -1,0 +1,531 @@
+{
+  "camera_tested": false,
+  "allocator_can_return_null": null,
+  "file_durability": null,
+  "extra_ticks_per_gate": 12,
+  "starts": [
+    {
+      "return_requested_at": null,
+      "sends": 2,
+      "active": 1,
+      "flags": 0,
+      "events": [
+        "0x4010008",
+        "timing",
+        "0x4bc41001"
+      ]
+    },
+    {
+      "return_requested_at": "start_reply",
+      "sends": 2,
+      "active": 1,
+      "flags": 2,
+      "events": [
+        "0x4010008",
+        "timing",
+        "0x4bc41001"
+      ]
+    },
+    {
+      "return_requested_at": "movie_event",
+      "sends": 2,
+      "active": 1,
+      "flags": 2,
+      "events": [
+        "0x4010008",
+        "timing",
+        "0x4bc41001"
+      ]
+    },
+    {
+      "return_requested_at": "config_reply",
+      "sends": 2,
+      "active": 1,
+      "flags": 2,
+      "events": [
+        "0x4010008",
+        "timing",
+        "0x4bc41001"
+      ]
+    },
+    {
+      "return_requested_at": "ready",
+      "sends": 2,
+      "active": 1,
+      "flags": 2,
+      "events": [
+        "0x4010008",
+        "timing",
+        "0x4bc41001"
+      ]
+    },
+    {
+      "return_requested_at": "active_reply",
+      "sends": 2,
+      "active": 1,
+      "flags": 2,
+      "events": [
+        "0x4010008",
+        "timing",
+        "0x4bc41001"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "remaining": 1,
+      "helper_at": [],
+      "signal": 1,
+      "ready": true
+    },
+    {
+      "remaining": 2,
+      "helper_at": [],
+      "signal": 1,
+      "ready": true
+    },
+    {
+      "remaining": 3,
+      "helper_at": [],
+      "signal": 1,
+      "ready": true
+    },
+    {
+      "remaining": 4,
+      "helper_at": [],
+      "signal": 1,
+      "ready": true
+    },
+    {
+      "remaining": 5,
+      "helper_at": [],
+      "signal": 1,
+      "ready": true
+    },
+    {
+      "remaining": 6,
+      "helper_at": [],
+      "signal": 1,
+      "ready": true
+    },
+    {
+      "remaining": 7,
+      "helper_at": [
+        5
+      ],
+      "signal": 1,
+      "ready": true
+    },
+    {
+      "remaining": 8,
+      "helper_at": [
+        5
+      ],
+      "signal": 1,
+      "ready": true
+    },
+    {
+      "remaining": 9,
+      "helper_at": [
+        5
+      ],
+      "signal": 1,
+      "ready": true
+    },
+    {
+      "remaining": 10,
+      "helper_at": [
+        5
+      ],
+      "signal": 1,
+      "ready": true
+    },
+    {
+      "remaining": 11,
+      "helper_at": [
+        5
+      ],
+      "signal": 1,
+      "ready": true
+    },
+    {
+      "remaining": 12,
+      "helper_at": [
+        5
+      ],
+      "signal": 1,
+      "ready": true
+    }
+  ],
+  "omitted_helper_returns_match": true,
+  "allocation": [
+    {
+      "null_request": 1,
+      "sizes": [
+        12
+      ],
+      "selector": 2,
+      "method_offset": 8,
+      "direct_return": true,
+      "pc": "0x534ffdd0",
+      "rejected": "Unexpected store 0x0"
+    },
+    {
+      "null_request": 2,
+      "sizes": [
+        12,
+        108
+      ],
+      "selector": 2,
+      "method_offset": 8,
+      "direct_return": true,
+      "pc": "0x536ba6e8",
+      "rejected": "Unexpected store 0x10"
+    }
+  ],
+  "drain": [
+    {
+      "mask": 0,
+      "ready": true,
+      "after_clear": true
+    },
+    {
+      "mask": 1,
+      "ready": false,
+      "retry_argument": 64,
+      "after_clear": true
+    },
+    {
+      "mask": 2,
+      "ready": false,
+      "retry_argument": 64,
+      "after_clear": true
+    },
+    {
+      "mask": 3,
+      "ready": false,
+      "retry_argument": 64,
+      "after_clear": true
+    },
+    {
+      "mask": 4,
+      "ready": false,
+      "retry_argument": 64,
+      "after_clear": true
+    },
+    {
+      "mask": 5,
+      "ready": false,
+      "retry_argument": 64,
+      "after_clear": true
+    },
+    {
+      "mask": 6,
+      "ready": false,
+      "retry_argument": 64,
+      "after_clear": true
+    },
+    {
+      "mask": 7,
+      "ready": false,
+      "retry_argument": 64,
+      "after_clear": true
+    }
+  ],
+  "input_order": [
+    "first_accepted",
+    "available",
+    "accepted",
+    "info_available"
+  ],
+  "replies": [
+    {
+      "inputs": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "lower_call": false,
+      "statuses": [
+        1,
+        1,
+        1
+      ],
+      "inner": 0,
+      "callbacks": [
+        "0x4010009"
+      ]
+    },
+    {
+      "inputs": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "lower_call": false,
+      "statuses": [
+        1,
+        1,
+        1
+      ],
+      "inner": 0,
+      "callbacks": [
+        "0x4010009"
+      ]
+    },
+    {
+      "inputs": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "lower_call": false,
+      "statuses": [
+        1,
+        1,
+        1
+      ],
+      "inner": 0,
+      "callbacks": [
+        "0x4010009"
+      ]
+    },
+    {
+      "inputs": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "lower_call": false,
+      "statuses": [
+        1,
+        1,
+        1
+      ],
+      "inner": 0,
+      "callbacks": [
+        "0x4010009"
+      ]
+    },
+    {
+      "inputs": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "lower_call": true,
+      "statuses": [
+        1,
+        1,
+        1
+      ],
+      "inner": 0,
+      "callbacks": [
+        "0x4010009"
+      ]
+    },
+    {
+      "inputs": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "lower_call": true,
+      "statuses": [
+        1,
+        1,
+        0
+      ],
+      "inner": 0,
+      "callbacks": [
+        "0x4010009"
+      ]
+    },
+    {
+      "inputs": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "lower_call": true,
+      "statuses": [
+        1,
+        0,
+        1
+      ],
+      "inner": 1,
+      "callbacks": [
+        "0x4010009"
+      ]
+    },
+    {
+      "inputs": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "lower_call": true,
+      "statuses": [
+        1,
+        0,
+        0
+      ],
+      "inner": 1,
+      "callbacks": [
+        "0x4010009"
+      ]
+    },
+    {
+      "inputs": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "lower_call": false,
+      "statuses": [
+        0,
+        1,
+        1
+      ],
+      "inner": 0,
+      "callbacks": [
+        "0x4010009"
+      ]
+    },
+    {
+      "inputs": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "lower_call": false,
+      "statuses": [
+        0,
+        1,
+        1
+      ],
+      "inner": 0,
+      "callbacks": [
+        "0x4010009"
+      ]
+    },
+    {
+      "inputs": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "lower_call": false,
+      "statuses": [
+        0,
+        1,
+        1
+      ],
+      "inner": 0,
+      "callbacks": [
+        "0x4010009"
+      ]
+    },
+    {
+      "inputs": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "lower_call": false,
+      "statuses": [
+        0,
+        1,
+        1
+      ],
+      "inner": 0,
+      "callbacks": [
+        "0x4010009"
+      ]
+    },
+    {
+      "inputs": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "lower_call": true,
+      "statuses": [
+        0,
+        1,
+        1
+      ],
+      "inner": 0,
+      "callbacks": [
+        "0x4010009"
+      ]
+    },
+    {
+      "inputs": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "lower_call": true,
+      "statuses": [
+        0,
+        1,
+        0
+      ],
+      "inner": 0,
+      "callbacks": [
+        "0x4010009"
+      ]
+    },
+    {
+      "inputs": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "lower_call": true,
+      "statuses": [
+        0,
+        0,
+        1
+      ],
+      "inner": 1,
+      "callbacks": [
+        "0x4010009"
+      ]
+    },
+    {
+      "inputs": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "lower_call": true,
+      "statuses": [
+        0,
+        0,
+        0
+      ],
+      "inner": 1,
+      "callbacks": [
+        "0x4010009"
+      ]
+    }
+  ]
+}

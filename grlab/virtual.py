@@ -31,9 +31,13 @@ def packed_window(buf, rec, width, height, *, parity=None):
     sw, sh = rec['bayer_fields']
     aw, ah = rec['active_fields']
     x, y = rec['origin_fields']
-    require(rec['format_id'] == 5 and rec['pitch'] == sw*3//2 and
-            len(buf) == rec['pitch']*sh, 'Unexpected 12-bit buffer')
-    require(x%2 == y%2 == 0 and x+aw <= sw and y+ah <= sh, 'Active area')
+    view = memoryview(buf)
+    require(all(type(n) is int for n in (sw, sh, x, y, aw, ah, width, height, rec['pitch']))
+            and min(sw, sh, aw, ah, width, height) > 0 and sw % 2 == aw % 2 == 0
+            and rec['format_id'] == 5 and rec['pitch'] == sw*3//2
+            and view.ndim == view.itemsize == 1 and view.c_contiguous
+            and view.nbytes == rec['pitch']*sh, 'Unexpected 12-bit buffer')
+    require(min(x, y) >= 0 and x%2 == y%2 == 0 and x+aw <= sw and y+ah <= sh, 'Active area')
     pairs = np.frombuffer(buf, dtype='V3').reshape(sh, sw//2)
     small = (width, height) == (1200, 800)
     left, top = (0, 0) if small else crop_origin(aw, ah, width, height)
@@ -158,7 +162,8 @@ def run(path, folder=None):
             require(not np.any(dest == 4095), 'Synthetic margin leaked')
             file = dng(dest)
             if folder:
-                (sub / f'CFA_{i:04d}.dng').write_bytes(file)
+                with (sub / f'CFA_{i:04d}.dng').open('xb') as f:
+                    f.write(file)
             out.update(file)
         match = next(d for d in reference['clips'] if d['size'] == [w, h])
         require(out.hexdigest() == match['sha256'], 'Mismatch with independently generated clip')

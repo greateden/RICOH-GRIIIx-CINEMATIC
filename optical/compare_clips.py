@@ -16,15 +16,15 @@ COUNT = 12
 def measure(path):
     if not path.is_file():
         raise ValueError(f"No file: {path}")
-    path = str(path.resolve())
+    source = ['-protocol_whitelist', 'file', '-f', 'mov', '-i', str(path.resolve())]
     meta = json.loads(subprocess.check_output([
         "ffprobe", "-v", "error", "-select_streams", "v:0",
         "-show_entries", "stream=width,height,r_frame_rate,color_range,pix_fmt",
-        "-of", "json", path]))["streams"][0]
+        "-of", "json", *source]))["streams"][0]
     if (meta["width"], meta["height"]) != (WIDTH, HEIGHT):
         raise ValueError("Use 1920 by 1080 originals in landscape orientation.")
     frames = subprocess.check_output([
-        "ffmpeg","-nostdin","-v","error","-noautorotate","-i",path,
+        "ffmpeg","-nostdin","-v","error","-xerror","-noautorotate",*source,
         "-map","0:v:0","-an","-vf","trim=start=1:end=4,setpts=PTS-STARTPTS,fps=4",
         "-frames:v",str(COUNT),"-pix_fmt","yuv444p","-f","rawvideo","pipe:1"])
     if len(frames) != COUNT*3*HEIGHT*WIDTH:

@@ -1,0 +1,867 @@
+{
+  "camera_tested": false,
+  "queue_order_measured": false,
+  "new_record_command": false,
+  "quiet_updates": 3,
+  "max_updates_after_inputs": 4,
+  "returns": [
+    {
+      "gate": "start_reply",
+      "changes": [
+        [
+          1,
+          576
+        ],
+        [
+          2,
+          576
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "returned": {
+        "selector": 6,
+        "map_id": 4,
+        "movie": 0,
+        "change": 0,
+        "flags": 64,
+        "pending": 0,
+        "phase": 0,
+        "active": 0,
+        "movie_event": 0
+      },
+      "cases": [
+        {
+          "mode": false,
+          "event": false,
+          "deliver": false,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 6,
+            "map_id": 4,
+            "movie": 0,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 0,
+            "active": 0,
+            "movie_event": 0
+          }
+        },
+        {
+          "mode": false,
+          "event": false,
+          "deliver": true,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 6,
+            "map_id": 4,
+            "movie": 0,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 0,
+            "active": 0,
+            "movie_event": 0
+          }
+        },
+        {
+          "mode": false,
+          "event": true,
+          "deliver": false,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 6,
+            "map_id": 4,
+            "movie": 0,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 0,
+            "active": 0,
+            "movie_event": 1
+          }
+        },
+        {
+          "mode": false,
+          "event": true,
+          "deliver": true,
+          "updates": 1,
+          "sent": [
+            "0x4b441002"
+          ],
+          "callbacks": [],
+          "final": {
+            "selector": 6,
+            "map_id": 4,
+            "movie": 0,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 0,
+            "active": 0,
+            "movie_event": 1
+          }
+        },
+        {
+          "mode": true,
+          "event": false,
+          "deliver": false,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 1,
+            "map_id": 3,
+            "movie": 1,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 0,
+            "active": 0,
+            "movie_event": 0
+          }
+        },
+        {
+          "mode": true,
+          "event": false,
+          "deliver": true,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 1,
+            "map_id": 3,
+            "movie": 1,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 0,
+            "active": 0,
+            "movie_event": 0
+          }
+        },
+        {
+          "mode": true,
+          "event": true,
+          "deliver": false,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 1,
+            "map_id": 3,
+            "movie": 1,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 0,
+            "active": 0,
+            "movie_event": 1
+          }
+        },
+        {
+          "mode": true,
+          "event": true,
+          "deliver": true,
+          "updates": 1,
+          "sent": [
+            "0x4b441002"
+          ],
+          "callbacks": [],
+          "final": {
+            "selector": 1,
+            "map_id": 3,
+            "movie": 1,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 0,
+            "active": 0,
+            "movie_event": 1
+          }
+        }
+      ]
+    },
+    {
+      "gate": "movie_event",
+      "changes": [
+        [
+          1,
+          576
+        ],
+        [
+          2,
+          576
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "returned": {
+        "selector": 6,
+        "map_id": 4,
+        "movie": 0,
+        "change": 0,
+        "flags": 64,
+        "pending": 0,
+        "phase": 0,
+        "active": 0,
+        "movie_event": 0
+      },
+      "cases": [
+        {
+          "mode": false,
+          "event": false,
+          "deliver": null,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 6,
+            "map_id": 4,
+            "movie": 0,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 0,
+            "active": 0,
+            "movie_event": 0
+          }
+        },
+        {
+          "mode": false,
+          "event": true,
+          "deliver": null,
+          "updates": 1,
+          "sent": [
+            "0x4b441002"
+          ],
+          "callbacks": [],
+          "final": {
+            "selector": 6,
+            "map_id": 4,
+            "movie": 0,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 0,
+            "active": 0,
+            "movie_event": 1
+          }
+        },
+        {
+          "mode": true,
+          "event": false,
+          "deliver": null,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 1,
+            "map_id": 3,
+            "movie": 1,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 0,
+            "active": 0,
+            "movie_event": 0
+          }
+        },
+        {
+          "mode": true,
+          "event": true,
+          "deliver": null,
+          "updates": 1,
+          "sent": [
+            "0x4b441002"
+          ],
+          "callbacks": [],
+          "final": {
+            "selector": 1,
+            "map_id": 3,
+            "movie": 1,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 0,
+            "active": 0,
+            "movie_event": 1
+          }
+        }
+      ]
+    },
+    {
+      "gate": "config_reply",
+      "changes": [
+        [
+          1,
+          576
+        ],
+        [
+          2,
+          576
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "returned": {
+        "selector": 6,
+        "map_id": 4,
+        "movie": 0,
+        "change": 0,
+        "flags": 64,
+        "pending": 0,
+        "phase": 0,
+        "active": 0,
+        "movie_event": 0
+      },
+      "cases": [
+        {
+          "mode": false,
+          "event": false,
+          "deliver": false,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 6,
+            "map_id": 4,
+            "movie": 0,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 0,
+            "active": 0,
+            "movie_event": 0
+          }
+        },
+        {
+          "mode": false,
+          "event": false,
+          "deliver": true,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 6,
+            "map_id": 4,
+            "movie": 0,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 0,
+            "active": 0,
+            "movie_event": 0
+          }
+        },
+        {
+          "mode": false,
+          "event": true,
+          "deliver": false,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 6,
+            "map_id": 4,
+            "movie": 0,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 0,
+            "active": 0,
+            "movie_event": 1
+          }
+        },
+        {
+          "mode": false,
+          "event": true,
+          "deliver": true,
+          "updates": 3,
+          "sent": [
+            "0x4b441003"
+          ],
+          "callbacks": [],
+          "final": {
+            "selector": 6,
+            "map_id": 4,
+            "movie": 0,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 1,
+            "active": 0,
+            "movie_event": 1
+          }
+        },
+        {
+          "mode": true,
+          "event": false,
+          "deliver": false,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 1,
+            "map_id": 3,
+            "movie": 1,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 0,
+            "active": 0,
+            "movie_event": 0
+          }
+        },
+        {
+          "mode": true,
+          "event": false,
+          "deliver": true,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 1,
+            "map_id": 3,
+            "movie": 1,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 0,
+            "active": 0,
+            "movie_event": 0
+          }
+        },
+        {
+          "mode": true,
+          "event": true,
+          "deliver": false,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 1,
+            "map_id": 3,
+            "movie": 1,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 0,
+            "active": 0,
+            "movie_event": 1
+          }
+        },
+        {
+          "mode": true,
+          "event": true,
+          "deliver": true,
+          "updates": 3,
+          "sent": [
+            "0x4b441003"
+          ],
+          "callbacks": [],
+          "final": {
+            "selector": 1,
+            "map_id": 3,
+            "movie": 1,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 1,
+            "active": 0,
+            "movie_event": 1
+          }
+        }
+      ]
+    },
+    {
+      "gate": "ready",
+      "changes": [
+        [
+          1,
+          576
+        ],
+        [
+          2,
+          576
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "returned": {
+        "selector": 6,
+        "map_id": 4,
+        "movie": 0,
+        "change": 0,
+        "flags": 64,
+        "pending": 0,
+        "phase": 1,
+        "active": 0,
+        "movie_event": 0
+      },
+      "cases": [
+        {
+          "mode": false,
+          "event": false,
+          "deliver": false,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 6,
+            "map_id": 4,
+            "movie": 0,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 1,
+            "active": 0,
+            "movie_event": 0
+          }
+        },
+        {
+          "mode": false,
+          "event": false,
+          "deliver": true,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 6,
+            "map_id": 4,
+            "movie": 0,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 1,
+            "active": 0,
+            "movie_event": 0
+          }
+        },
+        {
+          "mode": false,
+          "event": true,
+          "deliver": false,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 6,
+            "map_id": 4,
+            "movie": 0,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 1,
+            "active": 0,
+            "movie_event": 1
+          }
+        },
+        {
+          "mode": false,
+          "event": true,
+          "deliver": true,
+          "updates": 1,
+          "sent": [
+            "0x4b441003"
+          ],
+          "callbacks": [],
+          "final": {
+            "selector": 6,
+            "map_id": 4,
+            "movie": 0,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 1,
+            "active": 0,
+            "movie_event": 1
+          }
+        },
+        {
+          "mode": true,
+          "event": false,
+          "deliver": false,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 1,
+            "map_id": 3,
+            "movie": 1,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 1,
+            "active": 0,
+            "movie_event": 0
+          }
+        },
+        {
+          "mode": true,
+          "event": false,
+          "deliver": true,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 1,
+            "map_id": 3,
+            "movie": 1,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 1,
+            "active": 0,
+            "movie_event": 0
+          }
+        },
+        {
+          "mode": true,
+          "event": true,
+          "deliver": false,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 1,
+            "map_id": 3,
+            "movie": 1,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 1,
+            "active": 0,
+            "movie_event": 1
+          }
+        },
+        {
+          "mode": true,
+          "event": true,
+          "deliver": true,
+          "updates": 1,
+          "sent": [
+            "0x4b441003"
+          ],
+          "callbacks": [],
+          "final": {
+            "selector": 1,
+            "map_id": 3,
+            "movie": 1,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 1,
+            "active": 0,
+            "movie_event": 1
+          }
+        }
+      ]
+    },
+    {
+      "gate": "active_reply",
+      "changes": [
+        [
+          1,
+          576
+        ],
+        [
+          2,
+          576
+        ],
+        [
+          0,
+          64
+        ]
+      ],
+      "returned": {
+        "selector": 6,
+        "map_id": 4,
+        "movie": 0,
+        "change": 0,
+        "flags": 64,
+        "pending": 0,
+        "phase": 1,
+        "active": 0,
+        "movie_event": 0
+      },
+      "cases": [
+        {
+          "mode": false,
+          "event": false,
+          "deliver": false,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 6,
+            "map_id": 4,
+            "movie": 0,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 1,
+            "active": 0,
+            "movie_event": 0
+          }
+        },
+        {
+          "mode": false,
+          "event": false,
+          "deliver": true,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 6,
+            "map_id": 4,
+            "movie": 0,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 1,
+            "active": 0,
+            "movie_event": 0
+          }
+        },
+        {
+          "mode": false,
+          "event": true,
+          "deliver": false,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 6,
+            "map_id": 4,
+            "movie": 0,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 1,
+            "active": 0,
+            "movie_event": 1
+          }
+        },
+        {
+          "mode": false,
+          "event": true,
+          "deliver": true,
+          "updates": 1,
+          "sent": [],
+          "callbacks": [
+            "0x4010008",
+            "timing",
+            "0x4bc41001"
+          ],
+          "final": {
+            "selector": 6,
+            "map_id": 4,
+            "movie": 0,
+            "change": 0,
+            "flags": 0,
+            "pending": 0,
+            "phase": 1,
+            "active": 1,
+            "movie_event": 1
+          }
+        },
+        {
+          "mode": true,
+          "event": false,
+          "deliver": false,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 1,
+            "map_id": 3,
+            "movie": 1,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 1,
+            "active": 0,
+            "movie_event": 0
+          }
+        },
+        {
+          "mode": true,
+          "event": false,
+          "deliver": true,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 1,
+            "map_id": 3,
+            "movie": 1,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 1,
+            "active": 0,
+            "movie_event": 0
+          }
+        },
+        {
+          "mode": true,
+          "event": true,
+          "deliver": false,
+          "updates": 4,
+          "sent": [],
+          "callbacks": [],
+          "final": {
+            "selector": 1,
+            "map_id": 3,
+            "movie": 1,
+            "change": 0,
+            "flags": 64,
+            "pending": 0,
+            "phase": 1,
+            "active": 0,
+            "movie_event": 1
+          }
+        },
+        {
+          "mode": true,
+          "event": true,
+          "deliver": true,
+          "updates": 1,
+          "sent": [],
+          "callbacks": [
+            "0x4010008",
+            "timing",
+            "0x4bc41001"
+          ],
+          "final": {
+            "selector": 1,
+            "map_id": 3,
+            "movie": 1,
+            "change": 0,
+            "flags": 0,
+            "pending": 0,
+            "phase": 1,
+            "active": 1,
+            "movie_event": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -49,7 +49,9 @@ class CaptureTests(unittest.TestCase):
                            ('target_ms', rows[1]['target_ms']), ('finish_us', 0),
                            ('sequence', 77), ('release_us', 500000), ('slot', 5),
                            ('copy_done_us', 150000), ('status', 'overwritten'),
-                           ('target_ms', 170), ('map', 3), ('capture_us', 145000)]:
+                           ('target_ms', 170), ('map', 3), ('capture_us', 145000),
+                           ('slot', 1.9), ('slot', True), ('acquire_us', -1),
+                           ('sequence', 1.1), ('release_us', 2**64)]:
             with self.subTest(key=key, value=value):
                 bad = [*rows[:2], dict(rows[2], **{key: value}), *rows[3:]]
                 with self.assertRaises(ValueError):
@@ -113,3 +115,26 @@ class CaptureTests(unittest.TestCase):
             self.assertEqual(report['distinct_events'], 1440)
             self.assertTrue(report['source_on_24_grid'])
             self.assertEqual(report['reference_size'], list(SIZE))
+            with events.open('w') as f:
+                f.write('phase,slot,slot\n')
+            result = subprocess.run([sys.executable, '-m', 'grlab.capture', raw, events,
+                                     '--marks', *map(str, MARKS)], capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('duplicate CSV', result.stderr)
+
+    @unittest.skipUnless(importlib.util.find_spec('numpy'), 'NumPy required')
+    def test_dng_crop_bounds_and_ambiguous_fields(self):
+        import numpy as np
+        from struct import pack_into, unpack_from
+        from grlab.bayer import dng
+        raw = dng(np.zeros((8, 12), dtype='u2'))
+        offsets = {unpack_from('<H', raw, p)[0]: p
+                   for p in range(10, 10+12*unpack_from('<H', raw, 8)[0], 12)}
+        for tag, field, value in ((256, 8, 11), (50720, 8, len(raw)),
+                                  (50706, 4, 0), (271, 0, 262)):
+            data = bytearray(raw)
+            pack_into('<I' if field else '<H', data, offsets[tag]+field, value)
+            with self.assertRaises(ValueError):
+                dng_size(data)
+        with self.assertRaises(ValueError):
+            dng_size(raw[:20])

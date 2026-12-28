@@ -1,30 +1,69 @@
 # Continuation brief
 
-Use this checkout as the project record. Work individually and offline on the standard GR IIIx with built-in ND and firmware 1.71. Use GR IV 1.21 only for comparison. Write British English here and report to the user in Traditional Chinese. Keep firmware experiments in memory, never flash a device or build an installable update and keep all of `local/` private.
+**Checkpoint, 28 December 2026. NO-GO for modified-camera tests.** The authoritative record is this working tree, including untracked files. Read the [review](review.md), [recording experiment](experiments.md#stop-close-and-a-second-clip) and [readout table](readouts.md) before choosing the next test. No device has been connected or modified. There is no defensible percentage for safe operation.
 
-Read [AGENTS.md](../AGENTS.md), [README.md](../README.md) and [the experiment index](experiments.md). Start with `git status --short`. Preserve edits, untracked work, source archives, samples and earlier evidence. With the private inputs present, run `python3 run.py check` and `python3 run.py replay` before changing experiments. Compare new work against the existing evidence. Without those inputs, use saved JSON, host tests and any authorised camera measurements.
+## Self-contained continuation prompt
 
-## Handover without chat history
+```text
+Continue in /Users/liyitian/Projects/gr3x-video on the standard GR IIIx
+with built-in ND and firmware 1.71. Use GR IV 1.21 for comparison only.
+Work alone. Use British English in the repository and Traditional Chinese
+in chat. Read AGENTS.md, README.md, docs/readouts.md, docs/experiments.md,
+docs/review.md and docs/CODEX_PROMPT.md. Check git status --short --branch.
+Preserve all local edits, untracked files, earlier evidence and private
+local/ inputs. Run python3 run.py check and python3 run.py replay before
+changing experiments. Save new observations separately.
 
-Use the working tree, including untracked files. The local follow-up may be ahead of the published repository. See [the sensor experiment](experiments.md#sensor-selection-and-storage) and [the crop limits](experiments.md#square-and-widescreen-limits). The priority is 24.000 Hz. Keep interlacing closed. Treat 16-bit words as a storage case only. If the five-hour quota approaches 1%, pause, record the last completed test and give the user a self-contained continuation prompt.
+Keep firmware experiments in host RAM. Never connect to or change a camera,
+flash, create an installable image, disable protections, publish, push or
+commit. Work offline unless the owner explicitly authorises a public update
+check. Never share local/ or firmware contents. Keep continuous 14-bit,
+exact 24 Hz RAW and higher resolutions on hold. The 48i study is closed.
+Keep 1200x800 before 1080x1080 and Full HD as a stress control only.
 
-## Resume here
+Resume with the first unresolved offline test below. Preserve ordinary
+preview until a deliberate record press. Do not infer cancellation, file
+durability or resource release from final callbacks or empty lists.
+Preserve factory warning, battery, temperature, shutdown and watchdog
+behaviour. Keep the colour, manual exposure and movie ND regressions.
+Record assumptions, injected conditions, counterexamples and evidence in
+docs/experiments.md. Update the review and this checkpoint. Run the whole
+test suite, check, replay and git diff --check. Report RAM replay, host
+results and camera evidence separately. Retain NO-GO until the evidence
+gaps in docs/review.md are resolved. Do not estimate a safety percentage
+from offline passes. If the quota is close to exhaustion, save the current
+state and supply a new self-contained prompt.
+```
 
-**Checkpoint, 28 December 2026.** All 102 tests, `python3 run.py check`, `python3 run.py replay` and `git diff --check` passed. The outputs of `python3 run.py recording`, `python3 run.py recorder --pixels` and `python3 -m grlab.continuity --format5` matched the saved JSON. Keep the return probe's permitted instruction ranges local to that test. Restoring them in the shared transition broke the earlier UHD control. The correction passed the full suite. New observations are in `evidence/standby.json`, `evidence/still-event.json` and `evidence/demand.json`. Preserve the untracked files.
+## What is already established
 
-Use the [readout names](readouts.md) alongside the numeric IDs. No camera has been modified or tested. The [on-demand host recorder](experiments.md#recording-on-demand) makes no idle submissions. Six format 5 replays matched the earlier evidence after the 1200×800 optimisation. Each verified 2880 synthetic records. The ordinary 24p path still uses map 3.
+- [Two clips](../evidence/restart-bound.json) share a RAM context. The event loop settles +1888 and mask 0x200 at +1832 in both directions. Preserve [standby](../evidence/standby.json) as the earlier manual-clear counterexample. Keep the extra permitted instruction ranges local to the return probe.
+- [Three service dispatches](../evidence/contents-bound.json) identify 0x74002, 0x10002 and 0x1000c. The older injected 0x72004 shares the first mask. Keep both historical JSON files without the `-bound` suffix. [Sixteen controls](../evidence/lifecycle.json) all reach 0x4010009, including failed close. A pending return can still be followed by activation at five different gates.
+- [Immediate return](../evidence/cancel.json) leaves the record bit 0x40 set at all five gates. In one supplied schedule, a late 0x4010024 and movie event activate the clip on 6/4 even with flags 0 and no second record command. All 36 schedules are refused as idle by the revised host. The physical event order remains unknown.
+- [Pool cases](../evidence/pool.json) bind selector 2 to a real allocation method. The supplied lower results determine whether 12 and 108 byte requests return null. Two guarded stores fail in the null controls. The release list can already be empty before a failed lower release. The service calls, memory pressure, protection handling and real order of releases remain unknown.
+- [Host tests](../tests/test_lifecycle.py) use two separate files per route and nominal 24000/1001 timestamps. Each requires drain, independent output checks, six positive notices, safe ordinary 6/4 view and a fresh press. The timing workloads retain an explicit synthetic clock and supply their output receipts. The [host benchmarks](experiments.md#work-per-record-and-camera-temperature) say nothing about camera power or temperature.
+- The full suite passed 157 tests with no skips. The integrity check and original replay passed. The [verification record](review.md#verification-record) gives additional checks. Reuse them unless a dependency or input changes. The last public update check ended at 13:40 UTC on 28 December 2026.
 
-**First offline test.** Use `grlab/standby.py` and `evidence/standby.json`. Establish the normal stop, file-close acknowledgement and return to ordinary Live View before a second clip. Trace the writers of context +1888 and mask 0x200 at +1832. Both remain set after the replay restores the preview selector. Do not supply a manual reset as evidence of readiness. Direct recording from ordinary view fails. Defer the existing mode request until a record press, await the real hand-off and avoid extra idle copies, polling and allocation. Test rapid cancellation, delayed replies, stalls and warnings. Never bypass safety checks or restart automatically. Measure startup latency and sustained work separately. Prefer an existing shortcut only when side effects and error handling are preserved. Compare optimisations against the saved inputs and byte outputs.
+## First unresolved offline test
 
-The owner reports high GR Kit power use. Keep it as a hypothesis and a separate baseline. For actual measurements use only the [stock comparison](experiments.md#work-per-record-and-camera-temperature). Keep the faster preview clock in mind. Do not infer thermal duration from host time.
+1. Identify **the producer and lifetime of event +1334** and the queue association of 0x4010024. Can a queued movie event outlive the ordinary-view transition, or is it discarded before delivery? Use [cancel](../grlab/cancel.py) and [lifecycle](../grlab/lifecycle.py) as opposing orders. Do not repeat the supplied schedules as evidence of a real race. Require a traceable cancellation acknowledgement and no outstanding active request. Do not clear fields manually, assign a timeout from event counts or assume a physical button mapping.
+2. If that needs an unobserved queue producer, record the exact missing input. Continue with [finish](../grlab/finish.py) and [contents](../grlab/contents.py). Establish whether the file identifier and actual lower write, flush, close and catalogue results can be correlated through both clips and the alternate dispatch. Preserve stale, reordered, failed and unavailable controls. Stop at unmodelled device or RTOS services.
+3. For [allocation and release](experiments.md#allocation-and-release), identify which real completion path owns and releases the two objects. The current probe invokes release explicitly and stops at failed diagnostics. Check for outstanding work at stop. The descriptor extent is no free-space budget. Never omit the helper, checks or factory protections.
+4. If new independent stock traces exist, inspect them privately. Keep measured timestamps and physical effects separate from injected schedules. No camera work is authorised by this brief.
 
-## Choose the first unresolved test
+## Recheck after changes
 
-1. Look for new original captures or measured event traces. Use the [ordinary optical test](experiments.md#ordinary-camera-test) for unmodified camera footage. Compare the same-viewpoint still and all four projected edges. Use the [instrumented test](experiments.md#instrumented-camera-test) only with real counters and slot times. Report gaps, repeats, unreadable codes, pending writes and the worst rolling minute separately. Never invent missing events.
-2. For RAW at exact 24 Hz, check map 4 or 16 retention on any new recording trace and try 1200×800 first. The replay still gives map 3. Focus on the 1080×1080 crop before movie margins. Resolve physical row order, payload byte order, cache ownership and slot generation. Exercise the exposure-driven writer with a measured lease and stall trace if available. Require 1440 distinct consecutive exposures in every complete minute. The [2959-line model](experiments.md#complete-60-s-intervals) fails this count despite zero writer loss. Look for a measured clock or timing finer than whole lines before repeating it. Full HD is a stress test. Do not introduce larger square modes or target full-resolution recording.
-3. For 14 bits, start from [the later still event](experiments.md#two-transfer-banks-and-the-later-still-event), `grlab/still_event.py` and `evidence/still-event.json`. The two requests cover 405 and 404 rows of one descriptor. Injecting the caller twice returns success twice without new pixels. Trace `0x5379d3b8` and `0x5379d464` to the producer and the signals for masks 256 and 32. Check for a second independently completed exposure without a new setup. Check the pre-packing source and actual row timing. Tie any precision claim to matched dark and stepped flat-field captures. Avoid repeating the halfword sweep without changed evidence.
-4. For compressed 16∶9 at 24 Hz, prioritise a real change to the vertical readout of an existing wide mode. Check the clock branch, sensor period and delivered rows before pursuing ISP margins. The shortened sync 22 replay tests only feedback arithmetic. Compare 2304×1296, 2464×1386 and 2560×1440 against the [line budgets](experiments.md#compressed-video-and-field-timing). Trace the independent block count, plane allocation, codec index and emitted stream. Reopen 3072×1728 or 3840×2160 if a materially faster wide readout emerges. The user has closed the interlaced route because [48i offers no extra resolution](experiments.md#decision-on-48i). Keep standard and GR-Log v2 separate.
+```sh
+python3 run.py restart
+python3 run.py contents
+python3 run.py lifecycle
+python3 run.py cancel
+python3 run.py pool
+python3 -m unittest discover -s tests -v
+python3 run.py check
+python3 run.py replay
+git diff --check
+git status --short --branch
+```
 
-## Verify and leave a record
-
-Use `python3 run.py standby`, `python3 run.py still-event` and `python3 -m grlab.demand --bench` for the latest work. Reuse the depth and drive evidence unless inputs change. Use `python3 run.py recorder` for the slot and complete-minute tests or `python3 -m grlab.capacity --card 57` for the writer model. Both accept `--pixels` with NumPy. Run `python3 -m unittest discover -s tests -v` and `git diff --check`. Keep Cinema Yellow and Green, GR-Log v2, manual movie exposure and movie ND regressions passing. Record versions, settings, negative controls and remaining uncertainties in [the experiment index](experiments.md). Use fresh evidence names. Keep firmware observations, simulations and physical measurements separate. End with what is safe to test on the stock camera and which observation would change the decision.
+The safety test compares the five RAM reports with their saved JSON in a child process. Without the private inputs, report what was skipped. Inspect untracked files separately because `git diff --check` covers tracked edits only.

@@ -1,0 +1,636 @@
+{
+  "camera_tested": false,
+  "actual_files_closed": null,
+  "measured_latency_ms": null,
+  "ordinary": {
+    "view": [
+      6,
+      4
+    ],
+    "clips": [
+      {
+        "mode": [
+          [
+            1,
+            512
+          ],
+          [
+            2,
+            512
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "group": 12,
+        "messages": [
+          "0x4b441002",
+          "0x4b441003"
+        ],
+        "config": [
+          1920,
+          1080,
+          2048,
+          1126,
+          2000,
+          1126
+        ],
+        "rate_code": 4,
+        "active": [
+          "0x4010008",
+          "timing",
+          "0x4bc41001"
+        ],
+        "stop_request": "0x4b441004",
+        "first": [
+          "0x30a1002",
+          "0x2c480802",
+          "0x4010026"
+        ],
+        "media": {
+          "waits": [
+            524288,
+            2,
+            32
+          ],
+          "requested_replies": [
+            "0x72004",
+            "0x10002",
+            "0x1000c"
+          ],
+          "resumed": true,
+          "inner_return": 1,
+          "media_reply": "0x80000a",
+          "service_wait": 262144
+        },
+        "last": [
+          "0x30a1007",
+          "0x2c480806",
+          "0x4010027"
+        ],
+        "stopped": [
+          "0x4010009"
+        ],
+        "return": [
+          [
+            1,
+            512
+          ],
+          [
+            2,
+            512
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "mode": [
+          [
+            1,
+            512
+          ],
+          [
+            2,
+            512
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "group": 12,
+        "messages": [
+          "0x4b441002",
+          "0x4b441003"
+        ],
+        "config": [
+          1920,
+          1080,
+          2048,
+          1126,
+          2000,
+          1126
+        ],
+        "rate_code": 4,
+        "active": [
+          "0x4010008",
+          "timing",
+          "0x4bc41001"
+        ],
+        "stop_request": "0x4b441004",
+        "first": [
+          "0x30a1002",
+          "0x2c480802",
+          "0x4010026"
+        ],
+        "media": {
+          "waits": [
+            524288,
+            2,
+            32
+          ],
+          "requested_replies": [
+            "0x72004",
+            "0x10002",
+            "0x1000c"
+          ],
+          "resumed": true,
+          "inner_return": 1,
+          "media_reply": "0x80000a",
+          "service_wait": 262144
+        },
+        "last": [
+          "0x30a1007",
+          "0x2c480806",
+          "0x4010027"
+        ],
+        "stopped": [
+          "0x4010009"
+        ],
+        "return": [
+          [
+            1,
+            512
+          ],
+          [
+            2,
+            512
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "controls": {
+      "return_accepted_while_active": true,
+      "last_only": [
+        "timing",
+        "0x4bc41001"
+      ],
+      "last_only_flags": 256,
+      "reversed_pair": [
+        "0x4010009"
+      ],
+      "stale_pair": [
+        "0x4010009"
+      ],
+      "duplicate_argument_one_flags": 384,
+      "media_before_stop": 0
+    },
+    "delays": {
+      "drain_gates": [
+        {
+          "offset": 1252,
+          "ready": false,
+          "retry_argument": 64
+        },
+        {
+          "offset": 1448,
+          "ready": false,
+          "retry_argument": 64
+        },
+        {
+          "offset": 1658,
+          "ready": false,
+          "retry_argument": 64
+        }
+      ],
+      "first_only_ticks": 4,
+      "cases": {
+        "first_missing": {
+          "waits": [
+            524288
+          ],
+          "requested_replies": [
+            "0x72004"
+          ],
+          "resumed": false,
+          "media_reply": null,
+          "callbacks": [],
+          "active": 1
+        },
+        "close_missing": {
+          "waits": [
+            524288,
+            2
+          ],
+          "requested_replies": [
+            "0x72004",
+            "0x10002"
+          ],
+          "resumed": false,
+          "media_reply": null,
+          "callbacks": [],
+          "active": 1
+        },
+        "last_missing": {
+          "waits": [
+            524288,
+            2,
+            32
+          ],
+          "requested_replies": [
+            "0x72004",
+            "0x10002",
+            "0x1000c"
+          ],
+          "resumed": false,
+          "inner_return": 1,
+          "media_reply": null,
+          "callbacks": [],
+          "active": 1
+        },
+        "service_missing": {
+          "waits": [
+            524288,
+            2,
+            32
+          ],
+          "requested_replies": [
+            "0x72004",
+            "0x10002",
+            "0x1000c"
+          ],
+          "resumed": false,
+          "inner_return": 1,
+          "media_reply": "0x80000a",
+          "service_wait": 262144,
+          "callbacks": [],
+          "active": 1
+        },
+        "close_status_one": {
+          "waits": [
+            524288,
+            2,
+            32
+          ],
+          "requested_replies": [
+            "0x72004",
+            "0x10002",
+            "0x1000c"
+          ],
+          "resumed": true,
+          "inner_return": 0,
+          "media_reply": "0x80000a",
+          "service_wait": 262144,
+          "callbacks": [
+            "0x4010009"
+          ],
+          "active": 0
+        },
+        "alternate_dispatch": {
+          "waits": [],
+          "requested_replies": [],
+          "resumed": true,
+          "media_reply": "0x80000a",
+          "service_wait": 262144,
+          "callbacks": [
+            "0x4010009"
+          ],
+          "active": 0
+        }
+      }
+    }
+  },
+  "log_v2_clips_match": true,
+  "fixed": [
+    {
+      "view": [
+        38,
+        4
+      ],
+      "clips": [
+        {
+          "mode": [
+            [
+              1,
+              512
+            ],
+            [
+              2,
+              512
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "group": 12,
+          "messages": [
+            "0x4b441002",
+            "0x4b441003"
+          ],
+          "config": [
+            1920,
+            1080,
+            2048,
+            1126,
+            2000,
+            1126
+          ],
+          "rate_code": 4,
+          "active": [
+            "0x4010008",
+            "timing",
+            "0x4bc41001"
+          ],
+          "stop_request": "0x4b441004",
+          "first": [
+            "0x30a1002",
+            "0x2c480802",
+            "0x4010026"
+          ],
+          "media": {
+            "waits": [
+              524288,
+              2,
+              32
+            ],
+            "requested_replies": [
+              "0x72004",
+              "0x10002",
+              "0x1000c"
+            ],
+            "resumed": true,
+            "inner_return": 1,
+            "media_reply": "0x80000a",
+            "service_wait": 262144
+          },
+          "last": [
+            "0x30a1007",
+            "0x2c480806",
+            "0x4010027"
+          ],
+          "stopped": [
+            "0x4010009"
+          ],
+          "return": [
+            [
+              1,
+              512
+            ],
+            [
+              2,
+              512
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "mode": [
+            [
+              1,
+              512
+            ],
+            [
+              2,
+              512
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "group": 12,
+          "messages": [
+            "0x4b441002",
+            "0x4b441003"
+          ],
+          "config": [
+            1920,
+            1080,
+            2048,
+            1126,
+            2000,
+            1126
+          ],
+          "rate_code": 4,
+          "active": [
+            "0x4010008",
+            "timing",
+            "0x4bc41001"
+          ],
+          "stop_request": "0x4b441004",
+          "first": [
+            "0x30a1002",
+            "0x2c480802",
+            "0x4010026"
+          ],
+          "media": {
+            "waits": [
+              524288,
+              2,
+              32
+            ],
+            "requested_replies": [
+              "0x72004",
+              "0x10002",
+              "0x1000c"
+            ],
+            "resumed": true,
+            "inner_return": 1,
+            "media_reply": "0x80000a",
+            "service_wait": 262144
+          },
+          "last": [
+            "0x30a1007",
+            "0x2c480806",
+            "0x4010027"
+          ],
+          "stopped": [
+            "0x4010009"
+          ],
+          "return": [
+            [
+              1,
+              512
+            ],
+            [
+              2,
+              512
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "view": [
+        36,
+        16
+      ],
+      "clips": [
+        {
+          "mode": [
+            [
+              1,
+              512
+            ],
+            [
+              2,
+              512
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "group": 12,
+          "messages": [
+            "0x4b441002",
+            "0x4b441003"
+          ],
+          "config": [
+            1920,
+            1080,
+            2048,
+            1126,
+            2000,
+            1126
+          ],
+          "rate_code": 4,
+          "active": [
+            "0x4010008",
+            "timing",
+            "0x4bc41001"
+          ],
+          "stop_request": "0x4b441004",
+          "first": [
+            "0x30a1002",
+            "0x2c480802",
+            "0x4010026"
+          ],
+          "media": {
+            "waits": [
+              524288,
+              2,
+              32
+            ],
+            "requested_replies": [
+              "0x72004",
+              "0x10002",
+              "0x1000c"
+            ],
+            "resumed": true,
+            "inner_return": 1,
+            "media_reply": "0x80000a",
+            "service_wait": 262144
+          },
+          "last": [
+            "0x30a1007",
+            "0x2c480806",
+            "0x4010027"
+          ],
+          "stopped": [
+            "0x4010009"
+          ],
+          "return": [
+            [
+              1,
+              512
+            ],
+            [
+              2,
+              512
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "mode": [
+            [
+              1,
+              512
+            ],
+            [
+              2,
+              512
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "group": 12,
+          "messages": [
+            "0x4b441002",
+            "0x4b441003"
+          ],
+          "config": [
+            1920,
+            1080,
+            2048,
+            1126,
+            2000,
+            1126
+          ],
+          "rate_code": 4,
+          "active": [
+            "0x4010008",
+            "timing",
+            "0x4bc41001"
+          ],
+          "stop_request": "0x4b441004",
+          "first": [
+            "0x30a1002",
+            "0x2c480802",
+            "0x4010026"
+          ],
+          "media": {
+            "waits": [
+              524288,
+              2,
+              32
+            ],
+            "requested_replies": [
+              "0x72004",
+              "0x10002",
+              "0x1000c"
+            ],
+            "resumed": true,
+            "inner_return": 1,
+            "media_reply": "0x80000a",
+            "service_wait": 262144
+          },
+          "last": [
+            "0x30a1007",
+            "0x2c480806",
+            "0x4010027"
+          ],
+          "stopped": [
+            "0x4010009"
+          ],
+          "return": [
+            [
+              1,
+              512
+            ],
+            [
+              2,
+              512
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

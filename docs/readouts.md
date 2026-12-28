@@ -64,7 +64,9 @@ The first three names come from the [still selector](experiments.md#sensor-selec
 | 118, 129 | `ENABLE_SELECT_CIS_BIT`, `CAPTURE_VIEW_BAYER_ON_STILL_MODE` | Still depth choice and use of a view object in still setup. |
 | Still context +83 | View branch | With the flag set a view request replaces the initial still drive. |
 | Still state +2411 | Setup skip | Can suppress a new drive request while leaving a timing lookup. |
-| Movie context +1832 | Pending commands | Masks 1, 2 and 64 appear on entry, return and recording requests. |
+| Movie context +1832 | Pending commands | Masks 1, 2 and 64 request entry, return and recording. The event loop clears 0x200 on settling. The stop replies set 0x80 and 0x100 independently. |
+| Movie context +1888 | Mode change in progress | Halfword 1 → 2 → 0 across two visits to the [event loop tail](experiments.md#stop-close-and-a-second-clip). No time unit is inferred. |
+| Media +4596 | Service signals | Masks 524288, 2 and 32 correspond to replies 0x74002, 0x10002 and 0x1000c on the bound route. The first mask also accepts 0x72004. Check the sender, clip and status separately. |
 | Event +1334 | Movie event | A separate input to the configuration gate. |
 | Input slot | Borrowed Bayer buffer | Four rotating bindings. Reuse can give the same pointer and slot number. |
 | Output buffer | Private recording copy | Eight buffers in the host model. The camera's available RAM is unknown. |

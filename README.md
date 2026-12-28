@@ -7,6 +7,8 @@
 
 **Licence.** The authors reserve their rights in the original research and code. The two upstream projects retain their [MIT terms](NOTICE). See [LICENSE](LICENSE) for the scope of each.
 
+**28 December 2026 · NO-GO for modified-camera tests.** All 16 [media-service input combinations](evidence/lifecycle.json) reached the same stop notification. Only one gave three successful statuses. The [safety review](docs/review.md) lists the evidence required before reconsideration. Current work covers recording, return to preview and failure handling. The resolution, continuous 14-bit and exact 24 Hz studies below are on hold.
+
 ## UHD and Bayer RAW
 
 Can the GR IIIx with built-in ND record native UHD or 24p Bayer RAW using its existing readouts? We tested parts of the firmware in memory and used synthetic frames to model recording. **There are no camera recordings.**
@@ -27,6 +29,8 @@ The movie fields request 24000/1001. Changing the target to 24/1 and the base to
 
 **Power and heat.** The [on-demand recorder](docs/experiments.md#recording-on-demand) leaves ordinary preview alone in the host model. After a press it waits for the existing mode change. The faster 1200×800 copy preserves every tested byte. The standard 24p map 3 copy remains unchanged. Neither camera power nor thermal duration has been measured. The [later still event](docs/experiments.md#two-transfer-banks-and-the-later-still-event) can report success twice without any new pixels.
 
+**Stop and restart.** The [two-clip replay](docs/experiments.md#stop-close-and-a-second-clip) settles the mode fields in the same RAM context. In a separate [early return](docs/experiments.md#return-during-start), a supplied late reply and movie event can activate recording while the selector still indicates ordinary view. The normal stop notification also occurs when the lower close call fails or never runs. There is no deployable recorder, measured failure rate or evidence of safe recovery.
+
 ## Continue with Codex
 
 Open the same working tree, including the new evidence and tests. Paste this prompt into Codex.
@@ -35,10 +39,11 @@ Open the same working tree, including the new evidence and tests. Paste this pro
 Continue the offline GR IIIx 1.71 study without relying on chat memory.
 Read AGENTS.md, README.md, docs/readouts.md, docs/experiments.md and
 docs/CODEX_PROMPT.md. Check git status and preserve all work including
-untracked files. Follow the brief's next unresolved stop and restart test.
+untracked files. Read docs/review.md and follow the brief's next offline test.
 Keep ordinary preview until a record press. Reuse existing paths, preserve
-thermal protection and test each optimisation. Continue the 14-bit producer
-trace and the 24 Hz map 3 recorder. The 48i resolution study is closed. Use 24p.
+all factory protections and test each optimisation. Prioritise stop, close,
+power and safety review. Defer continuous 14-bit, exact 24 Hz RAW and
+higher resolutions until requested. The 48i resolution study is closed.
 Keep local/ private, use RAM only for firmware experiments and never flash
 or publish. Record results and counterexamples in docs/experiments.md.
 Run the relevant checks and report in Traditional Chinese, separating
@@ -57,6 +62,7 @@ python3 run.py csv --card 50
 python3 run.py limits --card 57
 python3 -m grlab.continuity
 python3 -m grlab.demand --bench
+python3 -m grlab.load --bench
 python3 -m grlab.capacity --card 57
 python3 -m unittest discover -s tests -p test_limits.py
 python3 -m unittest discover -s tests -p test_feasibility.py
@@ -75,6 +81,11 @@ python3 run.py sensor
 python3 run.py drive-order
 python3 run.py still-event
 python3 run.py standby
+python3 run.py restart
+python3 run.py contents
+python3 run.py lifecycle
+python3 run.py cancel
+python3 run.py pool
 python3 run.py recorder
 python3 -m unittest discover -s tests -v
 ```
