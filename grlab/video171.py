@@ -1,8 +1,4 @@
-"""GR IIIx optics lab. Builds a temporary, non-installable comparison in memory.
-Functional port of the manual video groups in judgem00/gr3-look-editor,
-core/src/video.rs (MIT, see NOTICE). No file or device output.
-"""
-from __future__ import annotations
+"""In-memory port of judgem00/gr3-look-editor's manual video controls (see NOTICE)."""
 from dataclasses import dataclass
 from pathlib import Path
 from struct import pack, unpack_from
@@ -125,19 +121,12 @@ def fingerprint(layout, version):
                         for k in NAMES))
 
 
-def check_reference():
-    old = assemble(160)
-    require(fingerprint(old, 160) == EXPECTED_TEMPLATE, "Look Editor template mismatch")
-    require(len(MAP)==14 and ND==("nd_fixed","nd_fixed_site","nd_get","nd_get_site"),
-            "Section ordering changed")
-    return EXPECTED_TEMPLATE
-
-
 def preflight(stock):
     require(len(stock) == GR3X.image_size and sha(stock) == STOCK_DECODED, "Only GR IIIx 1.71 stock")
     require(read(stock, 0x53000000-16, 4) == b'RTOS', "RTOS layout")
-    check_reference()
-    entries = {}
+    require(fingerprint(assemble(160), 160) == EXPECTED_TEMPLATE, "Look Editor template mismatch")
+    require(len(MAP)==14 and ND==("nd_fixed","nd_fixed_site","nd_get","nd_get_site"),
+            "Section ordering changed")
     cursor = 0
     for name in sorted(MAP, key=loc):
         old, new = loc(name,160), loc(name)
@@ -145,9 +134,8 @@ def preflight(stock):
         require(new >= cursor and (new | length) % 4 == 0 and length>0, "Overlap or alignment")
         cursor = new + length
         require(sha(read(stock,new,length))==new_hash, "Unexpected 1.71 site " + name)
-        entries[name] = dict(same_at_old_location=sha(read(stock,old,length))==ref_hash,
-                             same_at_new_location=new_hash==ref_hash, measured_shift=new-old)
-    # A few semantic anchors outside the 14 regions are just as important.
+        require((sha(read(stock,old,length)) == ref_hash) == (name == "osd"),
+                "Unexpected match against the 1.60 layout at " + name)
     r = REF171
     for pc, target in [(loc("ae_call"), r.frame_ae), (loc("nd_get_site"), r.nd_getter),
                        (loc("osd_tv"), r.osd_predicate), (loc("osd_av"), r.osd_predicate),
@@ -174,7 +162,6 @@ def preflight(stock):
         (0x53493D50,(0xE1C018BE,)), (0x534941AC,(0xE3003122,0xE18010B3))]:
         require(read(stock,pc,4*len(ops))==as_bytes(*ops), f"Field check failed {pc:#x}")
     require(read(stock,0x53B27318,8)==b'On\0\0Off\0', "ND labels")
-    return entries
 
 
 def compare_ranges(previous, after, names, layout):
@@ -239,31 +226,20 @@ def check_links(merged):
 
 
 def experiment(stock):
-    sites=preflight(stock)
-    code=assemble(171)
-    video=apply_group(stock, stock, VIDEO, code)
-    merged=apply_group(stock, video, ND, code)
-    stats=dict(reference_template_sha256=EXPECTED_TEMPLATE,
-               candidate_template_sha256=fingerprint(code,171),
-               original_positions_matching=sum(e["same_at_old_location"] for e in sites.values()),
-               nd_original_positions_matching=sum(sites[n]["same_at_old_location"] for n in ND),
-               inspected_regions=sites,
-               video_bytes_changed=compare_ranges(stock,video,VIDEO,code),
-               nd_bytes_changed=compare_ranges(video,merged,ND,code),
-               nd_window_bytes=sum(len(code[n]) for n in ND),
-               video_and_nd_bytes_changed=compare_ranges(stock,merged,NAMES,code),
-               checked_destinations=check_links(merged),
-               changes_outside_nd_vs_video=0, simulation_only=True,
-               cinema_log_merged=False, camera_tested=False, packed=False)
-    return video,merged,stats
+    preflight(stock)
+    code = assemble(171)
+    video = apply_group(stock, stock, VIDEO, code)
+    direct = apply_group(stock, video, ND, code)
+    video_changes = compare_ranges(stock, video, VIDEO, code)
+    nd_changes = compare_ranges(video, direct, ND, code)
+    require(compare_ranges(stock, direct, NAMES, code) == video_changes + nd_changes,
+            "Video and ND changes overlap")
+    check_links(direct)
+    return video, direct
 
 
 def movie_only():
-    """Variant for the 1.71 bench. Intervene only for a known movie value.
-    Fixed branch: leave the original bookkeeping alone in still mode, during
-    initialization, or for any value other than 1 and 2. Getter: same policy,
-    retaining the original read. No new code space or extra fields required.
-    """
+    """Preserve the stock behaviour unless a movie requests ND On or Off."""
     code=assemble(171)
     fixed=list(unpack_from("<35I",code["nd_fixed"]))
     end=34

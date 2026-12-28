@@ -1,0 +1,544 @@
+{
+  "camera_tested": false,
+  "direct_sites": {
+    "select": [
+      "0x53444fe0",
+      "0x534498d8"
+    ],
+    "dispatch": [
+      "0x53445094",
+      "0x53445510",
+      "0x534471bc",
+      "0x5345210c",
+      "0x53454f78"
+    ],
+    "lookup": [
+      "0x53447914",
+      "0x53448728",
+      "0x534498fc",
+      "0x53449de4",
+      "0x5344a7b8",
+      "0x5344b3b0",
+      "0x534521b4",
+      "0x534521dc",
+      "0x534521f0",
+      "0x53452204",
+      "0x53452218"
+    ],
+    "debug_output": [
+      "0x5345917c",
+      "0x53459204",
+      "0x5345928c",
+      "0x53459968",
+      "0x534599dc",
+      "0x53459adc",
+      "0x53459bc4"
+    ]
+  },
+  "movie": [
+    {
+      "setting": 2,
+      "selector": 1,
+      "map": 3,
+      "config": [
+        1920,
+        1080,
+        2048,
+        1126,
+        2000,
+        1126
+      ],
+      "rate": [
+        24000,
+        1001
+      ],
+      "source": [
+        2048,
+        1126,
+        2000,
+        1126
+      ],
+      "sizes": [
+        1920,
+        1080,
+        1920,
+        1088
+      ],
+      "codec_id": 0,
+      "stride": 1920
+    },
+    {
+      "setting": 1,
+      "selector": 2,
+      "map": 3,
+      "config": [
+        1920,
+        1080,
+        2048,
+        1126,
+        2000,
+        1126
+      ],
+      "rate": [
+        30000,
+        1001
+      ],
+      "source": [
+        2048,
+        1126,
+        2000,
+        1126
+      ],
+      "sizes": [
+        1920,
+        1080,
+        1920,
+        1088
+      ],
+      "codec_id": 0,
+      "stride": 1920
+    },
+    {
+      "setting": 0,
+      "selector": 3,
+      "map": 5,
+      "config": [
+        1920,
+        1080,
+        2048,
+        676,
+        2000,
+        676
+      ],
+      "rate": [
+        60000,
+        1001
+      ],
+      "source": [
+        2048,
+        676,
+        2000,
+        676
+      ],
+      "sizes": [
+        1920,
+        1080,
+        1920,
+        1088
+      ],
+      "codec_id": 0,
+      "stride": 1920
+    }
+  ],
+  "start_matches_change": true,
+  "uhd_fields_change_codec_sizes": false,
+  "size_pairs": [
+    [
+      640,
+      416
+    ],
+    [
+      640,
+      480
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "non_movie": [
+    {
+      "fixed": null,
+      "selector": 6,
+      "map": 4,
+      "config": [
+        1920,
+        1080,
+        2048,
+        800,
+        2000,
+        800
+      ]
+    },
+    {
+      "fixed": 0,
+      "selector": 29,
+      "map": 10,
+      "config": [
+        1920,
+        1080,
+        6080,
+        4000,
+        6000,
+        4000
+      ]
+    },
+    {
+      "fixed": 17,
+      "selector": 30,
+      "map": 11,
+      "config": [
+        1920,
+        1080,
+        6080,
+        4000,
+        6000,
+        4000
+      ]
+    },
+    {
+      "fixed": 4,
+      "selector": 36,
+      "map": 16,
+      "config": [
+        1920,
+        1080,
+        2048,
+        800,
+        2000,
+        800
+      ]
+    },
+    {
+      "fixed": 5,
+      "selector": 38,
+      "map": 4,
+      "config": [
+        1920,
+        1080,
+        2048,
+        800,
+        2000,
+        800
+      ]
+    }
+  ],
+  "movie_zoom": {
+    "256": [
+      1,
+      3
+    ],
+    "257": [
+      8,
+      15
+    ],
+    "2048": [
+      10,
+      1
+    ]
+  },
+  "log_v2_matches_stock": true,
+  "sync": {
+    "1": {
+      "map": 3,
+      "sync": 6,
+      "period_us": [
+        41687,
+        41699
+      ]
+    },
+    "2": {
+      "map": 3,
+      "sync": 7,
+      "period_us": [
+        33355,
+        33364
+      ]
+    },
+    "4": {
+      "map": 3,
+      "sync": 9,
+      "period_us": [
+        39984,
+        39995
+      ]
+    },
+    "35": {
+      "map": 3,
+      "sync": 38,
+      "period_us": [
+        33355,
+        33364
+      ]
+    },
+    "6": {
+      "map": 4,
+      "sync": 11,
+      "period_us": [
+        16663,
+        16668
+      ]
+    },
+    "22": {
+      "map": 4,
+      "sync": null,
+      "period_us": []
+    },
+    "38": {
+      "map": 4,
+      "sync": 38,
+      "period_us": [
+        33355,
+        33364
+      ]
+    },
+    "3": {
+      "map": 5,
+      "sync": 8,
+      "period_us": [
+        16677,
+        16682
+      ]
+    },
+    "5": {
+      "map": 5,
+      "sync": 10,
+      "period_us": [
+        18512,
+        19990
+      ]
+    },
+    "39": {
+      "map": 5,
+      "sync": 38,
+      "period_us": [
+        33355,
+        33364
+      ]
+    },
+    "29": {
+      "map": 10,
+      "sync": 22,
+      "period_us": [
+        114815,
+        114852
+      ]
+    },
+    "30": {
+      "map": 11,
+      "sync": 22,
+      "period_us": [
+        114815,
+        114852
+      ]
+    },
+    "8": {
+      "map": 15,
+      "sync": 13,
+      "period_us": [
+        33355,
+        33364
+      ]
+    },
+    "33": {
+      "map": 15,
+      "sync": 38,
+      "period_us": [
+        33355,
+        33364
+      ]
+    },
+    "17": {
+      "map": 16,
+      "sync": 16,
+      "period_us": [
+        19999,
+        20004
+      ]
+    },
+    "27": {
+      "map": 16,
+      "sync": null,
+      "period_us": []
+    },
+    "36": {
+      "map": 16,
+      "sync": 38,
+      "period_us": [
+        33355,
+        33364
+      ]
+    }
+  },
+  "bayer": {
+    "options": {
+      "49": "LV_MODE",
+      "64": "CAPTURE_ALL_PIXEL",
+      "73": "DEBUG_MOVIE",
+      "79": "ENABLE_LIVEVIEW_BAYER",
+      "118": "ENABLE_SELECT_CIS_BIT"
+    },
+    "allocation_and_after_pro": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "normal": {
+      "fields": [
+        6080,
+        1334,
+        4
+      ],
+      "requests": [
+        12202592,
+        12202592,
+        12202592,
+        12202592
+      ]
+    },
+    "fixed": {
+      "fields": [
+        6096,
+        4144,
+        4
+      ],
+      "requests": [
+        37929344,
+        37929344,
+        37929344,
+        37929344
+      ]
+    },
+    "single_request": [
+      0
+    ],
+    "requests_each_event": 24,
+    "delayed_event": [
+      1
+    ],
+    "released_slots": [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3
+    ],
+    "lengths": {
+      "3": {
+        "descriptor_rows": 1139,
+        "request_terms": [
+          10,
+          1126,
+          4
+        ],
+        "pitch": 3072,
+        "request_bytes": 3502080,
+        "enabled_offset": 30720,
+        "enabled_bytes": 3459072,
+        "alternate_bytes": 16384
+      },
+      "4": {
+        "descriptor_rows": 809,
+        "request_terms": [
+          8,
+          800,
+          4
+        ],
+        "pitch": 3072,
+        "request_bytes": 2494464,
+        "enabled_offset": 24576,
+        "enabled_bytes": 2457600,
+        "alternate_bytes": 16384
+      },
+      "10": {
+        "descriptor_rows": 4052,
+        "request_terms": [
+          40,
+          4000,
+          4
+        ],
+        "pitch": 9120,
+        "request_bytes": 36881280,
+        "enabled_offset": 364800,
+        "enabled_bytes": 36480000,
+        "alternate_bytes": 48640
+      },
+      "11": {
+        "descriptor_rows": 4052,
+        "request_terms": [
+          28,
+          4000,
+          4
+        ],
+        "pitch": 9120,
+        "request_bytes": 36771840,
+        "enabled_offset": 255360,
+        "enabled_bytes": 36480000,
+        "alternate_bytes": 48640
+      },
+      "15": {
+        "descriptor_rows": 1348,
+        "request_terms": [
+          14,
+          1126,
+          4
+        ],
+        "pitch": 3072,
+        "request_bytes": 3514368,
+        "enabled_offset": 43008,
+        "enabled_bytes": 3459072,
+        "alternate_bytes": 16384
+      },
+      "16": {
+        "descriptor_rows": 809,
+        "request_terms": [
+          8,
+          800,
+          4
+        ],
+        "pitch": 3072,
+        "request_bytes": 2494464,
+        "enabled_offset": 24576,
+        "enabled_bytes": 2457600,
+        "alternate_bytes": 16384
+      }
+    },
+    "precision": {
+      "still_codes": {
+        "10": null,
+        "12": 2,
+        "13": 1,
+        "14": 0
+      },
+      "map4_format": 5,
+      "map4_pitch": 3072,
+      "upstream_bits": null
+    }
+  }
+}

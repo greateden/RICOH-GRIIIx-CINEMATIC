@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 import subprocess as sp
 import numpy as np
-from .bayer import chart,regrid,crop,require
+from .bayer import chart, regrid, crop
+from .reader import require
 
 
 def check(folder):

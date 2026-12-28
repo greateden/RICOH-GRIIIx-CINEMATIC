@@ -1,13 +1,10 @@
-"""Synthetic Bayer/DNG lab. No video decoder, no camera I/O.
-Requires NumPy. Optional validation with system LibRaw and FFmpeg.
-"""
+"""Pack synthetic Bayer samples into DNGs and check their values and CFA phase."""
 from pathlib import Path
 import argparse
 import ctypes as ct
 import ctypes.util
 import hashlib
 import json
-import struct
 from struct import pack
 import numpy as np
 from .reader import require
@@ -73,7 +70,7 @@ def dng(a,bits=12):
     add(50829,4,0,0,h,w);add(51044,10,(24,1))
     head=b'II'+pack('<HIH',42,8,len(entries))
     start=len(head)+12*len(entries)+4
-    def serialize(offset):
+    def serialise(offset):
         extra=bytearray();table=bytearray()
         for tag,(kind,count,val) in sorted(entries.items()):
             if tag==273:val=pack('<I',offset)
@@ -84,8 +81,8 @@ def dng(a,bits=12):
                 val=pack('<I',address)
             table.extend(pack('<HHI4s',tag,kind,count,val))
         return head+table+bytes(4)+extra
-    hdr=serialize(0)
-    return serialize(len(hdr))+pixels
+    hdr=serialise(0)
+    return serialise(len(hdr))+pixels
 
 
 def libraw_validator():
@@ -114,11 +111,11 @@ def libraw_validator():
 def chart(w,h,n=0):
     """Mathematical moving test chart, RGGB, 12-bit. Not a photograph."""
     y,x=np.ogrid[:h,:w]
-    gray=((x//2*2)*3280//w+200).astype('i4')
+    grey=((x//2*2)*3280//w+200).astype('i4')
     bands=np.array([[3300,600,410],[390,2600,990],[350,600,3090],[3500,2280,440],
                     [680,2850,3300],[3100,700,2750],[2200,2200,2200],[180,180,180]],'i4')
     planes=(y&1)+(x&1)
-    sig=np.where(y<h//3,bands[(x*8//w),planes],gray)
+    sig=np.where(y<h//3,bands[(x*8//w),planes],grey)
     sig=np.where(y>h*3//4,300+3100*((x//(2+((x*6//w)*2))+y//8)&1),sig)
     cx=w*(n+3)//30
     sig=np.where((x-cx)**2+(y-h//2)**2<(h//9)**2,3900-1600*planes,sig)
@@ -145,11 +142,13 @@ def regrid(a,filtering=False):
     return out
 
 
-def crop(a,w,h):
-    sy,sx=a.shape
+def crop_origin(sx,sy,w,h):
     require(sx>=w and sy>=h and not(w%2 or h%2),'Bad crop')
-    x=(sx-w)//2&~1
-    y=(sy-h)//2&~1
+    return (sx-w)//2&~1, (sy-h)//2&~1
+
+
+def crop(a,w,h):
+    x,y=crop_origin(a.shape[1],a.shape[0],w,h)
     return np.ascontiguousarray(a[y:y+h,x:x+w])
 
 
@@ -160,7 +159,7 @@ def test(libraw=False,folder=None):
     # Exercise all four CFA phases on each of the two algorithms.
     pattern=np.tile(np.array([[109,801],[1014,3033]],'u2'),(400,1000))
     for filtered in [False,True]:
-        require(np.array_equal(regrid(pattern,filtered),pattern[:,:1200]),'Color phase leak')
+        require(np.array_equal(regrid(pattern,filtered),pattern[:,:1200]),'Colour phase leak')
     bad=int(np.count_nonzero(pattern[:,np.arange(1200)*5//3]!=pattern[:,:1200]))
     require(bad>0,'Negative control')
     if folder:Path(folder).mkdir(exist_ok=False)

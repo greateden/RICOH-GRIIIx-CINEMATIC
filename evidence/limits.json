@@ -1,0 +1,253 @@
+{
+  "camera_tested": false,
+  "fps": 24,
+  "seconds": 60,
+  "bits": 12,
+  "map": 3,
+  "active": [
+    2000,
+    1126
+  ],
+  "card_MBps": 57.0,
+  "pause_ms": 100,
+  "interval_s": 2,
+  "copied_frames": 4,
+  "cases": [
+    {
+      "writer_MBps": 45.6,
+      "available_MBps": 43.32,
+      "controls": [
+        {
+          "size": [
+            1200,
+            800
+          ],
+          "bytes": 1440000,
+          "MBps": 34.56,
+          "unique": 1440,
+          "dropped": 0,
+          "repeats": 0,
+          "peak_frames": 4,
+          "pending_bytes": 0,
+          "last_finish_us": 59989912
+        },
+        {
+          "size": [
+            1080,
+            1080
+          ],
+          "bytes": 1749600,
+          "MBps": 41.9904,
+          "unique": 1440,
+          "dropped": 0,
+          "repeats": 0,
+          "peak_frames": 4,
+          "pending_bytes": 0,
+          "last_finish_us": 59996702
+        }
+      ],
+      "complete": {
+        "size": [
+          1440,
+          810
+        ],
+        "bytes": 1749600,
+        "MBps": 41.9904,
+        "unique": 1440,
+        "dropped": 0,
+        "repeats": 0,
+        "peak_frames": 4,
+        "pending_bytes": 0,
+        "last_finish_us": 59996702
+      },
+      "next_complete": {
+        "size": [
+          1472,
+          828
+        ],
+        "bytes": 1828224,
+        "MBps": 43.877376,
+        "unique": 1422,
+        "dropped": 18,
+        "repeats": 0,
+        "peak_frames": 4,
+        "pending_bytes": 534528,
+        "last_finish_us": 60111722
+      },
+      "any_height": {
+        "size": [
+          1456,
+          819
+        ],
+        "bytes": 1788696,
+        "MBps": 42.928704,
+        "unique": 1440,
+        "dropped": 0,
+        "repeats": 0,
+        "peak_frames": 4,
+        "pending_bytes": 0,
+        "last_finish_us": 59997559
+      },
+      "next_any_height": {
+        "size": [
+          1472,
+          828
+        ],
+        "bytes": 1828224,
+        "MBps": 43.877376,
+        "unique": 1422,
+        "dropped": 18,
+        "repeats": 0,
+        "peak_frames": 4,
+        "pending_bytes": 534528,
+        "last_finish_us": 60111722
+      },
+      "full_hd": {
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 3110400,
+        "MBps": 74.6496,
+        "unique": 839,
+        "dropped": 601,
+        "repeats": 0,
+        "peak_frames": 4,
+        "pending_bytes": 10425600,
+        "last_finish_us": 60328632
+      }
+    },
+    {
+      "writer_MBps": 57.0,
+      "available_MBps": 54.15,
+      "controls": [
+        {
+          "size": [
+            1200,
+            800
+          ],
+          "bytes": 1440000,
+          "MBps": 34.56,
+          "unique": 1440,
+          "dropped": 0,
+          "repeats": 0,
+          "peak_frames": 4,
+          "pending_bytes": 0,
+          "last_finish_us": 59983596
+        },
+        {
+          "size": [
+            1080,
+            1080
+          ],
+          "bytes": 1749600,
+          "MBps": 41.9904,
+          "unique": 1440,
+          "dropped": 0,
+          "repeats": 0,
+          "peak_frames": 4,
+          "pending_bytes": 0,
+          "last_finish_us": 59989028
+        }
+      ],
+      "complete": {
+        "size": [
+          1632,
+          918
+        ],
+        "bytes": 2247264,
+        "MBps": 53.934336,
+        "unique": 1440,
+        "dropped": 0,
+        "repeats": 0,
+        "peak_frames": 4,
+        "pending_bytes": 0,
+        "last_finish_us": 59997759
+      },
+      "next_complete": {
+        "size": [
+          1664,
+          936
+        ],
+        "bytes": 2336256,
+        "MBps": 56.070144,
+        "unique": 1392,
+        "dropped": 48,
+        "repeats": 0,
+        "peak_frames": 4,
+        "pending_bytes": 3068352,
+        "last_finish_us": 60153831
+      },
+      "any_height": {
+        "size": [
+          1632,
+          918
+        ],
+        "bytes": 2247264,
+        "MBps": 53.934336,
+        "unique": 1440,
+        "dropped": 0,
+        "repeats": 0,
+        "peak_frames": 4,
+        "pending_bytes": 0,
+        "last_finish_us": 59997759
+      },
+      "next_any_height": {
+        "size": [
+          1648,
+          927
+        ],
+        "bytes": 2291544,
+        "MBps": 54.997056,
+        "unique": 1419,
+        "dropped": 21,
+        "repeats": 0,
+        "peak_frames": 4,
+        "pending_bytes": 2700936,
+        "last_finish_us": 60147385
+      },
+      "full_hd": {
+        "size": [
+          1920,
+          1080
+        ],
+        "bytes": 3110400,
+        "MBps": 74.6496,
+        "unique": 1047,
+        "dropped": 393,
+        "repeats": 0,
+        "peak_frames": 4,
+        "pending_bytes": 7588800,
+        "last_finish_us": 60233137
+      }
+    }
+  ],
+  "square_fractional_source": {
+    "size": [
+      1080,
+      1080
+    ],
+    "bytes": 1749600,
+    "MBps": 41.9904,
+    "unique": 1438,
+    "dropped": 0,
+    "repeats": 2,
+    "peak_frames": 4,
+    "pending_bytes": 0,
+    "last_finish_us": 59989028
+  },
+  "square_long_pause": {
+    "size": [
+      1080,
+      1080
+    ],
+    "bytes": 1749600,
+    "MBps": 41.9904,
+    "unique": 1350,
+    "dropped": 90,
+    "repeats": 0,
+    "peak_frames": 4,
+    "pending_bytes": 0,
+    "last_finish_us": 59989028
+  }
+}

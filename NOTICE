@@ -1,6 +1,18 @@
-The video and ND experiments adapt judgem00/gr3-look-editor (core/src/video.rs).
-The frame reader follows that project's documented update container format.
+Third-party notices for RICOH GRIIIx CINEMATIC!
+
+The manual video and ND experiments adapt judgem00/gr3-look-editor
+(core/src/video.rs). The frame reader follows the container format described
+in fwpack/grfw.py. The colour experiments draw on core/src/grlog.rs and
+core/src/multiaxial.rs.
 https://github.com/judgem00/gr3-look-editor/blob/master/LICENSE
+
+The colour calculations, recipes, stage sequence and reference digests draw
+on fufuNsoup/GRIIIx-cinema-recipe-log (tools/extract_gr4.py,
+tools/make_stage9.py and tools/make_stage11.py).
+https://github.com/fufuNsoup/GRIIIx-cinema-recipe-log/blob/main/LICENSE
+
+Both projects use the following MIT terms. The two copyright notices are
+reproduced together here.
 
 MIT License
 
@@ -25,10 +37,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The comparison uses the stage sequence and input digests published by
-fufuNsoup/GRIIIx-cinema-recipe-log. The Git history contains no Ricoh firmware.
-The original ZIP files supplied by the owner are in local/inputs in this
-private handoff only. They are outside Git and the license above. Do not
-publish the private folder. No modified firmware image is included.
+The scalar interpreter, experimental memory layout and synthetic RAW tests
+were written for this project. See LICENSE for the project licence.
 
-Color math and recipe references: fufuNsoup/GRIIIx-cinema-recipe-log (tools/extract_gr4.py, make_stage9.py, make_stage11.py) and judgem00/gr3-look-editor (core/src/grlog.rs, multiaxial.rs). The scalar interpreter, experimental memory layout and synthetic RAW tests were written for this lab.
+The research refers to Ricoh products, firmware versions, addresses,
+instruction values and checksums. Neither this notice nor LICENSE grants
+rights to Ricoh firmware or trademarks. No original or modified firmware
+image is supplied. See DISCLAIMER.md for the scope and risks of the work.

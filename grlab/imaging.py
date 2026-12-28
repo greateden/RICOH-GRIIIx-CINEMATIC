@@ -1,8 +1,6 @@
-"""Integer-only camera lab for specific, reviewed image and movie routines.
-No native execution. No OS, sensor, codec, I/O or device memory is simulated.
-"""
-from struct import unpack_from, pack
-from .reader import require,sha
+"""Run selected A32 integer instructions against a mapped image and synthetic RAM."""
+from struct import calcsize, unpack_from
+from .reader import require
 
 BASE=0x53000000
 RAM=0x55000000
@@ -35,7 +33,6 @@ class View:
         p=self.offset(a,n)
         return self.image[p:p+n]
     def nums(self,a,n=1,t='I'):
-        from struct import calcsize
         return unpack_from('<'+str(n)+t,self.image,self.offset(a,n*calcsize('<'+t)))
     def w(self,a):
         return self.nums(a)[0]
@@ -58,7 +55,6 @@ class ImageTest:
             self.areas.append((RAM,bytearray(v.read(RAM,v.size))))
         self.z=self.n=self.c=self.vf=False
         self.steps=0
-        self.cover=set()
     def read(self,a,n):
         for start,b in self.areas:
             if start<=a and a+n<=start+len(b):return int.from_bytes(b[a-start:a-start+n],'little')
@@ -88,7 +84,6 @@ class ImageTest:
             self.steps+=1
             require(self.steps<300000 and not pc%4 and any(lo<=pc<hi for lo,hi in self.allowed),
                     f'Unexpected control flow at {pc:#x}')
-            self.cover.add(pc)
             w=self.v.w(pc)
             r[15]=pc+8
             at=pc
@@ -105,6 +100,8 @@ class ImageTest:
                 pc=(at+8+(((e&0xffffff)^0x800000)-0x800000)*4)&M
             elif e&0xffffff0==0x12fff10:
                 pc=r[rm]
+            elif e&0xfff0ff0==0x16f0f10: # CLZ
+                r[rd]=32-r[rm].bit_length()
             elif t==4:
                 regs=[k for k in range(16) if e&(1<<k)]
                 up=bool(e&(1<<23));pre=bool(e&(1<<24));load=bool(e&(1<<20))
@@ -147,6 +144,9 @@ class ImageTest:
                 r[rd],r[rn]=x&M,(x>>32)&M
             elif e&0xfc000f0==0x0000090:
                 r[rn]=(r[rm]*r[rs]+(r[rd] if e&0x200000 else 0))&M
+            elif e&0xff000f0==0x1d000d0: # LDRSB, positive immediate offset
+                x=self.read(r[rn]+((e>>4)&240)+rm,1)
+                r[rd]=(x if x<128 else x-256)&M
             elif t in (2,3) or (t==0 and e&0xf0==0xb0):
                 if t==0:
                     delta=((e>>4)&240)|rm if e&0x400000 else r[rm]

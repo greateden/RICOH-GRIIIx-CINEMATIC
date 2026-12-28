@@ -30,13 +30,13 @@ def measure(path):
     if len(frames) != COUNT*3*HEIGHT*WIDTH:
         raise ValueError("Need at least five seconds of stable footage per clip.")
     planes = np.frombuffer(frames, dtype=np.uint8).reshape(COUNT,3,HEIGHT,WIDTH)
-    gray = planes[:,0,420:660,840:1080].mean(axis=(1,2))
+    grey = planes[:,0,420:660,840:1080].mean(axis=(1,2))
     chroma = []
     for y,x in PANELS:
         uv = planes[:,1:,y:y+230,x:x+286].astype(np.float32)
-        # Spatial chroma variation, separately centered on each channel/patch.
+        # Spatial chroma variation, separately centred on each channel/patch.
         chroma.append(np.sqrt(uv.var(axis=(2,3)).sum(axis=1)))
-    return (meta, float(np.median(gray)), float(np.ptp(gray)),
+    return (meta, float(np.median(grey)), float(np.ptp(grey)),
             float(np.median(np.stack(chroma))))
 
 
@@ -50,7 +50,7 @@ def main():
         if baseline is None:
             baseline = (meta, level)
         if meta != baseline[0]:
-            raise ValueError("Format, frame rate or color range differs from the reference.")
+            raise ValueError("Format, frame rate or colour range differs from the reference.")
         print(json.dumps(dict(file=path.name, median_gray_Y=round(level,2),
               gray_delta_Y=round(level-baseline[1],2), gray_drift_Y=round(drift,2),
               panel_chroma_variation=round(variation,2)),ensure_ascii=False))

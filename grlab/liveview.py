@@ -1,7 +1,6 @@
-"""Read-only Live View experiments, no physical RAM or access to devices.
-All queues, objects and status flags here are artificial. See README.
-"""
-from .imaging import TEMP, EXIT, STACK, ImageTest, require, sha
+"""Live View readout maps, sample pitch and Bayer slot selection."""
+from .imaging import TEMP, EXIT, STACK, ImageTest
+from .reader import require, sha
 
 
 def constructor(v,start,end):
@@ -62,7 +61,8 @@ def pitch_comparison(u,v):
     return dict(IV_Kb636=factors,IIIx_index_18='out of table, error path')
 
 
-def map_trial(u):
+def map_objects(u):
+    """Initialise all 18 maps once, keeping their synthetic child objects."""
     require(u.read(0x53d5ac30,40)==b'src/ImageMapParameterSettingLiveView.cpp','Map source')
     t=constructor(u,0x53665380,0x536669f4)
     init=t.steps
@@ -81,7 +81,12 @@ def map_trial(u):
             t.write(a,4,o+0x1c00+j*0x100)
     t.r[0]=TEMP
     t.run(0x53664ca4)
-    desc=t.steps-init
+    return t,init,t.steps-init
+
+
+def map_trial(u):
+    t,init,desc=map_objects(u)
+    p=lambda x:t.read(x,4)
     rows=[]
     for i in range(18):
         o=p(TEMP+4+4*i)
@@ -186,19 +191,32 @@ def one_shot(u):
     return dict(request_count=1,input_events=24,scheduled_at=called,write_called=False)
 
 
-def diagnostic_size(t,o):
-    # The route for OutputBayer=true. Stop before each external call.
-    t.allowed.extend([(0x53459a1c,0x53459b78)])
+def diagnostic_request(t,o,*,output=True,alternate=False,enabled=False,all_pixels=False):
+    """Stop at the debug output call. Only the settings singleton is synthetic."""
+    for span in [(0x53459a1c,0x53459b78),(0x5366868c,0x536686b8),(0x536577f8,0x53657804)]:
+        if span not in t.allowed:
+            t.allowed.append(span)
     context=TEMP+0x30000
+    debug,settings,source=context+0x800,context+0x3000,context+0x2000
     t.r[0]=context
     t.r[13]=STACK+0xff00
     t.write(context+0x56c,4,o)
+    t.write(context+0x535,1,int(alternate))
+    t.write(context+0x98,4,debug)
+    t.write(debug+14,1,int(output))
+    t.write(settings+261+79,1,int(enabled))
+    t.write(settings+261+64,1,int(all_pixels))
     t.write(context+0x9c,4,context+0x1000)
-    t.write(context+0x1000+0x38,4,context+0x2000)
-    stop=t.run(0x53459a1c,(0x5366868c,))
-    for target in [0x5366868c,0x53657728,0x536577f8,0x536682f8]:
-        # Substitute only the return from the previous function.
-        t.r[0]=1 if stop==0x5366868c else 0
-        stop=t.run(t.r[14],(target,))
-    require(t.r[1]==context+0x2000,'Expected synthetic source pointer')
-    return t.r[2]
+    t.write(context+0x1000+0x38,4,source)
+    pc=0x53459a1c
+    while t.run(pc,(0x53657728,0x536682f8))==0x53657728:
+        t.r[0]=settings
+        pc=t.r[14]
+    require(t.r[3]==0,'Expected Bayer debug output')
+    return t.r[1]-source,t.r[2]
+
+
+def diagnostic_size(t,o):
+    offset,size=diagnostic_request(t,o)
+    require(offset==0,'Expected synthetic source pointer')
+    return size

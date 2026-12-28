@@ -14,8 +14,8 @@ def trial(iii,iv,luts=None):
     u,v=View(a,'IIIx'),View(b,'IV')
     log=logv2.generate(u)
     plan,triples,ep,n,meta=recipes.build(u,v,log)
-    video,direct,baseline=experiment(a)
-    prior=bench.run_tests(a,video,direct)
+    video,direct=experiment(a)
+    direct_count=bench.check_direct_nd(video,direct)
     guard=movie_only()
     img=plan.apply(apply_group(a,video,ND,guard))
     rev=apply_group(a,plan.apply(video),ND,guard)
@@ -24,9 +24,9 @@ def trial(iii,iv,luts=None):
     merged=View(img,'IIIx')
     links=check_links(img)
     tests=dict(nd_guard=bench.test_movie_guard(a,video,direct,img),
-               benchmark_direct_nd_count=prior['nd_combinations'],
+               benchmark_direct_nd_count=direct_count,
                branch_targets=links,orders_identical=True,
-               MA=checks.check_color(merged,v,meta),
+               MA=checks.check_colour(merged,v,meta),
                selector=checks.check_selector(merged,triples,ep,n,meta,log),
                look_nd_combinations=checks.combined(merged,triples,ep,n))
     rates=checks.video_probe(u,v,merged)

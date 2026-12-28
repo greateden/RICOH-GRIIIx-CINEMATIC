@@ -38,7 +38,7 @@ def encode(path,shape,fps,pix,options,frames):
 
 
 def tiles(noise):
-    # Rearrangement without interpolation. Gray planes store the four Bayer phases
+    # Rearrangement without interpolation. Grey planes store the four Bayer phases
     # in four quadrants. This is a codec experiment, not a standard CFA container.
     rng=np.random.default_rng(171)
     for k in range(24):
@@ -54,8 +54,8 @@ def tiles(noise):
         yield b
 
 
-def gray_ramp(curve,fps):
-    # Exact 256-entry neutral curve vs composed Log curve. No colorimetry test.
+def grey_ramp(curve,fps):
+    # Exact 256-entry neutral curve vs composed Log curve. No test of colour reproduction.
     x=np.arange(3840)//15
     row=np.clip(np.rint(np.array(curve)[x]*255/16384),0,255).astype('u1')
     for k in range(fps):
@@ -80,13 +80,13 @@ def run(source):
                     print('UHD host',name,flush=True)
                     r['UHD_gray_host'][name]=encode(Path(d)/(name+'.mov'),(3840,2160),fps,'gray',
                         ['-vf','format=yuv420p','-c:v','libx264','-preset','ultrafast','-crf','18'],
-                        gray_ramp(curve,fps))
+                        grey_ramp(curve,fps))
     return r
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--gr3x',help='original 1.71 zip, needed for optional host-only UHD gray ramp')
+    p.add_argument('--gr3x',help='original 1.71 zip, needed for optional host-only UHD grey ramp')
     p.add_argument('--out',type=Path,required=True)
     opts=p.parse_args()
     r=run(opts.gr3x)

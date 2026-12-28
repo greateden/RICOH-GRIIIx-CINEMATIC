@@ -1,110 +1,114 @@
-# Ricoh GR IIIx 1.71｜Cinema、GR-Log、ND、Bayer RAW 與 4K
+# Ricoh GR IIIx 1.71 | Cinema, GR-Log, ND, Bayer RAW and UHD
 
-**本輪基線為 1200×800、12-bit Bayer、24p、3∶2 全視角假設。後續以真實 14 位為目標，另測 10 位及 12 位。** 在 IIIx 韌體中找到一個很具體的候選讀出模式。其次是 1080×1080 裁切。若目標必須是 1920×1080 RAW，關鍵在持續寫卡前的無損壓縮。普通及 Log 的 4K 目前均無完整機內路徑可驗證。
+This is the earlier study, retained in English for reference. See [the experiment index](experiments.md) for subsequent work on timing, movie selection and buffer ownership. The external references below came from the earlier report and were not checked online during the offline follow-up.
 
-實驗使用提供的 GR IIIx 1.71 與 GR IV 1.21 官方 ZIP。已在電腦記憶體完成色彩、手動錄影和 ND 候選的整合。沒有更新相機，沒有提供可安裝韌體。沒有實機 RAW、4K 或 ND 動作的驗證結果。
+The starting point was **1200×800 at 24p with 12-bit Bayer storage and a possible full 3∶2 field of view**. The goal remains genuine 14-bit data, with 10-bit and 12-bit comparisons. A 1080×1080 crop is the second candidate. Full HD RAW would require sufficient lossless compression under the proposed write budget. The earlier study found no complete in-camera UHD route for either standard video or Log.
 
-## 1｜為什麼 1200×800 有希望
+The owner supplied the GR IIIx 1.71 and GR IV 1.21 ZIP files. Colour, manual movie exposure and ND experiments ran together in host memory. No camera was updated. There is no installable image or camera validation of RAW, UHD or optical ND operation.
 
-局部 ARM 解譯器執行 IIIx 原廠 Live View 初始化、影像描述符計算、橫向與縱向像素間距，以及每列資料量函式。初始化給出 18 個項目，編號 0 至 17。下表選出與要求最接近的四個。編號是內部影像參數索引，不是選單編號或幀率。
+## 1. Why 1200×800 merits testing
 
-| 索引 | 有效尺寸欄位 | 水平 × 垂直間距 | 名義取樣範圍 | Bayer 描述符 | 若整塊每秒搬移 24 次 |
-|---|---:|---:|---:|---:|---:|
+A partial ARM interpreter ran the IIIx Live View initialiser, descriptor calculations, horizontal and vertical pitch functions and row size calculation. The initialiser produced 18 entries numbered 0 to 17. These are internal map indices, independent of menu numbers and frame rates.
+
+| Index | Active fields | Pitch | Nominal span | Bayer descriptor | Whole descriptor at 24 fps |
+|---|---|---|---|---|---:|
 | 2 | 2000×1334 | 3×3 | 6000×4002 | 2048×1347 | 99.31 MB/s |
 | 3 | 2000×1126 | 3×3 | 6000×3378 | 2048×1139 | 83.98 MB/s |
-| **4** | **2000×800** | **3×5** | **6000×4000** | **2048×809** | **59.65 MB/s** |
+| 4 | 2000×800 | 3×5 | 6000×4000 | 2048×809 | 59.65 MB/s |
 | 16 | 2000×800 | 3×5 | 6000×4000 | 2048×809 | 59.65 MB/s |
 
-名義範圍按尺寸與間距相乘。邊界、光學黑區、裁切和實際取樣中心都可能影響畫面。索引 2 的 4002 列也提示不能把乘積當作精確的有效像素列數。索引 4 和 16 的數字支持全幅視角假設。要確認 Open Gate，仍需同一機位對照 3∶2 靜態 DNG 的四個邊界。
+Multiplying the dimensions by the pitch gives a nominal span. Boundary placement, optical black regions, cropping and sample centres affect the actual field. The 4002 rows for index 2 illustrate the limits of this calculation. Compare all four edges of maps 4 and 16 against a 3∶2 still DNG from the same viewpoint before claiming full coverage.
 
-**三種不同的資料量**
+Three rates matter for map 4.
 
-1. 索引 4 的 Bayer 描述符為 2048×809、每列 3072 bytes，若每秒 24 幀，搬移約 59.65 MB。另一條診斷函式在測試假設下會要求每幀 2,494,464 bytes，約 59.87 MB/s。兩者相差三列，不可把較大的數字當成安全可讀長度。
-2. 只保留 2000×800、12 位緊密排列，仍需 57.60 MB/s。若希望完全保留原取樣位置，可保留非方形取樣資訊，再於後期校正比例，但這條路已逼近實測寫速。
-3. 選取各 Bayer 色位的原始樣本，將橫向 2000 縮成 1200，保留 800 列，每秒只需寫出 34.56 MB。垂直 800 列本來就存在於該模式。這一步要在寫卡之前完成，不能消除上游讀出與搬移負擔。
+1. The descriptor specifies 2048×809 and 3072 bytes per row. Copying it at 24 fps requires about 59.65 MB/s. The diagnostic branch in the original trial requested 2,494,464 bytes per frame, about 59.87 MB/s. The three extra rows cannot be assumed safe to read.
+2. Keeping the 2000×800 active area with tightly packed 12-bit samples requires 57.60 MB/s. Retaining the unequal sampling intervals for correction in post-production preserves the sample locations but approaches the reference write speed.
+3. Selecting original samples of each Bayer phase reduces the width to 1200 and retains all 800 rows. This needs 34.56 MB/s. Selection must occur before writing and leaves the upstream readout and transfer costs in place.
 
-這是稀疏取樣。不能直接把一般 RGB 縮圖套在 Bayer 上。合成測試用四個不同值標記兩個綠位和紅、藍位，一般向下取整的最近鄰法有 320,000／960,000 個位置對錯色位。實驗的保相位選樣為 0。它仍會有不均勻取樣間距、鋸齒與摩爾紋風險。程式另有分色面積平均版本可比較，該版本會改變原始碼值。
+The synthetic test assigned distinct values to red, both greens and blue. A nearest-neighbour rule using rounded-down coordinates put the wrong phase at 320,000 of 960,000 sites. The phase-preserving selection made zero such errors. Sparse sampling can still cause aliasing, jagged edges and moiré. An optional area average within each colour plane changes sample values.
 
-## 2｜能否真正錄製 Bayer RAW
+## 2. Recording Bayer RAW
 
-[原廠規格](https://www.ricoh-imaging.co.jp/english/products/gr-3/spec/index.html)列出 14-bit DNG 靜態相片、1920×1080 的 24p／30p／60p H.264 MOV 影片，以及 UHS-I。14 位靜態相片不能推定影片也有 14 位。IIIx 的 Live View 初始化在本次條件下寫入格式值 5，每 2048 個樣本為 3072 bytes，相當於每樣本 12 個儲存位元。格式值 6、8 的大小函式則回傳每樣本 2 bytes。實機有效 ADC 位寬、位元排列、黑位、白位、CFA 起始色和每秒獨立讀出次數仍未確定。
+The earlier report cites the [Ricoh specifications](https://www.ricoh-imaging.co.jp/english/products/gr-3/spec/index.html) for 14-bit DNG stills, 1920×1080 H.264 MOV at 24p, 30p or 60p and UHS-I. Still depth does not establish video precision. The IIIx Live View trial used format 5 and 3072 bytes for 2048 samples, or 12 storage bits per sample. The size function returned two bytes per sample for formats 6 and 8. Effective ADC precision, bit order, black and white levels, CFA origin and the number of independent exposures per second were unknown.
 
-**找到單次擷取的邏輯。** 以四個假槽位做 64 種組合，60 次正確找到可用槽位，4 次走無空槽分支。只送一次儲存要求，再注入 24 次相同事件，原廠判斷只在第一個事件呼叫 Bayer 輸出分支，返回後即清除旗標。輸出呼叫由測試程式代替，沒有寫入硬體。未看到這條路本身能產生持續錄影。四個槽位供原有工作流程使用，不代表另有四幀可供錄影占用。
+The original four-slot scan found an available slot in 60 of 64 combinations. The remaining four had no free slot. After one request, only the first of 24 identical synthetic events scheduled Bayer output. The host substituted the output call. The camera workflow already uses these slots. Their existence does not imply spare recording capacity.
 
-**錄影需要連續的去馬賽克前樣本。** 尚須在錄影期間驗證資料是否可見、內容會否重複、何時被覆用、是否已做降噪或其他前處理，以及能否在約 41.67 ms 內完成接收和交接。由 H.264 或 YUV 重新排列出的檔案不能回答這些問題。
+A recorder needs continuous samples before demosaicing. Check availability during recording, frame repetition, reuse time, noise reduction and other processing. At exact 24 fps the interval is about 41.67 ms. Rearranging H.264 or YUV data cannot recover the original mosaic.
 
-### 24p 寫卡預算
+### Write budget at 24 fps
 
-採用 [digitalkamera.de 的 IIIx 測試](https://www.digitalkamera.de/Testbericht/Testbericht_Ricoh_GR_IIIx/12718.aspx?page=1) 約 57 MB/s 作參考。為評估波動另保留 20%，即 45.6 MB/s。這是本報告設定的工程預算，實機持續寫入可能不同。[SD 協會的 UHS-I SDR104](https://www.sdcard.org/developers/sd-standard-overview/bus-speed-default-speed-high-speed-uhs-sd-express/) 104 MB/s 是介面等級的理論值。
+The working reference of 57 MB/s came from the [digitalkamera.de IIIx test](https://www.digitalkamera.de/Testbericht/Testbericht_Ricoh_GR_IIIx/12718.aspx?page=1). A 20% reserve gives a provisional budget of 45.6 MB/s. The [SD Association bus specification](https://www.sdcard.org/developers/sd-standard-overview/bus-speed-default-speed-high-speed-uhs-sd-express/) lists a theoretical 104 MB/s for UHS-I SDR104. Actual sustained recording speed remains unmeasured.
 
-每秒 MB 採十進位，按每列對齊整個 byte 計，未含檔頭、音訊、檔案系統與額外代理影片。10 與 14 位為比較情境，16 位欄為使用 16 位容器的代價。
+These rates use decimal MB/s and whole-byte rows. They exclude headers, audio, filesystem overhead and proxy video. The 16-bit column represents storage in a wider container.
 
-| 尺寸 | 10 位 | 12 位 | 14 位 | 16 位容器 | 12 位在 45.6 MB/s 預算下 |
+| Size | 10 bits | 12 bits | 14 bits | 16 bits | 12-bit consequence at 45.6 MB/s |
 |---|---:|---:|---:|---:|---|
-| 1200×800 | 28.80 | **34.56** | 40.32 | 46.08 | 可容納，約 2.07 GB／分 |
-| 1080×1080 | 34.99 | **41.99** | 48.99 | 55.99 | 可容納，約 2.52 GB／分 |
-| 1920×1080 | 62.21 | **74.65** | 87.09 | 99.53 | 壓縮至少 1.64 倍 |
-| 1500×1500 | 67.50 | **81.00** | 94.50 | 108.00 | 壓縮至少 1.78 倍 |
-| 2000×2000 | 120.00 | **144.00** | 168.00 | 192.00 | 壓縮至少 3.16 倍 |
+| 1200×800 | 28.80 | 34.56 | 40.32 | 46.08 | Fits, about 2.07 GB/min |
+| 1080×1080 | 34.99 | 41.99 | 48.99 | 55.99 | Fits, about 2.52 GB/min |
+| 1920×1080 | 62.21 | 74.65 | 87.09 | 99.53 | At least 1.64× compression |
+| 1500×1500 | 67.50 | 81.00 | 94.50 | 108.00 | At least 1.78× compression |
+| 2000×2000 | 120.00 | 144.00 | 168.00 | 192.00 | At least 3.16× compression |
 
-- 1080 方形可以從 2000×1126 選取固定色位的中央視窗。1920×1080 也可從同一候選作裁切。兩者的視角均有變化。
-- 1500 與 2000 方形另需足夠多的真實垂直樣本。從 1334 列放大無法新增感光元件資料。表中另有 6000×4000 和 6000×2000 相關配置，但沒有證據能以 24p 持續供應，也沒有把全解析度記錄列為方案。
-- 若每兩秒停寫 100 ms，其餘時間以 57 MB/s 寫入，60 秒模擬中，1200×800 與 1080 方形的峰值佇列約為 4.34 和 5.57 MB。1920×1080 未壓縮拍一分鐘則積壓約 1.23 GB。此處估算的是所需緩衝，沒有推定機身可用 RAM 容量。
-- 若同時保留本版 24p MOV，僅其視訊就再加約 4.2 MB/s。1080 方形的 12 位資料加這一路視訊已達約 46.19 MB/s。因此首個 RAW 實驗宜先測單一路徑。
+- Both 1080×1080 and 1920×1080 fit within 2000×1126 with a fixed CFA phase and a narrower field of view.
+- Larger squares require more vertical samples. Enlarging 1334 rows cannot supply them. The 6000×4000 and 6000×2000 entries lacked evidence of sustained 24p operation. Full-resolution recording was outside the goal.
+- In an unbounded 60 s model at 57 MB/s with 100 ms pauses every two seconds, 1200×800 and 1080×1080 peaked at about 4.34 and 5.57 MB respectively. Full HD accumulated about 1.23 GB. These estimates say nothing about available RAM.
+- The experimental 24p MOV video stream alone adds about 4.2 MB/s. Recording it alongside 12-bit square RAW would need about 46.19 MB/s. Start with one stream.
 
-### 合成序列與無損壓縮
+### Synthetic clips and lossless compression
 
-實際產生三組 24 幀、12-bit RGGB 的 DNG 序列，各一秒，無音訊。第一組從模擬索引 4 生成 1200×800，其他兩組從模擬索引 3 裁成 1080×1080 與 1920×1080。測試模型使用原廠取槽程式，電腦負責合成圖樣、釋放槽位、裁切、打包和寫檔。畫面、曝光及 D65 測試矩陣均為合成設定，不能用於判斷相機畫質、動態範圍或真機寫速。
+The earlier trial generated three silent 24-frame sequences of 12-bit RGGB DNGs. Map 4 supplied 1200×800 and map 3 supplied the two crops. The firmware fragment selected the slot. The host generated the chart, released the slot, cropped, packed and wrote the file. Exposure and the D65 test matrix were synthetic. These clips cannot establish camera image quality, dynamic range or write speed.
 
-- 所有 72 幀都通過 LibRaw 讀取。以 libtiff 另行拆包，比對 100,800,000 個樣本，差異為 0。FFprobe 能辨識 Bayer 序列。FFmpeg 7.1.6 展開成 16 位再右移 4 位，三段首幀最大差異均為一個 12 位碼值，因此精度檢查採原始 strip。
-- 額外以五個要求尺寸、四種儲存位寬做 20 組隨機打包與拆包，完全一致。DNG 序列有 24 fps 標記，若軟體未讀到請手動指定 24 fps。沒有宣稱完整 CinemaDNG 工作流程相容。
-- 在電腦以 FFV1 做 1920×1080、24p 的無損試驗。四個 Bayer 色位分到四個象限，解碼後逐位元組相同。此種排列供壓縮實驗，並非標準相機 RAW 容器。
+LibRaw read all 72 frames. An independent libtiff check found zero differences across 100,800,000 samples. FFprobe recognised the Bayer sequences. After FFmpeg 7.1.6 expanded the samples to 16 bits and the host shifted them right by four, the maximum discrepancy on each first frame was one 12-bit code. Precision checks therefore use the original strip.
 
-| 合成輸入，12 位碼值 | 每秒實際檔案 MB | 相對 12 位緊密排列 |
+All 20 random packing tests across five sizes and four depths reproduced the input exactly. The DNGs carry a 24 fps tag. Specify the rate manually if necessary. Compatibility with a complete CinemaDNG workflow was not established.
+
+For a host FFV1 test at 1920×1080 and 24p, the four Bayer positions occupied separate quadrants. Decoded bytes matched exactly. This arrangement was specific to the compression experiment.
+
+| Synthetic 12-bit input | File MB/s | Ratio to tightly packed input |
 |---|---:|---:|
-| 測試圖加標準差 4 的雜訊 | 27.82 | 2.68 倍 |
-| 標準差 32 | 47.63 | 1.57 倍 |
-| 標準差 128 | 61.79 | 1.21 倍 |
-| 全部樣本獨立均勻隨機 | 79.35 | 0.94 倍 |
+| Chart with noise standard deviation 4 | 27.82 | 2.68× |
+| Standard deviation 32 | 47.63 | 1.57× |
+| Standard deviation 128 | 61.79 | 1.21× |
+| Independent uniform samples | 79.35 | 0.94× |
 
-上述雜訊級別沒有對應到任何 ISO。只有第一項低於 45.6 MB/s。無損壓縮率隨場景改變，而且未證明相機能即時執行 FFV1。
+The noise levels have no ISO calibration. Only the first case fell below 45.6 MB/s. Lossless compression depends on scene content. Real-time FFV1 on the camera remains unproven.
 
-## 3｜普通與 Log 能否到 4K
+## 3. Standard and Log UHD
 
-[GRMod 的支援清單](https://github.com/Maxwooow/Ricoh-GRMod)把 4K 24p／30p 的實作列在 GR IV 1.20／1.21。[其影像管線說明](https://github.com/Maxwooow/Ricoh-GRMod/blob/main/docs/gr4-movie-internals.md)指出 IV 的 4K 使用索引 0x12，即十進位 18。對兩份輸入作了三個交叉檢查。
+The earlier report cites [GRMod](https://github.com/Maxwooow/Ricoh-GRMod) for GR IV 1.20 and 1.21 UHD at 24p and 30p. Its [movie pipeline notes](https://github.com/Maxwooow/Ricoh-GRMod/blob/main/docs/gr4-movie-internals.md) identify IV index 0x12, decimal 18. Three checks used the supplied inputs.
 
-1. IV 1.21 的 Kb636 表在索引 18 建立 4592×2584 的中間尺寸，取樣間距為 1×1。這是讀出相關尺寸，最終的 4K 檔案是 3840×2160。IV 的另一套 Kb588 表在同位置沒有該尺寸。
-2. IIIx 1.71 初始化只有 18 個項目。橫、縱間距函式都只接受索引 0 至 17。測試 46 個模式選擇值，合法分支均未回傳 18。**把 GR IV 的 4K 模式編號照搬到 IIIx 會走到錯誤分支。**
-3. 兩機都有長度 15,212 bytes、完全相同且含 3840×2160／30／60 的資料區塊。共用資料無法證明 IIIx 的感光元件、ISP 和編碼器已能連續輸出該格式。
+1. The IV 1.21 Kb636 table creates a 4592×2584 intermediate format at index 18 with pitch 1×1. The intended UHD file is 3840×2160. The Kb588 table lacks this entry.
+2. The IIIx initialises only indices 0 to 17. Both pitch functions reject 18 and none of the valid branches across 46 selectors returns it.
+3. Both images contain an identical 15,212-byte region with UHD presets including 30 and 60 fps. This establishes no sustained sensor, ISP or encoder capability on the IIIx.
 
-| 目標 | 每秒輸出像素 | 相對 1080p60 | 普通／GR-Log 結果 |
+| Target | Pixel rate | Relative to 1080p60 | Host result for each grey curve |
 |---|---:|---:|---|
-| UHD 24p | 199.07 MP | 1.6 倍 | 桌機兩種灰階曲線各編出 24 幀，機身未驗證 |
-| UHD 30p | 248.83 MP | 2.0 倍 | 桌機兩種灰階曲線各編出 30 幀，機身未驗證 |
+| UHD 24p | 199.07 MP/s | 1.6× | 24 frames encoded |
+| UHD 30p | 248.83 MP/s | 2.0× | 30 frames encoded |
 
-桌機測試由合成的 3840×2160 灰階圖及 x264 完成，用於檢查曲線與輸出格式。像素比不能直接換算為處理器負載。Log 只調整亮度編碼，無法提供缺少的讀出模式。現有證據不支持把普通或 Log 4K 列為 IIIx 可用功能，也不足以斷言硬體永遠做不到。
+The host used synthetic greyscale frames and x264. Pixel rate does not directly predict processor load. Log changes the tone curve and cannot supply a missing readout mode. The earlier results left in-camera capability unresolved.
 
-## 4｜色彩與 ND 整合
+## 4. Colour and ND integration
 
-| IIIx 借用位置 | 實驗內容 | 核對方式 |
+| IIIx position | Experiment | Checks |
 |---|---|---|
-| Bleach Bypass | Cinema Yellow，三段 | GR IV 1.21 RGB 曲線、矩陣及 12 色相區 × 5 層 |
-| Retro | Cinema Green，三段 | 同一套驗證，使用 Green 專屬資料 |
-| Vivid | GR-Log v2 | 用 IIIx 1.71 的標準階調重新求逆及合成 |
-| 影片 ND On／Off | 手動及其餘影片曝光模式共用既有開關 | 影片旗標、設定有效性、鎖定和忙碌狀態 |
+| Bleach Bypass | Three Cinema Yellow strengths | IV RGB curves, matrix and 12 hue sectors × 5 levels |
+| Retro | Three Cinema Green strengths | The same checks with Green data |
+| Vivid | GR-Log v2 | Inversion and composition of the IIIx standard tone curve |
+| Movie ND On/Off | Existing switch in manual and other movie exposure modes | Movie flag, valid settings, locks and busy states |
 
-**色彩驗證。** GR IV 原廠混合函式共六組，每組 3×256 個取樣均符合獨立運算。將 IV 色彩矩陣相對於 IV Standard 正規化後，再乘 IIIx Standard。IIIx 的階調及色相參數寫入函式在模擬中讀回 Yellow、Green 各 540 個係數，所有欄位吻合。這不保證兩機感光元件與白平衡的實際呈色相同。
+All six IV mixer outputs matched independent calculations for three channels of 256 samples. The IV matrix was normalised to IV Standard and combined with IIIx Standard. The IIIx functions read back all 540 coefficients for each look. Real sensor response and white balance can still differ.
 
-**操作假設。** 本版保留原選單名稱。Yellow 內部 0／1、2、3 分別映射至第一、二、三段，Green 的 0–4、5–6、7–8 分別映射至三段。這是本版自訂對應。為容納完整資料，實驗版借用九個 Cross Processing 曲線區塊，停用該特效的原曲線切換。色彩位置也可能影響拍照。ND 的修改則限定錄影狀態，不新增按鍵、熱鍵或自動 ND。未啟用影片 AA 模擬器。
+Menu names were unchanged. Yellow values 0–1, 2 and 3 map to its three strengths. Green uses 0–4, 5–6 and 7–8. The experiment reuses nine Cross Processing curve blocks and disables the original switching for that effect. These look changes may also affect stills. ND changes apply only in movie mode. No new button, shortcut, automatic ND or movie AA simulation was introduced.
 
-**Log 與碼率。** 採用中性調整與關閉高光修正的模型，18% 灰約落在 61.37% 正規化訊號。曲線的設計範圍不代表新增感光元件動態範圍。保留上一版手動錄影的碼率設定，原廠函式在 24／30／60p 回傳的目標依序為 33.6／42／42 Mbps。未加入上游完整 Stage 11 的額外顆粒、介面與 24p 碼率修改。GR-Log 仍走已處理影片路徑。
+With neutral controls and highlight correction off, 18% grey reached about 61.37% of the normalised signal. The curve adds no sensor dynamic range. The manual movie experiment targets 33.6, 42 and 42 Mbps at 24p, 30p and 60p respectively. It omits the additional upstream Stage 11 grain, interface and 24p rate changes. GR-Log remains a processed video path.
 
-**整合驗證。** 兩種套用順序所得映像逐位元組相同。773 個色彩選取案例、4,624 個限制於影片狀態的 ND 案例、56 個色彩與 ND 組合及 21 項回歸檢查通過。每次測試的設定、暫存物件和刷新條件由主機建立。實際 UI 更新、連續 AE、色調切換時的同步、光學 ND 是否移動及錄影熱穩定性均待驗證。
+Applying the changes in either order gave identical bytes. The earlier run passed 773 look selections, 4,624 movie ND cases, 56 combined cases and 21 regression checks. Host objects and refresh conditions cannot verify live UI updates, continuous AE, transition synchronisation, physical ND movement or thermal stability.
 
-原始參考為 [Cinema Recipe + Log](https://github.com/fufuNsoup/GRIIIx-cinema-recipe-log) 與 [GR III／IIIx Look Editor](https://github.com/judgem00/gr3-look-editor)。[IIIx 官方下載頁](https://www.ricoh-imaging.co.jp/english/support/digital/gr3x_s.html)與 [IV 官方下載頁](https://www.ricoh-imaging.co.jp/english/support/digital/gr4_s.html)的軟體授權條款第 4 項限制修改及逆向工程。Git 版本庫不追蹤韌體。此私人移交包在 local/inputs 保留機主提供的兩份原始 ZIP，沒有安裝器或改版映像。
+The original references include [Cinema Recipe + Log](https://github.com/fufuNsoup/GRIIIx-cinema-recipe-log) and [GR III/IIIx Look Editor](https://github.com/judgem00/gr3-look-editor). The earlier report flagged clause 4 of the terms on the [IIIx](https://www.ricoh-imaging.co.jp/english/support/digital/gr3x_s.html) and [IV](https://www.ricoh-imaging.co.jp/english/support/digital/gr4_s.html) download pages concerning modification and reverse engineering. See [NOTICE](../NOTICE). The owner's two ZIPs remain outside Git. There is no installer or modified firmware distribution.
 
-## 5｜下一個有判別力的實機測試
+## 5. Camera test proposed at baseline
 
-優先確認索引 4 或 16 在錄影時能否連續交付獨立 Bayer 畫面。判斷依據包括同機位 3∶2 靜態參考的邊界、運動物體的連續性、每幀時間戳、列距與色位、飽和及黑位。需要區分擷取 24 次和取得 24 個不同曝光時刻。
+Check whether map 4 or 16 can supply distinct Bayer exposures during recording. Compare the boundaries with a fixed-viewpoint 3∶2 still and use motion, per-frame timestamps, row stride, CFA phase, saturation and black level to assess independence and layout.
 
-若視角符合要求，先做 1200×800 的 10 秒 240 幀完整性驗證，再延長至一分鐘觀察緩衝峰值及寫入停頓。若只有 16∶9 的來源，應改測 1080 方形裁切及 Full HD 壓縮，並清楚保留「非全片門」的限制。在有真機樣本前，所有樣本及壓力測試都只代表電腦模型。
+If coverage is adequate, test 240 frames over 10 seconds at 1200×800, followed by one minute to measure buffering and stalls. If only a widescreen source is available, test the square crop and Full HD compression and report the loss of coverage.

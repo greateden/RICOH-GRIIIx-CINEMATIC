@@ -1,15 +1,13 @@
 """Read-only GR update decoder, based on the frame format documented in
 judgem00/gr3-look-editor/fwpack/grfw.py. Does not write a firmware image.
 """
-from __future__ import annotations
 import hashlib
-from collections import Counter
-from pathlib import Path
-from struct import unpack_from
-from zipfile import ZipFile
-from dataclasses import dataclass
 import sys
-from struct import iter_unpack
+from collections import Counter
+from dataclasses import dataclass
+from pathlib import Path
+from struct import iter_unpack, unpack_from
+from zipfile import ZipFile
 
 
 def sha(b):
@@ -131,11 +129,11 @@ def decompress(data, model):
 
 
 def inspect(path, model):
-    raw = read_file(Path(path),model)
+    raw = read_file(path,model)
     image, counts, container_sum, image_sum = decompress(raw,model)
     summary = dict(model=model.name, version=model.version,
                    built=raw[88:112].rstrip(b'\0').decode(),
-                   binary_bytes=len(raw), binary_sha256=sha(raw),
+                   binary_bytes=len(raw), binary_sha256=model.bin_hash,
                    image_bytes=len(image), image_sha256=sha(image),
                    container_sum=container_sum, image_sum=image_sum,frames=counts)
     return image,summary

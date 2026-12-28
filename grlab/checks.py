@@ -1,10 +1,11 @@
 """Independent readback of the simulated recipe layout and mode control."""
-from .imaging import ImageTest, require, sha, TEMP, SITE, RATE, EXIT
-from .recipes import CM3, MA3, MA4, LIB, ACTIVE, matrix
+from .imaging import ImageTest, TEMP, SITE, RATE, EXIT
+from .reader import require, sha
+from .recipes import CM3, MA3, MA4, LIB, matrix
 from .bench import observe
 
 
-def check_color(z,v,meta):
+def check_colour(z,v,meta):
     counts={}
     for slot in (18,19,22,23):
         donor=19 if slot==19 else 18

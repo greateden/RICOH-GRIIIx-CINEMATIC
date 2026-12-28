@@ -1,10 +1,7 @@
-"""Purpose-limited A32 interpreter for the GR IIIx 1.71 video and ND experiment.
-No native execution, OS, hardware models or firmware output. Only the listed
-basic blocks run. All data inputs / in-flight AE states are artificial.
-"""
-from __future__ import annotations
+"""Trace movie and ND requests with sparse AE state and checked stack restores."""
 from itertools import product
-from .video171 import REF171, dest, loc, word, require
+from .reader import require
+from .video171 import REF171, dest, loc, word
 
 AE, PREFS, MODEL, SAVED, INFO = 0x10000, 0x20000, 0x30000, 0x40000, 0x50000
 END = 0x11111110
@@ -19,7 +16,7 @@ class Trace:
         self.r[14]=END
         self.z=self.gt=self.hi=False
         self.stack=[]
-        self.visited=[]
+        self.getter_calls=0
 
     def run(self, start, stops, skip=None, osd_mocks=False):
         pc=start
@@ -35,7 +32,8 @@ class Trace:
                 self.r[0]=MODEL if pc==REF171.user_model else 0x9999
                 pc=self.r[14]
                 continue
-            self.visited.append(pc)
+            if pc == REF171.nd_getter:
+                self.getter_calls += 1
             w=word(self.image,pc)
             cond,op=w>>28,w & 0xFFFFFFF
             allow={0:self.z, 1:not self.z, 8:self.hi, 9:not self.hi, 12:self.gt, 14:True}
@@ -116,8 +114,7 @@ def observe(image, *, fixed, movie, setting, saved, current, present=True,
                   SAVED+0x38:saved, AE+0x562C:current, AE+0x555B:lock,
                   AE+0x5694:flags, AE+0x5690:current, AE+0x5684:busy,
                   AE+0x5558:requested, AE+0x5691:requested, AE+0x555A:0,AE+0x5559:0})
-    # Execute the real choice of path, with its flag supplied by the test.
-    # Skip only unrelated instructions (stack checks, other exposure fields).
+    # Skip stack checks and unrelated exposure fields.
     path=t.run(0x53456CE8,{0x53456D24,0x53456D98},
                {0x53456CEC:0x53456CF0,0x53456CF8:0x53456D00,0x53456D08:0x53456D10,
                 0x53456D14:0x53456D20})
@@ -127,11 +124,9 @@ def observe(image, *, fixed, movie, setting, saved, current, present=True,
         require(t.mem[AE+0x562C]==requested,"Fixed bookkeeping lost")
     else:
         require(settings_present,"The stock getter needs its AE settings object")
-        # Real argument setup + actual 1.71 getter, not a stubbed getter.
         t.run(0x53456E00,{0x53456E14})
-        require(t.visited.count(REF171.nd_getter)==1,"Stock getter must run once")
-        # Omit unrelated loads/stores in the following block. Run the real
-        # stock gate at 0x5366a060, which returns zero on this build.
+        require(t.getter_calls==1,"Stock getter must run once")
+        # The stock gate at 0x5366a060 returns zero on this build.
         t.run(0x53456E5C,{0x53456D60,0x53456E88,0x53456F30,0x53456EEC},
               {0x53456E60:0x53456E6C,0x53456E74:0x53456E78,0x53456E98:0x53456EA0,
                0x53456EA4:0x53456EB4,0x53456EB8:0x53456EBC})
@@ -142,14 +137,12 @@ def observe(image, *, fixed, movie, setting, saved, current, present=True,
 
 
 def movie_checks(before, after):
-    counts={"mode_selection":0,"live_mode":0,"overlay":0}
     for image,patched in [(before,False),(after,True)]:
         for movie in (0,1):
             t=Trace(image,movie)
             t.r[3]=PREFS
             pc=t.run(0x53273A2C,{0x53273A9C,0x53273A38})
             require((pc==0x53273A9C)==(movie==1 and not patched),"P selection")
-            counts["mode_selection"]+=1
     for movie,mode,previous in product((0,1), (0,1,2,3,5), (0,5)):
         t=Trace(after,movie)
         t.r[0]=AE
@@ -157,30 +150,24 @@ def movie_checks(before, after):
         t.run(loc('ae_call'),{REF171.frame_ae})
         require(t.r[14]==loc('ae_call')+4 and t.mem[INFO+0x8e]==(5 if movie and mode==5 else previous),
                 "Unexpected per-frame mode")
-        counts["live_mode"]+=1
     for movie,site in product((0,1),('osd_tv','osd_av')):
         t=Trace(after,movie)
         t.r[0],t.r[4]=AE,23
         pc=t.run(loc(site),{REF171.osd_predicate,loc(site)+4},osd_mocks=True)
         require(t.r[4]==23 and (pc,t.r[0])==((loc(site)+4,1) if movie else (REF171.osd_predicate,AE)),
                 "Unexpected shutter/aperture visibility predicate")
-        counts["overlay"]+=1
-    return counts
 
 
-def run_tests(stock,video,merged):
-    counts=movie_checks(stock,merged)
-    nd_counts={"settings_path":0,"fixed_path":0,"missing_ae_object_fixed":0}
-    examples=[]
+def check_direct_nd(video, direct):
+    """Count the ND cases for the original, unguarded comparison."""
+    count = 0
     for fixed in (False,True):
         for setting in (1,2):
-            stale=1-int(setting==1)
+            stale=int(setting==2)
             situation=dict(fixed=fixed,movie=1,setting=setting,saved=stale,current=stale)
             start=observe(video,**situation)
-            result=observe(merged,**situation)
+            result=observe(direct,**situation)
             require(start==(stale,0) and result==(1-stale,1),"Stale movie ND regression")
-            examples.append(dict(path="fixed" if fixed else "settings",choice="On" if setting==1 else "Off",
-                                 prior=stale,video_only=list(start),video_plus_nd=list(result)))
         for movie,present,setting,saved,current,lock,flags,busy in product(
                 (0,1),(False,True),(1,2),(0,1),(0,1),(0,1),(0,1,2,4,5),(0,1)):
             args=dict(fixed=fixed,movie=movie,present=present,setting=setting,saved=saved,current=current,
@@ -189,25 +176,23 @@ def run_tests(stock,video,merged):
             wanted=int(setting==1) if movie and present else saved
             expected=wanted if ok else current
             flag=int(ok and not busy and current!=wanted)
-            require(observe(merged,**args)==(expected,flag),f"AE mismatch {args}")
-            nd_counts["fixed_path" if fixed else "settings_path"]+=1
+            require(observe(direct,**args)==(expected,flag),f"AE mismatch {args}")
+            count += 1
     for movie,present,setting,current in product((0,1),(False,True),(1,2),(0,1)):
         want=int(setting==1) if movie and present else current
-        result=observe(merged,fixed=True,movie=movie,present=present,setting=setting,saved=0,
+        result=observe(direct,fixed=True,movie=movie,present=present,setting=setting,saved=0,
                        current=current,settings_present=False)
         require(result==(want,int(want!=current)),"Missing settings object")
-        nd_counts["missing_ae_object_fixed"]+=1
-    return dict(nd_combinations=sum(nd_counts.values()), nd_breakdown=nd_counts,
-                video_control_cases=counts, stale_examples=examples,
-                observation=["requested_nd","request_flag"], actuators_simulated=False,
-                continuous_recording_tested=False, full_ae_loop_tested=False)
+        count += 1
+    return count
 
 
 def test_movie_guard(stock,video,direct,guarded):
-    """Compare the stricter policy against the unmodified behavior of each
-    branch, including stale values, mode transitions, locks, and missing data.
+    """Compare the stricter policy against the unmodified behaviour of each
+    branch, including stale values, mode transitions, locks and missing data.
     """
-    require(movie_checks(stock,guarded)==movie_checks(stock,direct),"Video controls differ")
+    movie_checks(stock, direct)
+    movie_checks(stock, guarded)
     checks=dict(valid_movie=0,fallback=0,all_byte_values=0,missing_settings=0)
     for fixed in (False,True):
         for movie,present,setting,saved,current,requested,lock,flags,busy in product(

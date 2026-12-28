@@ -1,21 +1,23 @@
-请接手当前目录的 Ricoh GR IIIx 视频研究。你没有此前对话的记忆，项目内的代码、输入和实验记录已经足够开始。直接做实验、修改代码并验证，用中文简洁汇报。
+# Research brief
 
-目标机是带内置 ND 的 GR IIIx，固件 1.71。GR IV 1.21 只做对照。我想尽量复用相机已经能做的事，优先实现改动小、证据充分的方案。保持项目便于普通研究员阅读，单人推进即可。把新发现和复现办法写在相关实验旁，不要添加多代理配置、冗长规划或重复报告。
+Continue the Ricoh GR IIIx video study in this directory. Use the repository as the record shared between sessions. Run experiments, edit the code and verify the results. Report concisely in Chinese. Use British English throughout the repository.
 
-先看 README.md 与 docs/experiments.md，检查 git status，运行 python3 run.py check 和 python3 run.py replay。工作区的 local/inputs 是我的原始 ZIP，local/samples 是合成测试图。保留已有改动、原始文件和基线。若缺少输入，可先用 evidence/baseline.json 完成不依赖固件的实验。
+The target is the standard GR IIIx with built-in ND and firmware 1.71. Use the GR IV 1.21 for comparison only. Prefer existing camera functions and readout modes, small changes and strong evidence. Work individually. Keep the project accessible to researchers. Record findings and reproduction steps beside the relevant experiments. Avoid multi-agent configuration, long plans and duplicate reports.
 
-**4K 录制**
+Read [the README](../README.md) and [the experiment index](experiments.md) in full. Check `git status`, then run `python3 run.py check` and `python3 run.py replay`. Preserve existing edits, the original ZIPs in `local/inputs`, the synthetic frames in `local/samples` and the baseline. If inputs are missing, start with experiments that can use `evidence/baseline.json` alone.
 
-分别研究普通和 GR-Log v2 的 3840×2160 24p、30p。先看 grlab/liveview.py 的 mode_check、map_trial 和 pitch_comparison。IIIx 的模式 10、11 在几何上够大，选择值是 29、30。查这些选择值的调用方、录像状态下的可达性、实际读出节奏、ISP 输出与编码器接收尺寸。若它们仅限拍照或无法提供足够帧率，记录能复查的证据。IV 的索引 18 不适用于 IIIx。共同的编码参数、插值放大和桌机 x264 测试都不能证明机内原生 4K。尽量给出一个能重复运行的判别实验。
+## UHD recording
 
-**去马赛克之前的 Bayer RAW 24p**
+Investigate standard and GR-Log v2 recording separately at native 3840×2160, at both 24p and 30p. Start with `mode_check`, `map_trial` and `pitch_comparison` in `grlab/liveview.py`. On the IIIx, selectors 29 and 30 return maps 10 and 11, which are large enough geometrically. Trace their callers, availability during recording, actual readout cadence, ISP output and encoder input dimensions. Document reproducible evidence of any restriction to still photography or insufficient frame rate. IV index 18 does not apply to the IIIx. Shared codec parameters, upscaling and desktop x264 trials cannot establish native in-camera UHD. Provide a repeatable test that distinguishes the alternatives wherever possible.
 
-最终目标是传感器路径真正提供 14 位数据，同时研究 10、12、14 位。先以现有 12 位存储路径验证帧的来源与连续性。分别记录 ADC 或上游有效精度、缓冲区实际布局和文件位宽。12 位补零写成 14 位不算成功。低位变化本身也不能证明 ADC 精度。
+## Pre-demosaic Bayer RAW at 24p
 
-优先用模式 4、16 的 2000×800 保相位选样到 1200×800，检查 3∶2 全视角假设。再用模式 3、15 的 2000×1126 作 1080×1080 偶数起点裁切。1920×1080 是次要目标。不要为 1500×1500、2000×2000 新增读出模式，也不要把 6000×4000 作为录制目标。只在找到可直接复用的现成路径时再考虑更大的方形。
+Aim for genuine 14-bit data from the sensor path. Investigate 10, 12 and 14 bits. First test frame provenance and continuity with the existing 12-bit storage path. Record ADC or upstream precision, actual buffer layout and file depth separately. Padding 12-bit values to 14 bits does not qualify. Variation in the low bits alone cannot establish ADC precision.
 
-**近期实现**
+Prioritise phase-preserving selection from 2000×800 on maps 4 and 16 to 1200×800. Check the hypothesis of a full 3∶2 field of view. Next, use an even-origin 1080×1080 crop from 2000×1126 on maps 3 and 15. Treat 1920×1080 as secondary. Do not add modes for 1500×1500 or 2000×2000, or target 6000×4000 recording. Revisit larger squares only if an existing path can be reused directly.
 
-最有价值的近期实现是让当前同步的四槽模型暴露帧重复、覆写和写卡停顿。先核对 one_shot 为什么一次请求只触发一次，以及模式 4 的描述符和诊断长度为什么相差三行。基于 virtual.py 加入独立生产与消费、有限队列、序号、时间戳和停写测试。以 10 秒 240 帧起步，再测 60 秒。报告输入帧、独立帧、丢帧、重复、队列峰值和积压，区分模拟时序与真机结果。若发现更直接的现成录影路径，优先验证它。
+## Immediate implementation
 
-保留 Cinema Yellow / Green、GR-Log v2、手动录影和影片 ND 的回归测试。每次围绕一个可判定的问题做小改动，提供运行命令、结果和反例。不要覆盖原有证据，不要提交 local/ 或上传私人固件。本次只在本地做离线研究，不刷机、不改变设备。没有实机时明确还有哪些结论待测，继续完成能独立验证的部分。结束时说明你改了什么，哪些测试已通过，哪些假设已排除，以及最值得做的下一项实机测量。
+Make the synchronous four-slot model expose repeated frames, overwrites and card stalls. First establish why one request fires only once in `one_shot` and why the map 4 descriptor and diagnostic length differ by three rows. Extend `virtual.py` with independent production and consumption, a bounded queue, sequence numbers, timestamps and stalls. Start with 240 frames in 10 seconds, then run for 60 seconds. Report inputs, distinct frames, losses, repeats, peak queue use and backlog. Separate simulated timing from camera results. If a more direct recording path emerges, test it first.
+
+Retain regression coverage for Cinema Yellow and Green, GR-Log v2, manual movie exposure and movie ND. Address one testable question at a time. Include commands, results and counterexamples. Preserve existing evidence. Never commit `local/` or upload private firmware. Work locally and offline. Do not flash or alter a device. Complete all independently testable work and identify the remaining camera measurements. Finish with the changes, tests passed, hypotheses ruled out and the most valuable next camera measurement.

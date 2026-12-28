@@ -1,17 +1,23 @@
-"""Extra tests that do not require a device. Use the original stock zip files."""
+"""Integration checks against both original firmware archives."""
+import csv
+import json
 import unittest
 from pathlib import Path
 from grlab.reader import inspect,GR3X,GR4
-from grlab.imaging import View, ImageTest, SITE, TEMP
-from grlab.recipes import build,CM3,MA3,Plan,END
+from grlab.imaging import View, ImageTest, SITE
+from grlab.recipes import build,CM3,MA3,Plan
 from grlab.logv2 import generate,decoder
 from grlab.liveview import byte_count,mode_check
 from grlab.budget import backlog
-from grlab.checks import check_selector,check_color
+from grlab.checks import check_selector,check_colour
 from grlab.video171 import loc
+from grlab.movie import routes
+from grlab.stream import results
+from grlab.diagnostics import handoff
 
 
 INPUTS = Path(__file__).resolve().parents[1] / "local" / "inputs"
+EVIDENCE = INPUTS.parents[1] / "evidence"
 iii = INPUTS / "gr3x_v171.zip"
 iv = INPUTS / "gr4_v121.zip"
 
@@ -55,7 +61,7 @@ class Checks(unittest.TestCase):
         b=bytearray(self.z.image)
         b[self.z.offset(self.z.w(self.z.w(self.z.w(MA3+18*4)+8)+16))]^=1
         with self.assertRaisesRegex(ValueError,'MA fetch'):
-            check_color(View(b,'IIIx'),self.v,self.m)
+            check_colour(View(b,'IIIx'),self.v,self.m)
 
     def test_decoder(self):
         for standard in (False,True):
@@ -80,3 +86,32 @@ class Checks(unittest.TestCase):
     def test_stall(self):
         self.assertEqual(backlog(1440000,57,pause_ms=100),(4.335,0))
         self.assertAlmostEqual(backlog(3110400,57)[1],1058.976)
+
+    def test_movie_and_bayer_routes(self):
+        observed = routes(self.u, self.v)
+        self.assertEqual(observed, json.loads((EVIDENCE / 'routes.json').read_text()))
+        self.assertTrue(observed['log_v2_matches_stock'])
+        self.assertTrue(observed['start_matches_change'])
+        self.assertEqual([(r['selector'], r['map']) for r in observed['non_movie']],
+                         [(6, 4), (29, 10), (30, 11), (36, 16), (38, 4)])
+        self.assertFalse(observed['uhd_fields_change_codec_sizes'])
+        for row, selector in zip(observed['movie'], [1, 2]):
+            self.assertEqual((row['selector'], row['map']), (selector, 3))
+            self.assertEqual(row['sizes'], [1920, 1080, 1920, 1088])
+        for key in ('29', '30'):
+            self.assertGreater(min(observed['sync'][key]['period_us']), 1000000/24)
+        self.assertEqual(observed['bayer']['lengths']['4']['request_terms'], [8, 800, 4])
+        self.assertIsNone(observed['bayer']['precision']['upstream_bits'])
+
+    def test_rearm_requires_an_event(self):
+        # The second toggle cancels an outstanding request.
+        self.assertEqual(handoff(self.u, [0, 64, 0, 64], {0, 1, 2}), ([3], [0, 1]))
+        calls, released = handoff(self.u, [64]*240, range(240))
+        self.assertEqual(calls, list(range(240)))
+        self.assertEqual(released, [0, 1, 2, 3]*60)
+
+    def test_stream_evidence(self):
+        ref = json.loads((EVIDENCE / 'baseline.json').read_text())
+        rows = [{k: str(v) for k, v in r.items()} for r in results(self.u, ref)]
+        with (EVIDENCE / 'stream.csv').open(newline='') as f:
+            self.assertEqual(rows, list(csv.DictReader(f)))

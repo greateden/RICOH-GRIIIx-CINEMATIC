@@ -3,7 +3,8 @@ import math
 from bisect import bisect_left
 from pathlib import Path
 from struct import pack
-from .imaging import tone, require, sha
+from .imaging import tone
+from .reader import require, sha
 
 
 def inverse(y,b):

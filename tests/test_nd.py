@@ -16,7 +16,7 @@ class Regression(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.s,_=inspect(iii,GR3X)
-        cls.v,cls.d,_=experiment(cls.s)
+        cls.v,_=experiment(cls.s)
         cls.code=movie_only()
         cls.g=apply_group(cls.s,cls.v,ND,cls.code)
 

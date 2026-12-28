@@ -1,10 +1,9 @@
-"""In-memory IIIx 1.71 recipe trial. Source inputs are pinned by lab.py.
-No packing, checksumming of modifications, device calls or filesystem output.
-"""
+"""Lay out the Cinema and Log curves in a copy of the IIIx image."""
 from fractions import Fraction
 from struct import pack
-from .imaging import SITE, TEMP, ImageTest, View, cinema_curves, require, sha
-from .video171 import branch, literal, as_bytes, NAMES, loc, movie_only
+from .imaging import SITE, cinema_curves
+from .reader import require, sha
+from .video171 import MAP, as_bytes, branch, literal, loc
 
 MA3,MA4=0x55018f48,0x55054554
 CM3,CM4=0x55018fec,0x55054800
@@ -14,7 +13,7 @@ YELLOW,GREEN,VIVID,STD=18,19,12,11
 ACTIVE=(12,18,19,22,23)
 
 
-def normalize(a,b,c):
+def normalise(a,b,c):
     """Compute a @ inv(b) @ c with rational arithmetic, then Q13 rows."""
     d=[[Fraction(x) for x in b[p:p+3]+c[p:p+3]] for p in (0,3,6)]
     for i in range(3):
@@ -32,7 +31,7 @@ def normalize(a,b,c):
 
 def matrix(v,table,s):
     x=v.nums(v.w(v.w(table+4*s)+4),9,'h')
-    require(all(sum(x[i:i+3])==8192 for i in (0,3,6)),'Not Q13 normalized')
+    require(all(sum(x[i:i+3])==8192 for i in (0,3,6)),'Not Q13 normalised')
     return x
 
 
@@ -88,7 +87,7 @@ class Plan:
     def apply(self,src):
         end=0
         out=bytearray(src)
-        video=[(self.u.offset(loc(k)),len(movie_only()[k])) for k in NAMES]
+        video=[(self.u.offset(loc(k)),region[2]) for k,region in MAP.items()]
         for p,b,name in sorted(self.changes):
             require(end<=p and src[p:p+len(b)]==self.u.image[p:p+len(b)],'Overlap '+name)
             require(all(p+len(b)<=a or p>=a+n for a,n in video),'Video overlap')
@@ -105,17 +104,17 @@ def build(u,v,log):
     std=u.w(CM3+4*STD)
     vivid=u.w(CM3+4*VIVID)
     require(u.read(std,4)==u.read(vivid,4) and u.read(std+8,76)==u.read(vivid+8,76),'Vivid template')
-    plan.put(CM3+4*VIVID,as_bytes(std),'Log standard color')
+    plan.put(CM3+4*VIVID,as_bytes(std),'Log standard colour')
     common=None
     anchors=(matrix(v,CM4,STD),matrix(u,CM3,STD))
     triples=[[plan.curve(log[0],'log')]*3]
     meta={}
     for s,dests in [(YELLOW,(18,22,23)),(GREEN,(19,))]:
         name='Yellow' if s==YELLOW else 'Green'
-        mat=normalize(matrix(v,CM4,s),*anchors)
+        mat=normalise(matrix(v,CM4,s),*anchors)
         tpl=bytearray(u.read(std,84))
         tpl[4:8]=as_bytes(plan.at+84)
-        cm=plan.add(bytes(tpl)+pack('<9hxx',*mat),name+' color')
+        cm=plan.add(bytes(tpl)+pack('<9hxx',*mat),name+' colour')
         a,b,c,_,d,e=v.nums(v.w(MA4+s*4),6)
         old=u.nums(u.w(MA3+s*4),6)
         require(v.read(e,18)==u.read(old[5],18),'YCC')

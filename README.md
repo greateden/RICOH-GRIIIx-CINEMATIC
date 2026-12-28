@@ -1,29 +1,47 @@
-# Ricoh GR IIIx 1.71 · 4K 与 Bayer RAW
+# RICOH GRIIIx CINEMATIC!
 
-研究普通 ND 版 GR IIIx 能否沿用现有读出模式，录制 **UHD 24/30p** 或 **24p Bayer RAW**。GR IV 1.21 用于对照。现有证据来自固件片段模拟和合成样本，尚无机身实录。
+**Independent, unofficial research on the Ricoh GR IIIx 1.71.** This project has no affiliation with or endorsement from Ricoh or Ricoh Imaging. It provides offline experiments, synthetic tests and results. It includes no firmware image, installer or camera update.
 
-| 方向 | 已知 | 下一步 |
+> [!WARNING]
+> **Do not flash or install anything from this project on a camera.** Ricoh's [GR IIIx](https://www.ricoh-imaging.co.jp/english/support/digital/gr3x_s.html) and [GR IV](https://www.ricoh-imaging.co.jp/english/support/digital/gr4_s.html) firmware terms prohibit modification and reverse engineering. The [project licence](LICENSE) grants no rights to Ricoh firmware or trademarks. Read the [disclaimer](DISCLAIMER.md) and [third-party notices](NOTICE) before using the code.
+
+**Licence.** The authors reserve their rights in the original research and code. The two upstream projects retain their [MIT terms](NOTICE). See [LICENSE](LICENSE) for the scope of each.
+
+## UHD and Bayer RAW
+
+Can the GR IIIx with built-in ND record native UHD or 24p Bayer RAW using its existing readouts? We tested parts of the firmware in memory and used synthetic frames to model recording. **There are no camera recordings.**
+
+| Target | Finding | Next measurement |
 |---|---|---|
-| 4K 普通 / GR-Log v2 | IIIx 没有 IV 的模式 18。只有 10、11 的有效尺寸够大 | 查选择值 29、30 在录像时是否可达，以及如何送到编码器 |
-| 1200×800 全视角候选 | 模式 4、16 为 2000×800，间距 3×5 | 确认 24 个独立帧、全视角及源位宽 |
-| 1080×1080 方形 | 模式 3、15 可作中心裁切 | 先验证 12 位连续取帧，保留 Bayer 相位 |
+| Native UHD at 24p | Maps 10 and 11 can supply a central 3840×2160 window geometrically. A separate driver test matches the GR IV UHD index 13. Even 2160 rows take about 60.8 ms at the current line time. | Find a wide readout below 19.29 µs per line and verify the complete encoder configuration. |
+| 1200×800 RAW | The ordinary 24p transition replaces maps 4 and 16 with map 3. Retaining the earlier selector in test RAM preserves 2000×800 in both messages. The selected 12-bit output needs 34.56 MB/s. | Compare all four edges with a fixed-view still DNG if either map survives on camera. |
+| 1080×1080 RAW | First candidate on map 3. Crop at (460, 22) before the movie margins reduce the source to 1800×1014. | Check independent exposures, Bayer access and slot release. |
+| 16∶9 RAW | At exact 24 Hz, **1440×810** and the square each need 41.9904 MB/s. Both pass the reserved 12-bit model. **1632×918** requires the full assumed card speed. | Measure sustained writes, pauses and copy time. |
 
-**RAW 最终目标是真实 14 位。** 10 位用于带宽对照，12 位是目前的存储基线。14 位紧密打包时，1200×800 需要 40.32 MB/s，1080 方形需要 48.99 MB/s。暂按 45.6 MB/s 预算，机身持续速度待测。1920×1080 作为压力测试。1500 和 2000 方形暂缓，不为它们新增读出模式。
+The 60 s model assumes a 57 MB/s writer, a 20% reserve, 100 ms pauses every two seconds and four independent copies. It needs **1440 distinct exposures**. The 24p movie fields say 24000/1001. A slower source can repeat frames even when every write succeeds. The default still setup matches the 14-bit selection. Live View retains a 12-bit layout and the sensor precision remains unmeasured.
 
-## 从这里开始
+## Reproduce the results
 
-在本目录用 Python 3.10 或更新版本运行。以下命令只用标准库。
+Use Python 3.10 or later from the repository root. On Windows, substitute `py -3` for `python3`. With the [saved evidence](evidence/) alone you can inspect the results, change the assumed card speed and test both models.
 
 ```sh
 python3 run.py
-python3 run.py check
-python3 run.py replay
+python3 run.py csv --card 50
+python3 run.py limits --card 57
+python3 -m unittest discover -s tests -p test_limits.py
+python3 -m unittest discover -s tests -p test_feasibility.py
+python3 -m unittest discover -s tests -p test_stream.py
 ```
 
-第一条显示现有模式与带宽。第二条核验输入、样本和预算。第三条从原始 ZIP 重跑模拟，与保存的结果逐项比较。Windows 可将 `python3` 换成 `py -3`。
+The commands above work without camera firmware. The following commands document the original research environment. Only run firmware-dependent tests if you have the necessary rights for that specific use. They expect `gr3x_v171.zip` and `gr4_v121.zip` in `local/inputs/`. The integrity check also needs three synthetic DNG sequences in `local/samples/`. These files are excluded from the public repository. Keep `local/` private.
 
-- [查实验入口与复现命令](docs/experiments.md) · [查看 9 组预算](evidence/targets.csv) · [查看原始观察值](evidence/baseline.json)
-- [读出模式与取帧代码](grlab/liveview.py) · [位宽与 4K 筛选](grlab/feasibility.py) · [前期报告及来源](docs/baseline.md)
-- [本地 Codex 接手提示词](docs/CODEX_PROMPT.md)
+```sh
+python3 run.py check
+python3 run.py replay
+python3 run.py recording
+python3 -m unittest discover -s tests -v
+```
 
-这是私人工作副本。`local/` 内的原始 ZIP、合成 DNG 和 LUT 均未加入 Git。仓库没有远端。请保留本地输入，避免把整个私人压缩包公开。程序不连接相机，也不生成可刷写固件。
+[Experiments and controls](docs/experiments.md) · [24p transition](evidence/recording.json) · [12-bit limits](evidence/limits.json) · [Optical test](docs/experiments.md#next-camera-measurement)
+
+[Movie and Bayer results](evidence/routes.json) · [Card stalls](evidence/stream.csv) · [Sources and licence](NOTICE)
